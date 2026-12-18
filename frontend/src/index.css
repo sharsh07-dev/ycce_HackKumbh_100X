@@ -1,0 +1,142 @@
+@import 'leaflet/dist/leaflet.css';
+
+:root {
+  /* JalNetra 2.0 — Lime & Ink Intelligence Theme */
+  --color-bg: #f6f7f5;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f9fafb;
+  --color-surface-elevated: #ffffff;
+
+  --color-hero: #b8e92b;
+  --color-hero-soft: #cef25e;
+  --color-ink: #14181f;
+
+  --color-text-primary: #111827;
+  --color-text-secondary: #4b5563;
+  --color-text-muted: #6b7280;
+
+  /* Brand & Semantic Colors */
+  --color-primary: #14181f;
+  --color-primary-dark: #0b0f17;
+  --color-primary-light: #84cc16;
+  --color-primary-subtle: #ecfccb;
+
+  --color-lime: #b8e92b;
+  --color-lime-border: #9ac41d;
+  --color-lime-text: #4d7c0f;
+
+  --color-ocean: #0284c7;
+  --color-ocean-subtle: #f0f9ff;
+
+  --color-accent: #14181f;
+  --color-accent-light: #374151;
+  --color-accent-subtle: #f3f4f6;
+
+  /* Status Colors */
+  --color-status-success: #4d7c0f;
+  --color-status-warning: #b45309;
+  --color-status-danger: #b91c1c;
+  --color-status-offline: #dc2626;
+
+  /* Hairline Borders & Modern Radii */
+  --border-color: #e5e7eb;
+  --border-color-strong: #d1d5db;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-sm: 0 2px 6px rgba(17, 24, 39, 0.05);
+  --shadow-md: 0 8px 24px -4px rgba(17, 24, 39, 0.08);
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@keyframes jn-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+}
+
+.jn-btn {
+  transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.jn-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.jn-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.jn-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.jn-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
