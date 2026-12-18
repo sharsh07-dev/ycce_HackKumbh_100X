@@ -1,0 +1,21 @@
+{
+  "common": {
+    "appName": "ꯖꯜꯁꯪꯀꯠ ꯔꯦꯁꯄꯣꯟꯁ ꯑꯣꯑꯦꯁ",
+    "regionTag": "ꯕꯤꯗꯔꯚꯥ ꯏꯁꯤꯡ ꯃꯇꯦꯡ ꯀꯦꯟꯗ꯭ꯔ",
+    "save": "ꯁꯦꯚ ꯇꯧꯕ",
+    "cancel": "ꯀꯦꯟꯁꯦꯜ ꯇꯧꯕ",
+    "submit": "ꯄꯤꯁꯤꯟꯕ",
+    "status": "ꯐꯤꯚꯝ"
+  },
+  "navigation": {
+    "overview": "ꯃꯇꯥꯡꯗ",
+    "map": "ꯂꯥꯏꯚ ꯃꯦꯞ",
+    "reports": "ꯃꯤꯌꯥꯝꯒꯤ ꯋꯥꯀꯠ",
+    "sources": "ꯏꯁꯤꯡꯒꯤ ꯃꯐꯝ",
+    "alerts": "ꯆꯦꯛꯁꯤꯟꯋꯥ"
+  },
+  "authentication": {
+    "signIn": "ꯁꯥꯏꯟ ꯏꯟ",
+    "signOut": "ꯁꯥꯏꯟ ꯑꯥꯎꯠ"
+  }
+}

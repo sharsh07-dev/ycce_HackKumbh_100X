@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { loginRole, registerAccount } from '../services/api';
 import { useAppStore } from '../stores/useAppStore';
 import { ROLE_DEFAULT_PAGES } from '../utils/roles';
@@ -13,6 +14,7 @@ export const SignInForm: React.FC<AuthFormProps> = ({
   onSuccess,
   submitLoginLabel = 'Sign In',
 }) => {
+  const { t } = useTranslation();
   const { setAuth, setActivePage } = useAppStore();
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
@@ -41,7 +43,7 @@ export const SignInForm: React.FC<AuthFormProps> = ({
     <form onSubmit={handleSubmit} className="space-y-3.5">
       {err && <div className="p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">{err}</div>}
       <div>
-        <label className="block text-xs font-medium text-[#322F37] mb-1">Username or Email</label>
+        <label className="block text-xs font-medium text-[#322F37] mb-1">{t('authentication.usernameOrEmail')}</label>
         <input
           required
           value={identifier}
@@ -51,20 +53,21 @@ export const SignInForm: React.FC<AuthFormProps> = ({
         />
       </div>
       <div>
-        <label className="block text-xs font-medium text-[#322F37] mb-1">Password</label>
+        <label className="block text-xs font-medium text-[#322F37] mb-1">{t('authentication.password')}</label>
         <div className="relative">
           <input
             required
             type={showPw ? 'text' : 'password'}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-3 py-2 border border-[#E4D8DF] rounded-xl text-sm pr-9"
-            placeholder="Enter password"
+            className="w-full px-3 py-2 border border-[#E4D8DF] rounded-xl text-sm pe-9"
+            placeholder={t('authentication.password')}
           />
           <button
             type="button"
             onClick={() => setShowPw((v) => !v)}
-            className="absolute right-2.5 top-2.5 text-[#8C858E] hover:text-[#111116]"
+            className="absolute inset-inline-end-2.5 top-2.5 text-[#8C858E] hover:text-[#111116]"
+            style={{ insetInlineEnd: '0.625rem' }}
             title="Toggle password visibility"
           >
             {showPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

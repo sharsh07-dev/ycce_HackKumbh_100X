@@ -1,0 +1,21 @@
+{
+  "common": {
+    "appName": "جَل سنکٹ ریسپانس او ایس",
+    "regionTag": "ودربھ خُشک سالی امدادی مرکز",
+    "save": "محفوظ کٔرو",
+    "cancel": "منسوخ کٔرو",
+    "submit": "جمع کٔرو",
+    "status": "حالت"
+  },
+  "navigation": {
+    "overview": "جائزہ",
+    "map": "لائیو نقشہ",
+    "reports": "شہری شکایتہٕ",
+    "sources": "آبی ذرائع",
+    "alerts": "انتباہ"
+  },
+  "authentication": {
+    "signIn": "سائن ان",
+    "signOut": "سائن آؤٹ"
+  }
+}

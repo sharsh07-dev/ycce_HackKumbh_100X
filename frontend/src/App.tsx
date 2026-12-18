@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Layout } from './components/Layout';
 import { LoginLandingPage } from './components/LoginLandingPage';
 import { FirebaseLiveMonitor } from './components/FirebaseLiveMonitor';
+import { GoogleTranslateBridge } from './components/GoogleTranslateBridge';
 import { useAppStore } from './stores/useAppStore';
 import { fetchAuthConfig, fetchCurrentUser, refreshAccessToken } from './services/api';
 import { OverviewPage } from './features/dashboard/OverviewPage';
@@ -34,6 +35,7 @@ import {
   VidarbhaDataModelsPage,
   VidarbhaPlanningPage,
 } from './features/jalrakshak/VidarbhaDataModelsAndPlanning';
+import { JalSankatWorkspace } from './features/jalsankat/JalSankatWorkspace';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -107,7 +109,10 @@ const AuthLifecycleSync: React.FC = () => {
 };
 
 const ActiveView: React.FC = () => {
-  const activePage = useAppStore((s) => s.activePage);
+  const { activePage, setActivePage } = useAppStore();
+  if (activePage.startsWith('jalsankat-')) {
+    return <JalSankatWorkspace activePage={activePage} onNavigate={setActivePage} />;
+  }
   switch (activePage) {
     case 'jalrakshak-overview':
       return <VidarbhaOverviewPage />;
@@ -178,6 +183,7 @@ const AppContent: React.FC = () => {
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
+      <GoogleTranslateBridge />
       <AuthLifecycleSync />
       <AppContent />
     </QueryClientProvider>

@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Response
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import analytics, auth, governance, jalrakshak, stations, telemetry
+from app.api.routes import analytics, auth, governance, jalrakshak, jalsankat, stations, telemetry
 from app.core.config import get_settings
 from app.db.base import Base
 from app.db.seed import seed_core_entities
@@ -13,6 +13,7 @@ from app.db.session import get_engine, session_scope
 import app.models  # noqa: F401
 from app.services.forecasting.forecaster import load_model_bundle, sync_model_registry_db
 from app.services.jalrakshak.bootstrap import ensure_jalrakshak_bootstrapped
+from app.services.jalsankat import ensure_jalsankat_demo_seeded
 from app.services.policy_rag.rag_engine import PolicyRAGEngine
 
 
@@ -25,6 +26,7 @@ async def lifespan(_app: FastAPI):
         PolicyRAGEngine().index_policy_corpus(db)
         sync_model_registry_db(db)
         ensure_jalrakshak_bootstrapped(db)
+        ensure_jalsankat_demo_seeded(db)
     # Warm ML models into memory so live stage requests run in <1s
     load_model_bundle()
     yield
@@ -82,3 +84,4 @@ app.include_router(telemetry.router, prefix="/api/v1")
 app.include_router(governance.router, prefix="/api/v1")
 app.include_router(analytics.router, prefix="/api/v1")
 app.include_router(jalrakshak.router, prefix="/api/v1")
+app.include_router(jalsankat.router, prefix="/api/jalsankat")

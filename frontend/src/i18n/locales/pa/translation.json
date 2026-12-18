@@ -1,0 +1,40 @@
+{
+  "common": {
+    "appName": "ਜਲਸੰਕਟ ਰਾਹਤ ਓ.ਐੱਸ",
+    "regionTag": "ਵਿਦਰਭ ਸੋਕਾ ਰਾਹਤ ਕਮਾਂਡ ਕੇਂਦਰ",
+    "save": "ਸੰਭਾਲੋ",
+    "cancel": "ਰੱਦ ਕਰੋ",
+    "submit": "ਜਮ੍ਹਾਂ ਕਰੋ",
+    "status": "ਸਥਿਤੀ",
+    "district": "ਜ਼ਿਲ੍ਹਾ",
+    "taluka": "ਤਾਲੁਕਾ",
+    "village": "ਪਿੰਡ",
+    "priority": "ਤਰਜੀਹ"
+  },
+  "navigation": {
+    "overview": "ਸੰਖੇਪ",
+    "map": "ਲਾਈਵ ਨਕਸ਼ਾ",
+    "reports": "ਨਾਗਰਿਕ ਸ਼ਿਕਾਇਤਾਂ",
+    "sources": "ਪਾਣੀ ਦੇ ਸਰੋਤ",
+    "demand": "ਪਿੰਡ ਦੀ ਮੰਗ",
+    "allocation": "ਸਮਾਰਟ ਵੰਡ",
+    "tankers": "ਟੈਂਕਰ ਪ੍ਰਬੰਧਨ",
+    "field": "ਫੀਲਡ ਅਧਿਕਾਰੀ",
+    "restoration": "ਮੁਰੰਮਤ ਪ੍ਰੋਜੈਕਟ",
+    "alerts": "ਚੇਤਾਵਨੀਆਂ",
+    "impact": "ਪ੍ਰਭਾਵ ਰਿਪੋਰਟਾਂ",
+    "admin": "ਪ੍ਰਸ਼ਾਸਨ"
+  },
+  "authentication": {
+    "signIn": "ਸਾਈਨ ਇਨ",
+    "signOut": "ਸਾਈਨ ਆਊਟ"
+  },
+  "complaints": {
+    "formTitle": "ਪਾਣੀ ਦੀ ਕਮੀ ਦੀ ਸ਼ਿਕਾਇਤ ਦਰਜ ਕਰੋ",
+    "submit": "ਸ਼ਿਕਾਇਤ ਦਰਜ ਕਰੋ"
+  },
+  "reports": {
+    "exportCsv": "CSV ਨਿਰਯਾਤ",
+    "exportPdf": "PDF ਨਿਰਯਾਤ"
+  }
+}

@@ -49,6 +49,7 @@ class Settings(BaseSettings):
     BHASHINI_USER_ID: str = ""
     BHASHINI_PIPELINE_ID: str = ""
     BHASHINI_API_URL: str = "https://dhruva-api.bhashini.gov.in/services/inference/pipeline"
+    BHASHINI_ULCA_URL: str = "https://meity-auth.ulcacontrib.org/ulca/apis/v0/model/getModelsPipeline"
     GEMINI_API_KEY: str = ""
     IMD_API_KEY: str = ""
     CDS_API_URL: str = "https://cds.climate.copernicus.eu/api"

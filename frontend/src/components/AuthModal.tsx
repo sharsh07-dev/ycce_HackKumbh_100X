@@ -1,11 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { KeyRound, Lock, LogOut, ShieldCheck, UserPlus, X } from 'lucide-react';
 import { useGsapModalPop } from '../hooks/useGsapAnimations';
+import { useTranslation } from 'react-i18next';
 import { changePassword, logoutSession } from '../services/api';
 import { useAppStore } from '../stores/useAppStore';
+import { LanguageTranslatorMenu } from './LanguageTranslatorMenu';
 import { RegisterForm, SignInForm } from './AuthForms';
 
 export const AuthModal: React.FC = () => {
+  const { t } = useTranslation();
   const { user, expiresAt, authConfig, authModalOpen, setAuthModalOpen } = useAppStore();
 
   const [tab, setTab] = useState<'login' | 'register' | 'security'>(user ? 'security' : 'login');
@@ -130,6 +133,11 @@ export const AuthModal: React.FC = () => {
                 {minsLeft !== null && (
                   <div className="text-[11px] text-[#8C858E]">Session valid (~{minsLeft}m remaining)</div>
                 )}
+              </div>
+
+              <div className="flex items-center justify-between p-3 rounded-2xl border border-[#ECE2E7] bg-white">
+                <span className="font-semibold text-[#111116]">{t('settings.languageTitle')}</span>
+                <LanguageTranslatorMenu />
               </div>
 
               <form onSubmit={handleChangePassword} className="space-y-2.5 pt-2 border-t border-[#ECE2E7]">

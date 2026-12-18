@@ -6,6 +6,7 @@ import {
   BarChart3,
   BookOpen,
   ClipboardCheck,
+  Cpu,
   Database,
   Droplets,
   FileSpreadsheet,
@@ -18,12 +19,15 @@ import {
   LogOut,
   MapPin,
   Menu,
+  MessageSquareWarning,
   ShieldAlert,
   ShieldCheck,
   Sliders,
   Sparkles,
   Sprout,
+  Truck,
   Users,
+  Wrench,
   X,
 } from 'lucide-react';
 import { useAppStore } from '../stores/useAppStore';
@@ -31,6 +35,7 @@ import { prefersReducedMotion, useGsapPageChoreography } from '../hooks/useGsapA
 import { logoutSession } from '../services/api';
 import type { NavPageId } from '../types';
 import { GUEST_ALLOWED_PAGES, ROLE_ALLOWED_PAGES, ROLE_DEFAULT_PAGES } from '../utils/roles';
+import { useTranslation } from 'react-i18next';
 import { getNavLabel, tr } from '../utils/i18n';
 import { AuthModal } from './AuthModal';
 import { LanguageTranslatorMenu } from './LanguageTranslatorMenu';
@@ -42,6 +47,18 @@ const NAV_TABS: Array<{ id: NavPageId; label: string; icon: React.ComponentType<
   { id: 'jalrakshak-agri', label: 'Agri Stress', icon: Sprout },
   { id: 'jalrakshak-models', label: 'Sources & Models', icon: Database },
   { id: 'jalrakshak-planning', label: 'Warnings & Plan', icon: AlertTriangle },
+  { id: 'jalsankat-overview', label: 'Overview', icon: Sparkles },
+  { id: 'jalsankat-map', label: 'Live Crisis Map', icon: MapPin },
+  { id: 'jalsankat-reports', label: 'Citizen Reports', icon: MessageSquareWarning },
+  { id: 'jalsankat-sources', label: 'Water Sources', icon: Droplets },
+  { id: 'jalsankat-demand', label: 'Village Demand', icon: BarChart3 },
+  { id: 'jalsankat-allocation', label: 'Smart Allocation', icon: Cpu },
+  { id: 'jalsankat-tankers', label: 'Tanker Operations', icon: Truck },
+  { id: 'jalsankat-field', label: 'Field Officers', icon: ClipboardCheck },
+  { id: 'jalsankat-restoration', label: 'Restoration Projects', icon: Wrench },
+  { id: 'jalsankat-alerts', label: 'Alerts', icon: AlertTriangle },
+  { id: 'jalsankat-impact', label: 'Impact Reports', icon: FileSpreadsheet },
+  { id: 'jalsankat-admin', label: 'Administration', icon: Users },
   { id: 'overview', label: 'Station Overview', icon: BarChart3 },
   { id: 'drought-detection', label: 'Drought Detection', icon: Flame },
   { id: 'crisis-command', label: 'Crisis Alerts', icon: AlertTriangle },
@@ -62,14 +79,20 @@ const NAV_TABS: Array<{ id: NavPageId; label: string; icon: React.ComponentType<
 ];
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { t } = useTranslation();
   const { user, sessionNotice, setSessionNotice, activePage, setActivePage, setAuthModalOpen, uiLang } = useAppStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navBarRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLElement>(null);
 
-  const allowedPages = user ? ROLE_ALLOWED_PAGES[user.role] : GUEST_ALLOWED_PAGES;
+  const allowedPages = (user ? ROLE_ALLOWED_PAGES[user.role] : GUEST_ALLOWED_PAGES) ?? GUEST_ALLOWED_PAGES;
+  const inJalSankatMode = activePage.startsWith('jalsankat-');
+  const hasJalSankatAccess = allowedPages.some((p) => p.startsWith('jalsankat-'));
+  const hasCoreAccess = allowedPages.some((p) => !p.startsWith('jalsankat-'));
   const visibleTabs = NAV_TABS.filter(
-    (tab) => allowedPages.includes(tab.id) || (tab.id === 'digital-twin' && activePage === 'digital-twin')
+    (tab) =>
+      (allowedPages.includes(tab.id) || (tab.id === 'digital-twin' && activePage === 'digital-twin')) &&
+      (inJalSankatMode ? tab.id.startsWith('jalsankat-') : !tab.id.startsWith('jalsankat-'))
   );
 
   useGsapPageChoreography(mainRef, `${activePage}:${user?.role ?? 'guest'}`);
@@ -77,7 +100,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   useEffect(() => {
     const isDrilldownAllowed = activePage === 'digital-twin' && user?.role !== 'field_officer';
     if (!allowedPages.includes(activePage) && !isDrilldownAllowed) {
-      setActivePage(user ? ROLE_DEFAULT_PAGES[user.role] : 'overview');
+      setActivePage(user ? ROLE_DEFAULT_PAGES[user.role] ?? 'overview' : 'overview');
     }
   }, [user, activePage, allowedPages, setActivePage]);
 
@@ -99,9 +122,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     <div className="min-h-screen p-2 sm:p-3.5 bg-gradient-to-br from-[#8B5CF6]/45 via-[#EC4899]/35 to-[#F97316]/45">
       {/* Main Rounded Luminous Rose-Blush Stage */}
       <div className="min-h-[calc(100vh-1.75rem)] flex flex-col rounded-[26px] bg-gradient-to-b from-[#FFFCFD] via-[#FDF2F5] to-[#FEF5F2] border border-white/80 shadow-[0_24px_80px_-20px_rgba(17,17,22,0.16)] overflow-x-clip">
-        {/* Clean Livo Minimal Sticky Top Bar */}
-        <header className="sticky top-0 z-30 rounded-t-[26px] bg-white/80 backdrop-blur-xl border-b border-[#ECE2E7]/80 px-4 sm:px-8 shrink-0">
-          <div className="max-w-[1440px] mx-auto h-16 flex items-center justify-between gap-4">
+        {/* Clean Livo Two-Row Enterprise Command Header (Zero Clipped Tabs) */}
+        <header className="sticky top-0 z-30 rounded-t-[26px] bg-white/85 backdrop-blur-xl border-b border-[#ECE2E7]/80 px-4 sm:px-8 shrink-0">
+          <div className="max-w-[1440px] mx-auto h-14 flex items-center justify-between gap-3">
             {/* Left Obsidian Logo Mark */}
             <div className="flex items-center gap-3 shrink-0">
               <button
@@ -111,72 +134,66 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               >
                 {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
               </button>
-              <div className="h-10 w-10 rounded-2xl bg-[#0E0E12] text-white flex items-center justify-center shadow-[0_6px_18px_-4px_rgba(14,14,18,0.45)]">
+              <div className="h-9 w-9 rounded-2xl bg-[#0E0E12] text-white flex items-center justify-center shadow-[0_6px_18px_-4px_rgba(14,14,18,0.45)]">
                 <Droplets className="h-4 w-4 text-white" />
               </div>
               <div className="leading-tight hidden sm:block">
-                <div className="text-sm font-bold tracking-tight text-[#111116]">AquaSentinel AI</div>
+                <div className="text-sm font-bold tracking-tight text-[#111116]">
+                  {inJalSankatMode ? 'JalSankat Response OS' : 'AquaSentinel AI'}
+                </div>
                 <div className="text-[10px] font-medium text-[#6B6670]">{tr('regionTag', uiLang)}</div>
               </div>
             </div>
 
-            {/* Centered Minimal Horizontal Navigation Links */}
-            <nav
-              ref={navBarRef}
-              aria-label="Primary sections"
-              className="hidden lg:flex items-center gap-1 max-w-[780px] overflow-x-auto no-scrollbar py-1"
-            >
-              {visibleTabs.map((item) => {
-                const Icon = item.icon;
-                const active = activePage === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => setActivePage(item.id)}
-                    className={`gsap-htab relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-all shrink-0 ${
-                      active
-                        ? 'bg-[#0E0E12] text-white font-semibold shadow-sm'
-                        : 'text-[#524E57] hover:text-[#111116] hover:bg-white/90 font-medium'
-                    }`}
-                  >
-                    <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-[#F472B6]' : 'text-[#8C858E]'}`} />
-                    <span>{getNavLabel(item.id, uiLang)}</span>
-                  </button>
-                );
-              })}
-            </nav>
-
-            {/* Right Minimal Circular Action Controls */}
+            {/* Right Clean Utility Controls */}
             <div className="flex items-center gap-2 shrink-0">
               <LanguageTranslatorMenu />
+              {hasJalSankatAccess && hasCoreAccess && (
+                <button
+                  onClick={() =>
+                    setActivePage(
+                      inJalSankatMode
+                        ? allowedPages.find((p) => !p.startsWith('jalsankat-')) || 'jalrakshak-overview'
+                        : allowedPages.find((p) => p.startsWith('jalsankat-')) || 'jalsankat-overview'
+                    )
+                  }
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border border-[#DDD6FE] bg-gradient-to-r from-[#F5F3FF] via-[#FDF2F8] to-[#FFF7ED] text-[#111116] hover:border-[#EC4899]/60 transition"
+                  title="Switch between Prediction (Jalrakshak) and Relief Dispatch (JalSankat Response OS)"
+                >
+                  <Truck className="h-3.5 w-3.5 text-[#EC4899]" />
+                  <span>{inJalSankatMode ? t('common.switchToForecast') : t('common.switchToRelief')}</span>
+                </button>
+              )}
               {user ? (
-                <div className="flex items-center gap-2 pl-2 border-l border-[#ECE2E7]">
-                  <div className="text-right leading-tight hidden xl:block">
-                    <div className="text-xs font-semibold text-[#111116]">{user.full_name}</div>
-                    <div className="text-[10px] uppercase tracking-wider font-bold livo-gradient-text">
-                      {user.role.replace('_', ' ')}
+                <div className="flex items-center gap-2 ps-2 border-s border-[#ECE2E7]">
+                  <div className="text-end leading-tight hidden md:block max-w-[180px]">
+                    <div className="text-xs font-semibold text-[#111116] truncate">
+                      {user.full_name.split('(')[0].trim()}
+                    </div>
+                    <div className="text-[10px] uppercase tracking-wider font-bold livo-gradient-text truncate">
+                      {t(`authentication.roleLabels.${user.role}`, user.role.replace('_', ' '))}
                     </div>
                   </div>
                   <button
                     onClick={() => setAuthModalOpen(true)}
-                    className="h-9 w-9 rounded-full border border-[#ECE2E7] bg-white hover:border-[#8B5CF6]/45 text-[#111116] flex items-center justify-center transition-colors shadow-2xs"
+                    className="h-8 w-8 rounded-full border border-[#ECE2E7] bg-white hover:border-[#8B5CF6]/45 text-[#111116] flex items-center justify-center transition-colors shadow-2xs"
                     title="Session & Password"
                   >
                     <KeyRound className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={logoutSession}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#FECDD3] bg-[#FFF1F2] text-xs font-semibold text-[#BE123C] hover:bg-[#FFE4E6] transition-colors"
-                    title="Sign out"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#FECDD3] bg-[#FFF1F2] text-xs font-semibold text-[#BE123C] hover:bg-[#FFE4E6] transition-colors"
+                    title={t('authentication.signOut')}
                   >
                     <LogOut className="h-3.5 w-3.5" />
-                    <span className="hidden md:inline">{tr('signOut', uiLang)}</span>
+                    <span className="hidden sm:inline">{t('authentication.signOut')}</span>
                   </button>
                 </div>
               ) : (
                 <button
                   onClick={() => setAuthModalOpen(true)}
-                  className="livo-gradient-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold"
+                  className="livo-gradient-btn inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold"
                 >
                   <LogIn className="h-3.5 w-3.5" />
                   {tr('signIn', uiLang)}
@@ -184,6 +201,32 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               )}
             </div>
           </div>
+
+          {/* Full-Width Responsive Second-Row Tab Strip (All Tabs Always Visible) */}
+          <nav
+            ref={navBarRef}
+            aria-label="Primary sections"
+            className="hidden lg:flex flex-wrap items-center gap-1 max-w-[1440px] mx-auto py-2 border-t border-[#F3EAEE]/90"
+          >
+            {visibleTabs.map((item) => {
+              const Icon = item.icon;
+              const active = activePage === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => setActivePage(item.id)}
+                  className={`gsap-htab relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs whitespace-nowrap transition-all ${
+                    active
+                      ? 'bg-[#0E0E12] text-white font-semibold shadow-sm'
+                      : 'text-[#524E57] hover:text-[#111116] hover:bg-[#FDF7F9] font-medium'
+                  }`}
+                >
+                  <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-[#F472B6]' : 'text-[#8C858E]'}`} />
+                  <span>{getNavLabel(item.id, uiLang)}</span>
+                </button>
+              );
+            })}
+          </nav>
 
           {/* Mobile Drawer Dropdown */}
           {mobileMenuOpen && (

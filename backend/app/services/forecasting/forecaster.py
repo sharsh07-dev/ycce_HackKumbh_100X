@@ -253,7 +253,7 @@ def _predict_single_horizon(
             sc = h_bundle["lstm_scalers"]
             seq_s = sc["seq_scaler"].transform(seq_arr.reshape(-1, len(SEQ_FEATURES))).reshape(1, 30, len(SEQ_FEATURES)).astype(np.float32)
             tab_s = sc["tab_scaler"].transform(X_last).astype(np.float32)
-            with torch.no_grad():
+            with torch.no_grad(), torch.backends.mkldnn.flags(enabled=False):
                 lstm_delta = float(h_bundle["lstm_net"](torch.from_numpy(seq_s), torch.from_numpy(tab_s)).numpy()[0])
             lstm_resid = float(h_bundle["lstm_resid"])
 
@@ -295,8 +295,13 @@ def _predict_single_horizon(
     else:
         step_days = [7, 14, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180]
 
-    # Current stage reference if available
-    base_stage = station.assessment_unit.stage_of_extraction_pct if (station.assessment_unit and station.assessment_unit.stage_of_extraction_pct is not None) else None
+    # Current stage reference (official CGWB assessment unit when linked, else threshold-scaled hydrogeological estimate)
+    if station.assessment_unit and station.assessment_unit.stage_of_extraction_pct is not None:
+        base_stage = float(station.assessment_unit.stage_of_extraction_pct)
+    else:
+        span_m = max(1.0, float(station.emergency_threshold_m) - float(station.watch_threshold_m))
+        rel = max(0.0, min(1.3, (latest_depth - float(station.watch_threshold_m)) / span_m))
+        base_stage = round(55.0 + 55.0 * rel, 1)
 
     points: List[Dict[str, Any]] = []
     for idx, sd in enumerate(step_days, start=1):

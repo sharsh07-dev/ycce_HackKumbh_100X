@@ -1,6 +1,8 @@
 import type { NavPageId } from '../types';
+import i18n from '../i18n';
+import { getLanguageMeta } from '../i18n/languageConfig';
 
-export type UiLang = 'en' | 'mr' | 'hi';
+export type UiLang = string;
 
 export const UI_LANGUAGES: Array<{ code: UiLang; badge: string; native: string; label: string }> = [
   { code: 'en', badge: 'EN', native: 'English', label: 'English' },
@@ -16,6 +18,18 @@ const NAV_TAB_TRANSLATIONS: Record<UiLang, Record<NavPageId, string>> = {
     'jalrakshak-agri': 'Agri Stress',
     'jalrakshak-models': 'Sources & Models',
     'jalrakshak-planning': 'Warnings & Plan',
+    'jalsankat-overview': 'Overview',
+    'jalsankat-map': 'Live Crisis Map',
+    'jalsankat-reports': 'Citizen Reports',
+    'jalsankat-sources': 'Water Sources',
+    'jalsankat-demand': 'Village Demand',
+    'jalsankat-allocation': 'Smart Allocation',
+    'jalsankat-tankers': 'Tanker Operations',
+    'jalsankat-field': 'Field Officers',
+    'jalsankat-restoration': 'Restoration Projects',
+    'jalsankat-alerts': 'Alerts',
+    'jalsankat-impact': 'Impact Reports',
+    'jalsankat-admin': 'Administration',
     overview: 'Station Overview',
     'drought-detection': 'Drought Detection',
     'crisis-command': 'Crisis Alerts',
@@ -41,6 +55,18 @@ const NAV_TAB_TRANSLATIONS: Record<UiLang, Record<NavPageId, string>> = {
     'jalrakshak-agri': 'कृषी ताण',
     'jalrakshak-models': 'स्रोत व मॉडेल्स',
     'jalrakshak-planning': 'सूचना व नियोजन',
+    'jalsankat-overview': 'संकट आढावा',
+    'jalsankat-map': 'थेट संकट नकाशा',
+    'jalsankat-reports': 'नागरिक तक्रारी',
+    'jalsankat-sources': 'जलस्रोत',
+    'jalsankat-demand': 'गाव मागणी',
+    'jalsankat-allocation': 'स्मार्ट वाटप',
+    'jalsankat-tankers': 'टँकर नियंत्रण',
+    'jalsankat-field': 'क्षेत्रीय अधिकारी',
+    'jalsankat-restoration': 'दुरुस्ती प्रकल्प',
+    'jalsankat-alerts': 'इशारे',
+    'jalsankat-impact': 'प्रभाव अहवाल',
+    'jalsankat-admin': 'प्रशासन',
     overview: 'सारांश',
     'drought-detection': 'दुष्काळ ओळख',
     'crisis-command': 'संकट सूचना',
@@ -66,6 +92,18 @@ const NAV_TAB_TRANSLATIONS: Record<UiLang, Record<NavPageId, string>> = {
     'jalrakshak-agri': 'कृषि तनाव',
     'jalrakshak-models': 'स्रोत व मॉडल',
     'jalrakshak-planning': 'चेतावनी व योजना',
+    'jalsankat-overview': 'राहत सारांश',
+    'jalsankat-map': 'लाइव संकट मानचित्र',
+    'jalsankat-reports': 'नागरिक शिकायतें',
+    'jalsankat-sources': 'जल स्रोत',
+    'jalsankat-demand': 'ग्राम जल मांग',
+    'jalsankat-allocation': 'स्मार्ट आवंटन',
+    'jalsankat-tankers': 'टैंकर संचालन',
+    'jalsankat-field': 'फ़ील्ड अधिकारी',
+    'jalsankat-restoration': 'पुनर्स्थापन परियोजना',
+    'jalsankat-alerts': 'अलर्ट',
+    'jalsankat-impact': 'प्रभाव रिपोर्ट',
+    'jalsankat-admin': 'प्रशासन',
     overview: 'सारांश',
     'drought-detection': 'सूखा पहचान',
     'crisis-command': 'संकट अलर्ट',
@@ -216,9 +254,24 @@ const PHRASES: Record<UiLang, Record<string, string>> = {
 };
 
 export function getNavLabel(id: NavPageId, lang: UiLang): string {
-  return NAV_TAB_TRANSLATIONS[lang]?.[id] || NAV_TAB_TRANSLATIONS.en[id];
+  const online = typeof navigator === 'undefined' ? true : navigator.onLine;
+  const meta = getLanguageMeta(lang);
+  if (online && meta.googleCode) {
+    return NAV_TAB_TRANSLATIONS.en[id] || id;
+  }
+  const jsKey = id.startsWith('jalsankat-') ? `navigation.${id.replace('jalsankat-', '')}` : null;
+  if (jsKey) {
+    const translated = i18n.getFixedT(lang)(jsKey);
+    if (translated && translated !== jsKey) return translated;
+  }
+  return NAV_TAB_TRANSLATIONS[lang]?.[id] || NAV_TAB_TRANSLATIONS.en[id] || id;
 }
 
 export function tr(key: string, lang: UiLang): string {
+  const online = typeof navigator === 'undefined' ? true : navigator.onLine;
+  const meta = getLanguageMeta(lang);
+  if (online && meta.googleCode) {
+    return PHRASES.en[key] || key;
+  }
   return PHRASES[lang]?.[key] || PHRASES.en[key] || key;
 }

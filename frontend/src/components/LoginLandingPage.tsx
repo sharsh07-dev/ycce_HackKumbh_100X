@@ -2,6 +2,7 @@ import React, { useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, Droplets, Lock, ShieldCheck, Sparkles, UserPlus } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { prefersReducedMotion } from '../hooks/useGsapAnimations';
 import { devQuickLogin } from '../services/api';
 import { useAppStore } from '../stores/useAppStore';
@@ -12,6 +13,7 @@ import { RegisterForm, SignInForm } from './AuthForms';
 import { LanguageTranslatorMenu } from './LanguageTranslatorMenu';
 
 export const LoginLandingPage: React.FC = () => {
+  const { t } = useTranslation();
   const { authConfig, sessionNotice, setSessionNotice, setAuth, setActivePage, uiLang } = useAppStore();
   const [tab, setTab] = useState<'login' | 'register'>('login');
   const [quickLoading, setQuickLoading] = useState<string | null>(null);
@@ -197,7 +199,7 @@ export const LoginLandingPage: React.FC = () => {
                       : 'text-[#6B6670] hover:text-[#111116]'
                   }`}
                 >
-                  <Lock className="h-3.5 w-3.5" /> {tr('signIn', uiLang)}
+                  <Lock className="h-3.5 w-3.5" /> {t('authentication.signIn')}
                 </button>
                 {authConfig?.self_registration_enabled !== false && (
                   <button
@@ -209,7 +211,7 @@ export const LoginLandingPage: React.FC = () => {
                         : 'text-[#6B6670] hover:text-[#111116]'
                     }`}
                   >
-                    <UserPlus className="h-3.5 w-3.5" /> {tr('createAccount', uiLang)}
+                    <UserPlus className="h-3.5 w-3.5" /> {t('authentication.createAccount')}
                   </button>
                 )}
               </div>
@@ -232,10 +234,10 @@ export const LoginLandingPage: React.FC = () => {
                   <div className="pb-4 border-b border-[#F3EAEE] space-y-2.5">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="font-bold uppercase tracking-wider livo-gradient-text">
-                        One-Click Instant Sign In
+                        {t('authentication.instantSignIn')}
                       </span>
                       <span className="text-[#047857] font-semibold flex items-center gap-1">
-                        <ShieldCheck className="h-3 w-3" /> Free Access · Live JWT
+                        <ShieldCheck className="h-3 w-3" /> {t('authentication.freeJwt')}
                       </span>
                     </div>
 
@@ -259,8 +261,10 @@ export const LoginLandingPage: React.FC = () => {
                           }`}
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-[#111116]">{qu.roleLabel}</span>
-                            <ArrowRight className="h-3 w-3 text-[#8C858E] group-hover:text-[#EC4899] group-hover:translate-x-0.5 transition-all" />
+                            <span className="text-xs font-bold text-[#111116]">
+                              {t(`authentication.roleLabels.${qu.role}`, qu.roleLabel)}
+                            </span>
+                            <ArrowRight className="h-3 w-3 text-[#8C858E] group-hover:text-[#EC4899] rtl-flip-icon transition-all" />
                           </div>
                           <div className="text-[10px] text-[#6B6670] mt-0.5 truncate">
                             {quickLoading === qu.username ? 'Signing in...' : qu.summary}
@@ -272,7 +276,7 @@ export const LoginLandingPage: React.FC = () => {
                 )}
 
                 {tab === 'login' ? (
-                  <SignInForm submitLoginLabel="Sign In to Workspace" />
+                  <SignInForm submitLoginLabel={t('authentication.submitLogin')} />
                 ) : (
                   <RegisterForm />
                 )}

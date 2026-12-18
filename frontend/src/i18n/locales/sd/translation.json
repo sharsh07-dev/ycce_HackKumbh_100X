@@ -1,0 +1,21 @@
+{
+  "common": {
+    "appName": "جل سنڪٽ ريسپانس او ايس",
+    "regionTag": "ودربهه خشڪ سالي امدادي مرڪز",
+    "save": "محفوظ ڪريو",
+    "cancel": "رد ڪريو",
+    "submit": "جمع ڪريو",
+    "status": "صورتحال"
+  },
+  "navigation": {
+    "overview": "جائزو",
+    "map": "لائيو نقشو",
+    "reports": "شهري شڪايتون",
+    "sources": "پاڻي جا ذريعا",
+    "alerts": "خبردار"
+  },
+  "authentication": {
+    "signIn": "سائن ان",
+    "signOut": "سائن آئوٽ"
+  }
+}

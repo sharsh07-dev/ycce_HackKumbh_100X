@@ -1,0 +1,44 @@
+{
+  "common": {
+    "appName": "ஜல்சங்கட் நிவாரண அமைப்பு",
+    "regionTag": "விதர்பா வறட்சி நிவாரண மையம்",
+    "save": "சேமி",
+    "cancel": "ரத்து செய்",
+    "submit": "சமர்ப்பி",
+    "status": "நிலை",
+    "district": "மாவட்டம்",
+    "taluka": "தாலுகா",
+    "village": "கிராமம்",
+    "priority": "முன்னுரிமை"
+  },
+  "navigation": {
+    "overview": "கண்ணோட்டம்",
+    "map": "நேரலை வரைபடம்",
+    "reports": "குடிமக்கள் புகார்கள்",
+    "sources": "நீர் ஆதாரங்கள்",
+    "demand": "கிராம நீர் தேவை",
+    "allocation": "ஸ்மார்ட் ஒதுக்கீடு",
+    "tankers": "டேங்கர் இயக்கம்",
+    "field": "கள அதிகாரிகள்",
+    "restoration": "சீரமைப்பு திட்டங்கள்",
+    "alerts": "எச்சரிக்கைகள்",
+    "impact": "தாக்க அறிக்கை",
+    "admin": "நிர்வாகம்"
+  },
+  "authentication": {
+    "signIn": "உள்நுழைக",
+    "signOut": "வெளியேறுக"
+  },
+  "complaints": {
+    "formTitle": "குடிநீர் பற்றாக்குறை புகார் பதிவு",
+    "submit": "புகார் சமர்ப்பி"
+  },
+  "reports": {
+    "exportCsv": "CSV ஏற்றுமதி",
+    "exportPdf": "PDF ஏற்றுமதி"
+  },
+  "voice": {
+    "startRecording": "பேசி புகார் அளிக்கவும்",
+    "stopRecording": "பதிவை நிறுத்து"
+  }
+}

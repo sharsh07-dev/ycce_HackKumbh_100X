@@ -1,0 +1,44 @@
+{
+  "common": {
+    "appName": "జల్‌సంకట్ సహాయక వ్యవస్థ",
+    "regionTag": "విదర్భ కరువు సహాయ కేంద్రం",
+    "save": "భద్రపరుచు",
+    "cancel": "రద్దు చేయి",
+    "submit": "సమర్పించు",
+    "status": "స్థితి",
+    "district": "జిల్లా",
+    "taluka": "తాలూకా",
+    "village": "గ్రామం",
+    "priority": "ప్రాధాన్యత"
+  },
+  "navigation": {
+    "overview": "సారాంశం",
+    "map": "లైవ్ మ్యాప్",
+    "reports": "ప్రజా ఫిర్యాదులు",
+    "sources": "నీటి వనరులు",
+    "demand": "గ్రామ నీటి అవసరం",
+    "allocation": "స్మార్ట్ కేటాయింపు",
+    "tankers": "ట్యాంకర్ నిర్వహణ",
+    "field": "ఫీల్డ్ అధికారులు",
+    "restoration": "పునరుద్ధరణ ప్రాజెక్టులు",
+    "alerts": "హెచ్చరికలు",
+    "impact": "ప్రభావ నివేదికలు",
+    "admin": "పరిపాలన"
+  },
+  "authentication": {
+    "signIn": "సైన్ ఇన్",
+    "signOut": "సైన్ అవుట్"
+  },
+  "complaints": {
+    "formTitle": "నీటి కొరత ఫిర్యాదు నమోదు చేయండి",
+    "submit": "ఫిర్యాదు సమర్పించు"
+  },
+  "reports": {
+    "exportCsv": "CSV ఎగుమతి",
+    "exportPdf": "PDF ఎగుమతి"
+  },
+  "voice": {
+    "startRecording": "మాట్లాడి ఫిర్యాదు చేయండి",
+    "stopRecording": "రికార్డింగ్ ఆపండి"
+  }
+}

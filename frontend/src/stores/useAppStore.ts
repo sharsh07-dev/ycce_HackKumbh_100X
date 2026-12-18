@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 import type { AuthConfig, AuthUser, NavPageId } from '../types';
-import type { UiLang } from '../utils/i18n';
+import { switchAppLanguage } from '../i18n';
+import { LANGUAGE_META_MAP } from '../i18n/languageConfig';
+import { detectInitialLanguage } from '../i18n/languageDetector';
 
 interface AppState {
   token: string | null;
@@ -12,7 +14,7 @@ interface AppState {
   sessionNotice: string | null;
   activePage: NavPageId;
   selectedStationCode: string;
-  uiLang: UiLang;
+  uiLang: string;
   setAuth: (token: string, user: AuthUser, refreshToken?: string | null, expiresInSec?: number) => void;
   clearAuth: (notice?: string | null) => void;
   setAuthConfig: (cfg: AuthConfig) => void;
@@ -21,13 +23,30 @@ interface AppState {
   syncFromStorage: () => void;
   setActivePage: (page: NavPageId) => void;
   setSelectedStationCode: (code: string) => void;
-  setUiLang: (lang: UiLang) => void;
+  setUiLang: (lang: string) => void;
 }
+
+const ACTIVE_ROLES = new Set<string>([
+  'policymaker',
+  'researcher',
+  'water_manager',
+  'field_officer',
+  'drought_detection',
+]);
 
 function readJsonUser(): AuthUser | null {
   try {
     const raw = typeof window !== 'undefined' ? localStorage.getItem('aqua_user') : null;
-    return raw ? (JSON.parse(raw) as AuthUser) : null;
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as AuthUser;
+    if (!parsed?.role || !ACTIVE_ROLES.has(parsed.role)) {
+      localStorage.removeItem('aqua_token');
+      localStorage.removeItem('aqua_refresh_token');
+      localStorage.removeItem('aqua_expires_at');
+      localStorage.removeItem('aqua_user');
+      return null;
+    }
+    return parsed;
   } catch {
     return null;
   }
@@ -44,8 +63,7 @@ function readExpiresAt(): number | null {
 
 const storedToken = typeof window !== 'undefined' ? localStorage.getItem('aqua_token') : null;
 const storedRefresh = typeof window !== 'undefined' ? localStorage.getItem('aqua_refresh_token') : null;
-const rawLang = typeof window !== 'undefined' ? localStorage.getItem('aqua_ui_lang') : null;
-const storedLang: UiLang = rawLang === 'mr' || rawLang === 'hi' ? rawLang : 'en';
+const storedLang: string = detectInitialLanguage();
 
 function readInitialActivePage(): NavPageId {
   if (typeof window === 'undefined') return 'jalrakshak-overview';
@@ -114,11 +132,8 @@ export const useAppStore = create<AppState>((set) => ({
   },
   setSelectedStationCode: (selectedStationCode) => set({ selectedStationCode }),
   setUiLang: (uiLang) => {
-    try {
-      localStorage.setItem('aqua_ui_lang', uiLang);
-    } catch {
-      // ignore storage errors
-    }
-    set({ uiLang });
+    const safeLang = LANGUAGE_META_MAP[uiLang] ? uiLang : 'en';
+    void switchAppLanguage(safeLang);
+    set({ uiLang: safeLang });
   },
 }));

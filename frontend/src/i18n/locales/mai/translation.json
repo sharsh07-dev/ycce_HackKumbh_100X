@@ -1,0 +1,21 @@
+{
+  "common": {
+    "appName": "जलसंकट रिस्पॉन्स ओएस",
+    "regionTag": "विदर्भ सूखा राहत नियंत्रण केंद्र",
+    "save": "सहेजू",
+    "cancel": "रद्द करू",
+    "submit": "जमा करू",
+    "status": "स्थिति"
+  },
+  "navigation": {
+    "overview": "सारांश",
+    "map": "लाइव नक्शा",
+    "reports": "नागरिक शिकायत",
+    "sources": "जल स्रोत",
+    "alerts": "चेतावनी"
+  },
+  "authentication": {
+    "signIn": "साइन इन",
+    "signOut": "साइन आउट"
+  }
+}

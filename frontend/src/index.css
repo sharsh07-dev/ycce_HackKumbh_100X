@@ -113,15 +113,12 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  main h1 {
+  :where(main h1) {
     font-weight: 800;
     letter-spacing: -0.025em;
-    color: #111116;
   }
 
-  main h2,
-  main h3 {
-    color: #111116;
+  :where(main h2, main h3) {
     font-weight: 700;
   }
 
@@ -333,4 +330,57 @@ button:not(:disabled):active {
   .aqua-eq-bar {
     animation: none;
   }
+}
+
+/* Complete RTL & Logical CSS Architecture (Urdu, Kashmiri, Sindhi) */
+[dir="rtl"] body,
+[dir="rtl"] table,
+[dir="rtl"] th,
+[dir="rtl"] td,
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] select {
+  text-align: start;
+}
+
+[dir="rtl"] .rtl-flip-icon {
+  transform: scaleX(-1);
+}
+
+/* Preserve readable Leaflet map controls & chart directionality */
+[dir="rtl"] .leaflet-container {
+  direction: ltr;
+}
+
+[dir="rtl"] .leaflet-popup-content,
+[dir="rtl"] .leaflet-tooltip {
+  direction: rtl;
+  text-align: start;
+}
+
+[dir="rtl"] .recharts-wrapper {
+  direction: ltr;
+}
+
+/* Hide Google Translate top banner bar & popup chrome while keeping live DOM translation intact */
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+iframe.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body {
+  top: 0 !important;
+  position: static !important;
 }

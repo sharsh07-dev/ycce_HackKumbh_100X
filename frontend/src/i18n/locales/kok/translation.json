@@ -1,0 +1,21 @@
+{
+  "common": {
+    "appName": "जलसंकट प्रतिसाद प्रणाली",
+    "regionTag": "विदर्भ दुष्काळ मदत केंद्र",
+    "save": "साठयात",
+    "cancel": "रद्द करात",
+    "submit": "धाडात",
+    "status": "स्थिती"
+  },
+  "navigation": {
+    "overview": "आढावो",
+    "map": "थेट नकासो",
+    "reports": "नागरिक तक्रारी",
+    "sources": "उदकाचे स्रोत",
+    "alerts": "शिटकावण्यो"
+  },
+  "authentication": {
+    "signIn": "साइन इन",
+    "signOut": "साइन आउट"
+  }
+}

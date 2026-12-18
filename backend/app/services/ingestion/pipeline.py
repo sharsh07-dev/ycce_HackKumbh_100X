@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 
 from app.models.domain import (
     Aquifer,
+    AssessmentUnit,
     HydrometObservation,
     QCEvent,
     RawReading,
@@ -55,6 +56,14 @@ def get_or_register_station(db: Session, norm: NormalizedReading) -> Station:
     datum_m = float(meta["datum_m"]) if meta.get("datum_m") is not None else None
 
     aq = db.execute(select(Aquifer).where(Aquifer.lithology.ilike(f"%{aq_type.split()[0]}%"))).scalars().first()
+    au = db.execute(
+        select(AssessmentUnit).where(
+            AssessmentUnit.district.ilike(district),
+            AssessmentUnit.taluka.ilike(taluka),
+        )
+    ).scalars().first()
+    if au is None:
+        au = db.execute(select(AssessmentUnit).where(AssessmentUnit.district.ilike(district))).scalars().first()
     st = Station(
         station_code=norm.station_code,
         name=str(meta.get("station_name") or raw.get("station_name") or f"DWLR Station {norm.station_code}"),
@@ -67,6 +76,7 @@ def get_or_register_station(db: Session, norm: NormalizedReading) -> Station:
         datum_m=datum_m,
         well_depth_m=well_depth,
         aquifer_id=aq.id if aq else None,
+        assessment_unit_id=au.id if au else None,
         aquifer_type=aq_type,
         specific_yield=sy,
         watch_threshold_m=float(meta.get("watch_threshold_m") or 12.0),

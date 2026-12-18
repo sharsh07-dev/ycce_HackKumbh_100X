@@ -1,0 +1,20 @@
+{
+  "common": {
+    "appName": "जलसंकट फिननाय ओएस",
+    "regionTag": "बिदर्भ दै अननाय मिरु",
+    "save": "लाखिनो",
+    "cancel": "नेवसि",
+    "submit": "जमा हो",
+    "status": "थासारि"
+  },
+  "navigation": {
+    "overview": "मोनसे नोजोर",
+    "reports": "सुबुंनि आरज",
+    "sources": "दैनि फुंखा",
+    "alerts": "सांग्रांथि"
+  },
+  "authentication": {
+    "signIn": "साइन इन",
+    "signOut": "साइन आउट"
+  }
+}

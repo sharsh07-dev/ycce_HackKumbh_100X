@@ -1,0 +1,47 @@
+{
+  "common": {
+    "appName": "જળસંકટ રિસ્પોન્સ ઓએસ",
+    "regionTag": "વિદર્ભ દુષ્કાળ રાહત કમાન્ડ સેન્ટર",
+    "save": "સાચવો",
+    "cancel": "રદ કરો",
+    "submit": "સબમિટ કરો",
+    "status": "સ્થિતિ",
+    "district": "જિલ્લો",
+    "taluka": "તાલુકો",
+    "village": "ગામ",
+    "priority": "પ્રાથમિકતા"
+  },
+  "navigation": {
+    "overview": "સારાંશ",
+    "map": "લાઇવ સંકટ નકશો",
+    "reports": "નાગરિક ફરિયાદો",
+    "sources": "પાણીના સ્ત્રોત",
+    "demand": "ગામની માંગ",
+    "allocation": "સ્માર્ટ ફાળવણી",
+    "tankers": "ટેન્કર સંચાલન",
+    "field": "ફિલ્ડ ઓફિસર",
+    "restoration": "પુનઃસ્થાપન પ્રોજેક્ટ્સ",
+    "alerts": "ચેતવણીઓ",
+    "impact": "અસર અહેવાલ",
+    "admin": "વહીવટ"
+  },
+  "authentication": {
+    "signIn": "સાઇન ઇન",
+    "signOut": "સાઇન આઉટ"
+  },
+  "complaints": {
+    "formTitle": "પાણીની અછત / નુકસાનની ફરિયાદ નોંધાવો",
+    "submit": "ફરિયાદ સબમિટ કરો",
+    "saveOffline": "ઓફલાઇન ડ્રાફ્ટ સાચવો",
+    "downloadReceipt": "રસીદ ડાઉનલોડ (PDF)"
+  },
+  "reports": {
+    "exportCsv": "CSV નિકાસ",
+    "exportPdf": "PDF નિકાસ"
+  },
+  "voice": {
+    "startRecording": "બોલીને ફરિયાદ નોંધાવો",
+    "stopRecording": "રેકોર્ડિંગ રોકો",
+    "speakConfirmation": "પુષ્ટિ સાંભળો"
+  }
+}

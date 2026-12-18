@@ -1,0 +1,43 @@
+{
+  "common": {
+    "appName": "ಜಲಸಂಕಟ ಪರಿಹಾರ ವ್ಯವಸ್ಥೆ",
+    "regionTag": "ವಿದರ್ಭ ಬರ ಪರಿಹಾರ ಕೇಂದ್ರ",
+    "save": "ಉಳಿಸಿ",
+    "cancel": "ರದ್ದುಮಾಡಿ",
+    "submit": "ಸಲ್ಲಿಸಿ",
+    "status": "ಸ್ಥಿತಿ",
+    "district": "ಜಿಲ್ಲೆ",
+    "taluka": "ತಾಲೂಕು",
+    "village": "ಗ್ರಾಮ",
+    "priority": "ಆದ್ಯತೆ"
+  },
+  "navigation": {
+    "overview": "ಅವಲೋಕನ",
+    "map": "ನೇರ ನಕ್ಷೆ",
+    "reports": "ನಾಗರಿಕ ದೂರುಗಳು",
+    "sources": "ಜಲಮೂಲಗಳು",
+    "demand": "ಗ್ರಾಮದ ಬೇಡಿಕೆ",
+    "allocation": "ಸ್ಮಾರ್ಟ್ ಹಂಚಿಕೆ",
+    "tankers": "ಟ್ಯಾಂಕರ್ ಕಾರ್ಯಾಚರಣೆ",
+    "field": "ಕ್ಷೇತ್ರ ಅಧಿಕಾರಿಗಳು",
+    "restoration": "ಪುನರುಜ್ಜೀವನ ಯೋಜನೆಗಳು",
+    "alerts": "ಎಚ್ಚರಿಕೆಗಳು",
+    "impact": "ಪರಿಣಾಮ ವರದಿಗಳು",
+    "admin": "ಆಡಳಿತ"
+  },
+  "authentication": {
+    "signIn": "ಸೈನ್ ಇನ್",
+    "signOut": "ಸೈನ್ ಔಟ್"
+  },
+  "complaints": {
+    "formTitle": "ನೀರಿನ ಕೊರತೆ ದೂರು ದಾಖಲಿಸಿ",
+    "submit": "ದೂರು ಸಲ್ಲಿಸಿ"
+  },
+  "reports": {
+    "exportCsv": "CSV ರಫ್ತು",
+    "exportPdf": "PDF ರಫ್ತು"
+  },
+  "voice": {
+    "startRecording": "ಮಾತನಾಡಿ ದೂರು ಸಲ್ಲಿಸಿ"
+  }
+}

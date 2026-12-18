@@ -1,0 +1,47 @@
+{
+  "common": {
+    "appName": "জলসঙ্কট রেসপন্স ওএস",
+    "regionTag": "বিদর্ভ খরা ত্রাণ কমান্ড কেন্দ্র",
+    "save": "সংরক্ষণ করুন",
+    "cancel": "বাতিল করুন",
+    "submit": "জমা দিন",
+    "status": "অবস্থা",
+    "district": "জেলা",
+    "taluka": "তালুকা",
+    "village": "গ্রাম",
+    "priority": "অগ্রাধিকার"
+  },
+  "navigation": {
+    "overview": "সারাংশ",
+    "map": "লাইভ সংকট মানচিত্র",
+    "reports": "নাগরিক অভিযোগ",
+    "sources": "জলের উৎস",
+    "demand": "গ্রামের চাহিদা",
+    "allocation": "স্মার্ট বণ্টন",
+    "tankers": "ট্যাঙ্কার পরিচালনা",
+    "field": "ফিল্ড অফিসার",
+    "restoration": "পুনরুদ্ধার প্রকল্প",
+    "alerts": "সতর্কতা",
+    "impact": "প্রভাব প্রতিবেদন",
+    "admin": "প্রশাসন"
+  },
+  "authentication": {
+    "signIn": "সাইন ইন",
+    "signOut": "সাইন আউট"
+  },
+  "complaints": {
+    "formTitle": "জল সংকট / ক্ষতিগ্রস্ত উৎসের অভিযোগ জানান",
+    "submit": "অভিযোগ জমা দিন",
+    "saveOffline": "অফলাইন খসড়া সংরক্ষণ",
+    "downloadReceipt": "রসিদ ডাউনলোড (PDF)"
+  },
+  "reports": {
+    "exportCsv": "CSV রপ্তানি",
+    "exportPdf": "PDF রপ্তানি"
+  },
+  "voice": {
+    "startRecording": "বলে অভিযোগ জানান",
+    "stopRecording": "রেকর্ডিং থামান",
+    "speakConfirmation": "নিশ্চিতকরণ শুনুন"
+  }
+}

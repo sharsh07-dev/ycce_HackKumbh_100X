@@ -266,7 +266,7 @@ export const RechargeAndExtractionPage: React.FC = () => {
     queryFn: () => apiFetch(`/analytics/recharge/${selectedStationCode}`),
   });
 
-  const tr = hydro?.trends || {};
+  const trends = hydro?.trends || {};
   const rech = hydro?.recharge || {};
   const ext = hydro?.extraction || {};
 
@@ -288,27 +288,27 @@ export const RechargeAndExtractionPage: React.FC = () => {
           <div className="space-y-2 text-xs">
             <div className="flex justify-between py-1 border-b border-slate-100">
               <span className="text-slate-500">Daily Slope</span>
-              <span className="font-semibold tabular-nums">{tr.daily_slope_m_per_day ?? '—'} m/day</span>
+              <span className="font-semibold tabular-nums">{trends.daily_slope_m_per_day ?? '—'} m/day</span>
             </div>
             <div className="flex justify-between py-1 border-b border-slate-100">
               <span className="text-slate-500">Weekly Slope</span>
-              <span className="font-semibold tabular-nums">{tr.weekly_slope_m_per_day ?? '—'} m/day</span>
+              <span className="font-semibold tabular-nums">{trends.weekly_slope_m_per_day ?? '—'} m/day</span>
             </div>
             <div className="flex justify-between py-1 border-b border-slate-100">
               <span className="text-slate-500">Monthly Slope</span>
-              <span className="font-semibold tabular-nums">{tr.monthly_slope_m_per_day ?? '—'} m/day</span>
+              <span className="font-semibold tabular-nums">{trends.monthly_slope_m_per_day ?? '—'} m/day</span>
             </div>
             <div className="flex justify-between py-1 border-b border-slate-100">
               <span className="text-slate-500">Pre-Monsoon Mean (Mar–May)</span>
-              <span className="font-semibold tabular-nums">{tr.pre_monsoon_mean_m ?? 'N/A'} m_bgl</span>
+              <span className="font-semibold tabular-nums">{trends.pre_monsoon_mean_m ?? 'N/A'} m_bgl</span>
             </div>
             <div className="flex justify-between py-1 border-b border-slate-100">
               <span className="text-slate-500">Post-Monsoon Mean (Oct–Dec)</span>
-              <span className="font-semibold tabular-nums">{tr.post_monsoon_mean_m ?? 'N/A'} m_bgl</span>
+              <span className="font-semibold tabular-nums">{trends.post_monsoon_mean_m ?? 'N/A'} m_bgl</span>
             </div>
             <div className="flex justify-between py-1">
               <span className="text-slate-500">Seasonal Anomaly</span>
-              <span className="font-semibold tabular-nums">{tr.seasonal_groundwater_anomaly_m ?? '—'} m</span>
+              <span className="font-semibold tabular-nums">{trends.seasonal_groundwater_anomaly_m ?? '—'} m</span>
             </div>
           </div>
         </div>

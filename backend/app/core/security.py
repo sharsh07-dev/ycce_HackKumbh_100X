@@ -30,6 +30,10 @@ class RoleName(str, Enum):
     WATER_MANAGER = "water_manager"
     FIELD_OFFICER = "field_officer"
     DROUGHT_DETECTION = "drought_detection"
+    DISTRICT_ADMINISTRATOR = "district_administrator"
+    WATER_RESOURCE_OFFICER = "water_resource_officer"
+    TANKER_OPERATOR = "tanker_operator"
+    CITIZEN_FARMER = "citizen_farmer"
 
 
 def hash_password(password: str) -> str:
