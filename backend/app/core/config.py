@@ -76,6 +76,11 @@ class Settings(BaseSettings):
     GROUNDWATER_AUTO_SEED_DEMO: bool = True
     MAX_DATASET_UPLOAD_MB: int = 25
 
+    # Bhashini Multilingual Translation (Optional; offline template + English fallback active when unset)
+    BHASHINI_API_KEY: str = ""
+    BHASHINI_USER_ID: str = ""
+    BHASHINI_INFERENCE_URL: str = "https://dhruva-api.bhashini.gov.in/services/inference/pipeline"
+
     model_config = SettingsConfigDict(
         env_file=(".env", "../.env"),
         env_file_encoding="utf-8",
