@@ -47,6 +47,15 @@ const storedRefresh = typeof window !== 'undefined' ? localStorage.getItem('aqua
 const rawLang = typeof window !== 'undefined' ? localStorage.getItem('aqua_ui_lang') : null;
 const storedLang: UiLang = rawLang === 'mr' || rawLang === 'hi' ? rawLang : 'en';
 
+function readInitialActivePage(): NavPageId {
+  if (typeof window === 'undefined') return 'jalrakshak-overview';
+  const fromHash = window.location.hash.replace(/^#\/?/, '').trim();
+  if (fromHash) return fromHash as NavPageId;
+  const fromStorage = localStorage.getItem('aqua_active_page');
+  if (fromStorage) return fromStorage as NavPageId;
+  return 'jalrakshak-overview';
+}
+
 export const useAppStore = create<AppState>((set) => ({
   token: storedToken,
   refreshToken: storedRefresh,
@@ -55,7 +64,7 @@ export const useAppStore = create<AppState>((set) => ({
   authConfig: null,
   authModalOpen: false,
   sessionNotice: null,
-  activePage: 'overview',
+  activePage: readInitialActivePage(),
   selectedStationCode: 'NGP-NAG-01',
   uiLang: storedLang,
   setAuth: (token, user, refreshToken, expiresInSec) => {
@@ -92,7 +101,17 @@ export const useAppStore = create<AppState>((set) => ({
       user: readJsonUser(),
     });
   },
-  setActivePage: (activePage) => set({ activePage }),
+  setActivePage: (activePage) => {
+    try {
+      localStorage.setItem('aqua_active_page', activePage);
+      if (typeof window !== 'undefined' && window.location.hash !== `#${activePage}`) {
+        window.history.replaceState(null, '', `#${activePage}`);
+      }
+    } catch {
+      // ignore storage/history errors
+    }
+    set({ activePage });
+  },
   setSelectedStationCode: (selectedStationCode) => set({ selectedStationCode }),
   setUiLang: (uiLang) => {
     try {
