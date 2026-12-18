@@ -199,6 +199,11 @@ def build_district_features(db: Session, district_filter: Optional[str] = None) 
             else:
                 monthly_agg[col] = wide[col].resample("MS").mean()
 
+        # Drop empty resampled calendar months that contain zero real observations
+        monthly_agg = monthly_agg.dropna(how="all")
+        if monthly_agg.empty:
+            continue
+
         if "rainfall_mm" in monthly_agg.columns:
             monthly_agg["spi_1"] = _compute_gamma_like_spi(monthly_agg["rainfall_mm"].fillna(np.nan), 1)
             monthly_agg["spi_3"] = _compute_gamma_like_spi(monthly_agg["rainfall_mm"].fillna(np.nan), 3)

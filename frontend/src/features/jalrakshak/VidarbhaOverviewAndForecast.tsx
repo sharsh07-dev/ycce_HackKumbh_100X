@@ -761,19 +761,22 @@ export const VidarbhaForecastPage: React.FC = () => {
 
   // Combine observed history and predicted trajectory distinctly so users visually tell measured vs predicted apart
   const chartData = useMemo(() => {
-    const obsRows = (timelineData?.timeline || []).slice(-14).map((row: any) => ({
-      date: row.feature_date.slice(0, 7),
-      observedMetric:
-        targetType === 'meteorological'
-          ? row.rainfall_departure_pct
-          : targetType === 'agricultural'
-          ? row.soil_moisture_pct_rank
-          : row.rainfall_departure_pct != null
-          ? Math.round(Math.max(5, Math.min(95, 50 - row.rainfall_departure_pct * 0.4)) * 10) / 10
-          : null,
-      predictedMetric: null,
-      bandRange: null,
-    }));
+    const obsRows = (timelineData?.timeline || [])
+      .map((row: any) => ({
+        date: row.feature_date.slice(0, 7),
+        observedMetric:
+          targetType === 'meteorological'
+            ? row.rainfall_departure_pct
+            : targetType === 'agricultural'
+            ? row.soil_moisture_pct_rank
+            : row.rainfall_departure_pct != null
+            ? Math.round(Math.max(5, Math.min(95, 50 - row.rainfall_departure_pct * 0.4)) * 10) / 10
+            : null,
+        predictedMetric: null,
+        bandRange: null,
+      }))
+      .filter((r: any) => r.observedMetric != null)
+      .slice(-14);
 
     const predRows = (activeFc?.trajectory || []).map((pt: any) => ({
       date: `${pt.window_date.slice(0, 7)} (+${pt.step_day}d)`,
