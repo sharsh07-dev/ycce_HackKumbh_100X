@@ -9,11 +9,11 @@ import { tr } from '../../utils/i18n';
 import type { StationSummary } from '../../types';
 
 const RISK_COLOR: Record<string, string> = {
-  NORMAL: '#34D399',
-  WATCH: '#38BDF8',
-  WARNING: '#FBBF24',
-  CRITICAL: '#FB923C',
-  EMERGENCY: '#EF4444',
+  NORMAL: '#10B981',
+  WATCH: '#8B5CF6',
+  WARNING: '#F59E0B',
+  CRITICAL: '#F97316',
+  EMERGENCY: '#E11D48',
 };
 
 type BasemapId = 'esri_street' | 'esri_topo' | 'osm' | 'offline';
@@ -159,9 +159,9 @@ export const NagpurGisMap: React.FC<{ defaultDistrict?: string; compact?: boolea
     // Subtle regional river corridors so basin hydrography stays visible online & offline
     RIVER_CORRIDORS.forEach((lineCoords) => {
       L.polyline(lineCoords, {
-        color: '#38BDF8',
+        color: '#8B5CF6',
         weight: 2,
-        opacity: 0.65,
+        opacity: 0.6,
         dashArray: '5 4',
       }).addTo(grp);
     });
@@ -169,10 +169,10 @@ export const NagpurGisMap: React.FC<{ defaultDistrict?: string; compact?: boolea
     if (showWaterBodies && data.nagpur_water_bodies?.features?.length) {
       L.geoJSON(data.nagpur_water_bodies, {
         style: {
-          color: '#38BDF8',
+          color: '#8B5CF6',
           weight: 1.5,
-          fillColor: '#38BDF8',
-          fillOpacity: 0.25,
+          fillColor: '#DDD6FE',
+          fillOpacity: 0.35,
         },
         onEachFeature: (feature, layer) => {
           const p = feature.properties || {};
@@ -182,11 +182,11 @@ export const NagpurGisMap: React.FC<{ defaultDistrict?: string; compact?: boolea
     }
 
     filteredStations.forEach((st) => {
-      const color = RISK_COLOR[st.risk_level] || '#94A3B8';
+      const color = RISK_COLOR[st.risk_level] || '#6B6670';
       const hasFault = st.sensor_health !== 'HEALTHY';
       const marker = L.circleMarker([st.latitude, st.longitude], {
         radius: st.risk_level === 'CRITICAL' || st.risk_level === 'EMERGENCY' ? 9 : 7,
-        color: hasFault ? '#FBBF24' : '#F8FAFC',
+        color: hasFault ? '#F59E0B' : '#111116',
         weight: hasFault ? 2.5 : 1.5,
         fillColor: color,
         fillOpacity: 0.9,
@@ -205,9 +205,9 @@ export const NagpurGisMap: React.FC<{ defaultDistrict?: string; compact?: boolea
       data.active_tickets.forEach((t: any) => {
         const pin = L.circleMarker([t.latitude + 0.004, t.longitude + 0.004], {
           radius: 4.5,
-          color: '#F8FAFC',
+          color: '#111116',
           weight: 1.5,
-          fillColor: '#EF4444',
+          fillColor: '#E11D48',
           fillOpacity: 1,
         });
         pin.bindTooltip(`Active Field Ticket: ${t.ticket_code} (${t.status})`);
@@ -222,7 +222,7 @@ export const NagpurGisMap: React.FC<{ defaultDistrict?: string; compact?: boolea
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold text-[#F8FAFC]">{tr('gisTitle', uiLang)}</h1>
+          <h1 className="text-lg font-semibold text-[#111116]">{tr('gisTitle', uiLang)}</h1>
           <p className="text-xs text-slate-600">
             {tr('gisSub', uiLang)}
           </p>
@@ -273,7 +273,7 @@ export const NagpurGisMap: React.FC<{ defaultDistrict?: string; compact?: boolea
             aria-label="Basemap Layer"
             value={basemap}
             onChange={(e) => setBasemap(e.target.value as BasemapId)}
-            className="px-2.5 py-1.5 border border-slate-300 rounded bg-white font-medium text-[#F8FAFC]"
+            className="px-2.5 py-1.5 border border-slate-300 rounded bg-white font-medium text-[#111116]"
           >
             {Object.entries(BASEMAPS).map(([id, cfg]) => (
               <option key={id} value={id}>
@@ -315,7 +315,7 @@ export const NagpurGisMap: React.FC<{ defaultDistrict?: string; compact?: boolea
               <div className="flex items-start justify-between">
                 <div>
                   <div className="text-xs font-semibold text-teal-700">{drawerStation.station_code}</div>
-                  <h2 className="text-base font-semibold text-[#F8FAFC]">{drawerStation.name}</h2>
+                  <h2 className="text-base font-semibold text-[#111116]">{drawerStation.name}</h2>
                   <div className="text-xs text-slate-500">
                     {drawerStation.taluka}, {drawerStation.district}
                   </div>
@@ -363,7 +363,7 @@ export const NagpurGisMap: React.FC<{ defaultDistrict?: string; compact?: boolea
 
               <button
                 onClick={() => setActivePage(user?.role === 'field_officer' ? 'field-operations' : 'digital-twin')}
-                className="w-full py-2 rounded bg-[#0284C7] text-white text-xs font-medium hover:bg-[#0369A1]"
+                className="w-full py-2 rounded bg-[#0E0E12] text-white text-xs font-medium hover:bg-[#27272F]"
               >
                 {user?.role === 'field_officer' ? 'Open Assigned Field Inspections' : 'Open Full Station Digital Twin'}
               </button>

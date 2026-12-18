@@ -10,7 +10,13 @@ export const UI_LANGUAGES: Array<{ code: UiLang; badge: string; native: string; 
 
 const NAV_TAB_TRANSLATIONS: Record<UiLang, Record<NavPageId, string>> = {
   en: {
-    overview: 'Overview',
+    'jalrakshak-overview': 'Vidarbha Overview',
+    'jalrakshak-forecast': '30/60/90d Forecast',
+    'jalrakshak-groundwater': 'GW Intelligence',
+    'jalrakshak-agri': 'Agri Stress',
+    'jalrakshak-models': 'Sources & Models',
+    'jalrakshak-planning': 'Warnings & Plan',
+    overview: 'Station Overview',
     'drought-detection': 'Drought Detection',
     'crisis-command': 'Crisis Alerts',
     'forecast-studio': 'Forecasts',
@@ -29,6 +35,12 @@ const NAV_TAB_TRANSLATIONS: Record<UiLang, Record<NavPageId, string>> = {
     administration: 'Admin',
   },
   mr: {
+    'jalrakshak-overview': 'विदर्भ सारांश',
+    'jalrakshak-forecast': '३०/६०/९० दि. अंदाज',
+    'jalrakshak-groundwater': 'भूजल बुद्धिमत्ता',
+    'jalrakshak-agri': 'कृषी ताण',
+    'jalrakshak-models': 'स्रोत व मॉडेल्स',
+    'jalrakshak-planning': 'सूचना व नियोजन',
     overview: 'सारांश',
     'drought-detection': 'दुष्काळ ओळख',
     'crisis-command': 'संकट सूचना',
@@ -48,6 +60,12 @@ const NAV_TAB_TRANSLATIONS: Record<UiLang, Record<NavPageId, string>> = {
     administration: 'प्रशासन',
   },
   hi: {
+    'jalrakshak-overview': 'विदर्भ सारांश',
+    'jalrakshak-forecast': '30/60/90 दि. पूर्वानुमान',
+    'jalrakshak-groundwater': 'भूजल बुद्धिमत्ता',
+    'jalrakshak-agri': 'कृषि तनाव',
+    'jalrakshak-models': 'स्रोत व मॉडल',
+    'jalrakshak-planning': 'चेतावनी व योजना',
     overview: 'सारांश',
     'drought-detection': 'सूखा पहचान',
     'crisis-command': 'संकट अलर्ट',

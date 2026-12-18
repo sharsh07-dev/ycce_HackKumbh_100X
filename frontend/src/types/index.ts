@@ -1,6 +1,12 @@
 export type RoleName = 'policymaker' | 'researcher' | 'water_manager' | 'field_officer' | 'drought_detection';
 
 export type NavPageId =
+  | 'jalrakshak-overview'
+  | 'jalrakshak-forecast'
+  | 'jalrakshak-groundwater'
+  | 'jalrakshak-agri'
+  | 'jalrakshak-models'
+  | 'jalrakshak-planning'
   | 'overview'
   | 'drought-detection'
   | 'gis'

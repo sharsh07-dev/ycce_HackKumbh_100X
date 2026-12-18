@@ -41,30 +41,30 @@ export const SignInForm: React.FC<AuthFormProps> = ({
     <form onSubmit={handleSubmit} className="space-y-3.5">
       {err && <div className="p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">{err}</div>}
       <div>
-        <label className="block text-xs font-medium text-[#CBD5E1] mb-1">Username or Email</label>
+        <label className="block text-xs font-medium text-[#322F37] mb-1">Username or Email</label>
         <input
           required
           value={identifier}
           onChange={(e) => setIdentifier(e.target.value)}
-          className="w-full px-3 py-2 border border-white/15 rounded-lg text-sm"
+          className="w-full px-3 py-2 border border-[#E4D8DF] rounded-xl text-sm"
           placeholder="policymaker or email@aquasentinel.gov.in"
         />
       </div>
       <div>
-        <label className="block text-xs font-medium text-[#CBD5E1] mb-1">Password</label>
+        <label className="block text-xs font-medium text-[#322F37] mb-1">Password</label>
         <div className="relative">
           <input
             required
             type={showPw ? 'text' : 'password'}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-3 py-2 border border-white/15 rounded-lg text-sm pr-9"
+            className="w-full px-3 py-2 border border-[#E4D8DF] rounded-xl text-sm pr-9"
             placeholder="Enter password"
           />
           <button
             type="button"
             onClick={() => setShowPw((v) => !v)}
-            className="absolute right-2.5 top-2.5 text-[#94A3B8] hover:text-[#38BDF8]"
+            className="absolute right-2.5 top-2.5 text-[#8C858E] hover:text-[#111116]"
             title="Toggle password visibility"
           >
             {showPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -74,7 +74,7 @@ export const SignInForm: React.FC<AuthFormProps> = ({
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-2.5 rounded-lg bg-gradient-to-r from-[#38BDF8] to-[#818CF8] text-[#0F172A] text-sm font-bold hover:opacity-95 disabled:opacity-50 transition-opacity"
+        className="w-full py-2.5 rounded-2xl livo-gradient-btn text-sm font-semibold disabled:opacity-50"
       >
         {loading ? 'Signing in...' : submitLoginLabel}
       </button>
@@ -224,7 +224,7 @@ export const RegisterForm: React.FC<AuthFormProps> = ({ onSuccess }) => {
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-2.5 rounded-lg bg-gradient-to-r from-[#38BDF8] to-[#818CF8] text-[#0F172A] font-bold hover:opacity-95 disabled:opacity-50 transition-opacity"
+        className="w-full py-2.5 rounded-2xl livo-gradient-btn font-semibold disabled:opacity-50"
       >
         {loading ? 'Creating account...' : 'Create Account'}
       </button>

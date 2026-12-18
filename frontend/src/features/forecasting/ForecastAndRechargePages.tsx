@@ -75,7 +75,7 @@ export const ForecastStudioPage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold text-[#F8FAFC]">{tr('forecastTitle', uiLang)}</h1>
+          <h1 className="text-lg font-semibold text-[#111116]">{tr('forecastTitle', uiLang)}</h1>
           <p className="text-xs text-slate-600">
             {tr('forecastSub', uiLang)}
           </p>
@@ -85,7 +85,7 @@ export const ForecastStudioPage: React.FC = () => {
             <button
               onClick={() => setStudioMode('researcher')}
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded font-medium ${
-                studioMode === 'researcher' ? 'bg-[#0284C7] text-white' : 'text-slate-600 hover:text-slate-900'
+                studioMode === 'researcher' ? 'bg-[#0E0E12] text-white' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <FlaskConical className="h-3.5 w-3.5" />
@@ -94,7 +94,7 @@ export const ForecastStudioPage: React.FC = () => {
             <button
               onClick={() => setStudioMode('forecast')}
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded font-medium ${
-                studioMode === 'forecast' ? 'bg-[#0284C7] text-white' : 'text-slate-600 hover:text-slate-900'
+                studioMode === 'forecast' ? 'bg-[#0E0E12] text-white' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <TrendingUp className="h-3.5 w-3.5" />
@@ -120,7 +120,7 @@ export const ForecastStudioPage: React.FC = () => {
               <button
                 onClick={() => refreshMut.mutate()}
                 disabled={refreshMut.isPending}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0284C7] text-white text-xs font-medium"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0E0E12] text-white text-xs font-medium"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${refreshMut.isPending ? 'animate-spin' : ''}`} />
                 Refresh Forecasts
@@ -142,7 +142,7 @@ export const ForecastStudioPage: React.FC = () => {
             key={h}
             onClick={() => setHorizon(h)}
             className={`px-4 py-1.5 rounded text-xs font-semibold border ${
-              horizon === h ? 'bg-[#0284C7] text-white border-[#38BDF8]' : 'bg-white text-slate-700 border-slate-300'
+              horizon === h ? 'bg-[#0E0E12] text-white border-[#8B5CF6]' : 'bg-white text-slate-700 border-slate-300'
             }`}
           >
             {h === '7d' ? '7-Day Horizon' : h === '1m' ? '1-Month Horizon' : '6-Month Horizon'}
@@ -154,12 +154,12 @@ export const ForecastStudioPage: React.FC = () => {
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
           <div className="bg-white border border-slate-200 rounded-lg p-3.5">
             <div className="text-[11px] text-slate-500">Active Model</div>
-            <div className="text-sm font-semibold text-[#F8FAFC] mt-0.5">{activeFc.model_name}</div>
+            <div className="text-sm font-semibold text-[#111116] mt-0.5">{activeFc.model_name}</div>
             <div className="text-[11px] text-slate-500">{activeFc.model_version}</div>
           </div>
           <div className="bg-white border border-slate-200 rounded-lg p-3.5">
             <div className="text-[11px] text-slate-500">Latest Valid Cutoff</div>
-            <div className="text-sm font-semibold text-[#F8FAFC] mt-0.5 tabular-nums">{activeFc.latest_valid_observation_m} m_bgl</div>
+            <div className="text-sm font-semibold text-[#111116] mt-0.5 tabular-nums">{activeFc.latest_valid_observation_m} m_bgl</div>
             <div className="text-[11px] text-slate-500">{activeFc.input_cutoff.slice(0, 10)}</div>
           </div>
           <div className="bg-white border border-slate-200 rounded-lg p-3.5">
@@ -181,34 +181,34 @@ export const ForecastStudioPage: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div className="lg:col-span-2 bg-white border border-slate-200 rounded-lg p-5">
-          <h2 className="text-sm font-semibold text-[#F8FAFC] mb-1">Forecast Path &amp; 90% Range</h2>
+          <h2 className="text-sm font-semibold text-[#111116] mb-1">Forecast Path &amp; 90% Range</h2>
           <p className="text-xs text-slate-500 mb-4">Shaded area shows the 90% uncertainty range (m below ground).</p>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#EFE6EB" />
                 <XAxis dataKey="date" tick={{ fontSize: 10 }} />
                 <YAxis reversed domain={['auto', 'auto']} tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Area type="monotone" dataKey="upper" stroke="none" fill="#1E3A5F" fillOpacity={0.65} name="Upper 90%" />
-                <Area type="monotone" dataKey="lower" stroke="none" fill="#0F172A" fillOpacity={0.85} name="Lower 90%" />
-                <Line type="monotone" dataKey="predicted" name="Predicted Depth (m_bgl)" stroke="#38BDF8" strokeWidth={2.5} dot={{ r: 3 }} />
+                <Area type="monotone" dataKey="upper" stroke="none" fill="#EDE9FE" fillOpacity={0.75} name="Upper 90%" />
+                <Area type="monotone" dataKey="lower" stroke="none" fill="#FFFFFF" fillOpacity={1} name="Lower 90%" />
+                <Line type="monotone" dataKey="predicted" name="Predicted Depth (m_bgl)" stroke="#111116" strokeWidth={2.5} dot={{ r: 3 }} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-lg p-5">
-          <h2 className="text-sm font-semibold text-[#F8FAFC] mb-1">Key Forecast Drivers (SHAP)</h2>
+          <h2 className="text-sm font-semibold text-[#111116] mb-1">Key Forecast Drivers (SHAP)</h2>
           <p className="text-xs text-slate-500 mb-3">Main factors influencing this prediction.</p>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={attrData} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#EFE6EB" />
                 <XAxis type="number" tick={{ fontSize: 10 }} />
                 <YAxis dataKey="feature" type="category" width={115} tick={{ fontSize: 10 }} />
                 <Tooltip />
-                <Bar dataKey="contribution" fill="#A78BFA" />
+                <Bar dataKey="contribution" fill="#EC4899" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -217,7 +217,7 @@ export const ForecastStudioPage: React.FC = () => {
 
       {/* Model Comparison Benchmark Table */}
       <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-[#F8FAFC]">
+        <div className="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-[#111116]">
           Chronological Holdout Benchmark ({horizon} Horizon)
         </div>
         <div className="overflow-x-auto">
@@ -237,7 +237,7 @@ export const ForecastStudioPage: React.FC = () => {
             <tbody className="divide-y divide-slate-100">
               {comparisonRows.map((r: any) => (
                 <tr key={r.model_family} className={r.is_champion ? 'bg-teal-50/60 font-medium' : ''}>
-                  <td className="px-4 py-2 font-semibold text-[#F8FAFC]">{r.model_family}</td>
+                  <td className="px-4 py-2 font-semibold text-[#111116]">{r.model_family}</td>
                   <td className="px-4 py-2">{r.is_champion ? 'CHAMPION' : '—'}</td>
                   <td className="px-4 py-2 tabular-nums">{r.mae_m}</td>
                   <td className="px-4 py-2 tabular-nums">{r.rmse_m}</td>
@@ -274,7 +274,7 @@ export const RechargeAndExtractionPage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold text-[#F8FAFC]">{tr('rechargeTitle', uiLang)}</h1>
+          <h1 className="text-lg font-semibold text-[#111116]">{tr('rechargeTitle', uiLang)}</h1>
           <p className="text-xs text-slate-600">
             {tr('rechargeSub', uiLang)}
           </p>
@@ -284,7 +284,7 @@ export const RechargeAndExtractionPage: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
-          <h2 className="text-sm font-semibold text-[#F8FAFC]">Water-Table Trends & Seasonal Fluctuation</h2>
+          <h2 className="text-sm font-semibold text-[#111116]">Water-Table Trends & Seasonal Fluctuation</h2>
           <div className="space-y-2 text-xs">
             <div className="flex justify-between py-1 border-b border-slate-100">
               <span className="text-slate-500">Daily Slope</span>
@@ -314,7 +314,7 @@ export const RechargeAndExtractionPage: React.FC = () => {
         </div>
 
         <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
-          <h2 className="text-sm font-semibold text-[#F8FAFC]">WTF Recharge Estimation</h2>
+          <h2 className="text-sm font-semibold text-[#111116]">WTF Recharge Estimation</h2>
           <div className="space-y-2 text-xs">
             <div className="flex justify-between py-1 border-b border-slate-100">
               <span className="text-slate-500">Measured 90d Rise (Δh)</span>
@@ -350,12 +350,12 @@ export const RechargeAndExtractionPage: React.FC = () => {
 
         <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#F8FAFC]">CGWB Extraction Stage</h2>
+            <h2 className="text-sm font-semibold text-[#111116]">CGWB Extraction Stage</h2>
             <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-[10px] font-semibold">
               {ext.data_status || 'UNKNOWN'}
             </span>
           </div>
-          <div className="text-3xl font-semibold text-[#F8FAFC] tabular-nums">
+          <div className="text-3xl font-semibold text-[#111116] tabular-nums">
             {ext.stage_of_extraction_pct !== null && ext.stage_of_extraction_pct !== undefined ? `${ext.stage_of_extraction_pct}%` : 'UNKNOWN'}
           </div>
           <div className="text-xs font-semibold text-teal-800">Category: {ext.extraction_category || 'UNKNOWN'}</div>

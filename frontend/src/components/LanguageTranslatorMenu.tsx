@@ -39,21 +39,21 @@ export const LanguageTranslatorMenu: React.FC = () => {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/15 bg-[#1E293B]/70 hover:border-[#38BDF8]/45 text-xs font-medium text-[#E2E8F0] transition-colors"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#ECE2E7] bg-white hover:border-[#8B5CF6]/45 text-xs font-medium text-[#111116] transition-colors shadow-2xs"
         title="Translate dashboard language (English / Marathi / Hindi)"
         aria-label="Language translator"
       >
-        <Languages className="h-4 w-4 text-[#38BDF8]" />
+        <Languages className="h-4 w-4 text-[#EC4899]" />
         <span className="font-semibold">{active.badge}</span>
-        <ChevronDown className={`h-3.5 w-3.5 text-[#94A3B8] transition-transform ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`h-3.5 w-3.5 text-[#8C858E] transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
         <div
           ref={menuRef}
-          className="absolute right-0 mt-1.5 w-44 bg-[#0F172A]/95 backdrop-blur-xl border border-white/15 rounded-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.65)] py-1 z-50"
+          className="absolute right-0 mt-1.5 w-44 bg-white border border-[#ECE2E7] rounded-2xl shadow-[0_14px_36px_-10px_rgba(139,92,246,0.22)] py-1 z-50"
         >
-          <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#94A3B8] border-b border-white/10">
+          <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#8C858E] border-b border-[#F3EAEE]">
             Interface Language
           </div>
           {UI_LANGUAGES.map((lang) => {
@@ -67,14 +67,14 @@ export const LanguageTranslatorMenu: React.FC = () => {
                   setOpen(false);
                 }}
                 className={`w-full px-3 py-2 text-left text-xs flex items-center justify-between transition-colors ${
-                  selected ? 'bg-[#38BDF8]/15 text-[#38BDF8] font-semibold' : 'text-[#CBD5E1] hover:bg-white/[0.06]'
+                  selected ? 'bg-[#FDF2F8] text-[#111116] font-semibold' : 'text-[#524E57] hover:bg-[#FDF7F9]'
                 }`}
               >
                 <span>
                   {lang.native}{' '}
-                  <span className="text-[11px] text-[#94A3B8] font-normal">({lang.label})</span>
+                  <span className="text-[11px] text-[#8C858E] font-normal">({lang.label})</span>
                 </span>
-                {selected && <Check className="h-3.5 w-3.5 text-[#38BDF8]" />}
+                {selected && <Check className="h-3.5 w-3.5 text-[#EC4899]" />}
               </button>
             );
           })}

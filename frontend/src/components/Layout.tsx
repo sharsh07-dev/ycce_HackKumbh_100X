@@ -21,6 +21,8 @@ import {
   ShieldAlert,
   ShieldCheck,
   Sliders,
+  Sparkles,
+  Sprout,
   Users,
   X,
 } from 'lucide-react';
@@ -34,7 +36,13 @@ import { AuthModal } from './AuthModal';
 import { LanguageTranslatorMenu } from './LanguageTranslatorMenu';
 
 const NAV_TABS: Array<{ id: NavPageId; label: string; icon: React.ComponentType<{ className?: string }> }> = [
-  { id: 'overview', label: 'Overview', icon: BarChart3 },
+  { id: 'jalrakshak-overview', label: 'Vidarbha Overview', icon: Sparkles },
+  { id: 'jalrakshak-forecast', label: '30/60/90d Forecast', icon: Flame },
+  { id: 'jalrakshak-groundwater', label: 'GW Intelligence', icon: Droplets },
+  { id: 'jalrakshak-agri', label: 'Agri Stress', icon: Sprout },
+  { id: 'jalrakshak-models', label: 'Sources & Models', icon: Database },
+  { id: 'jalrakshak-planning', label: 'Warnings & Plan', icon: AlertTriangle },
+  { id: 'overview', label: 'Station Overview', icon: BarChart3 },
   { id: 'drought-detection', label: 'Drought Detection', icon: Flame },
   { id: 'crisis-command', label: 'Crisis Alerts', icon: AlertTriangle },
   { id: 'forecast-studio', label: 'Forecasts', icon: Droplets },
@@ -55,7 +63,7 @@ const NAV_TABS: Array<{ id: NavPageId; label: string; icon: React.ComponentType<
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, sessionNotice, setSessionNotice, activePage, setActivePage, setAuthModalOpen, uiLang } = useAppStore();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navBarRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLElement>(null);
 
@@ -79,166 +87,164 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.gsap-htab',
-        { x: -6, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.28, stagger: 0.025, ease: 'power2.out', clearProps: 'transform,opacity' }
+        { y: -5, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.28, stagger: 0.025, ease: 'power2.out', clearProps: 'transform,opacity' }
       );
     }, bar);
     return () => ctx.revert();
   }, [user?.role]);
 
-  const SidebarBody = () => (
-    <div className="flex flex-col h-full">
-      {/* Sidebar Header (mirrors Streamlit st.sidebar brand) */}
-      <div className="px-5 py-5 border-b border-white/[0.06] flex items-center justify-between gap-2">
-        <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#38BDF8] to-[#818CF8] flex items-center justify-center shadow-[0_4px_16px_rgba(56,189,248,0.35)]">
-            <Droplets className="h-5 w-5 text-[#0F172A]" />
-          </div>
-          <div className="leading-tight">
-            <div className="text-sm font-bold text-[#F8FAFC] tracking-tight">AquaSentinel AI</div>
-            <div className="text-[11px] font-medium text-[#38BDF8]">{tr('regionTag', uiLang)}</div>
-          </div>
-        </div>
-        <button
-          onClick={() => setSidebarOpen(false)}
-          className="lg:hidden p-1.5 rounded-lg text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/10"
-          aria-label="Close navigation"
-        >
-          <X className="h-4 w-4" />
-        </button>
-      </div>
-
-      {/* Vertical Frosted Navigation Menu */}
-      <div ref={navBarRef} className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
-        <div className="px-2.5 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#94A3B8]">
-          Interactive Modules
-        </div>
-        {visibleTabs.map((item) => {
-          const Icon = item.icon;
-          const active = activePage === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => {
-                setActivePage(item.id);
-                setSidebarOpen(false);
-              }}
-              className={`gsap-htab w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] transition-all text-left ${
-                active
-                  ? 'bg-gradient-to-r from-[#38BDF8]/20 to-[#818CF8]/15 text-[#38BDF8] font-semibold border border-[#38BDF8]/35 shadow-[0_4px_14px_rgba(56,189,248,0.12)]'
-                  : 'text-[#CBD5E1] hover:text-[#F8FAFC] hover:bg-white/[0.06] font-medium border border-transparent'
-              }`}
-            >
-              <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-[#38BDF8]' : 'text-[#94A3B8]'}`} />
-              <span className="truncate">{getNavLabel(item.id, uiLang)}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Sidebar Bottom Session & Architecture Footer */}
-      <div className="p-4 border-t border-white/[0.06] space-y-3 bg-[#0F172A]/40">
-        {user && (
-          <div className="p-2.5 rounded-xl bg-[#1E293B]/55 border border-white/10">
-            <div className="text-xs font-semibold text-[#F8FAFC] truncate">{user.full_name}</div>
-            <div className="text-[10px] uppercase tracking-wider text-[#34D399] font-semibold mt-0.5">
-              {user.role.replace('_', ' ')}
-            </div>
-          </div>
-        )}
-        <div className="text-center text-[11px] text-[#64748B]">
-          XGBoost · Random Forest · LSTM · CGWB
-        </div>
-      </div>
-    </div>
-  );
-
   return (
-    <div className="min-h-screen flex bg-transparent text-[#E2E8F0]">
-      {/* Desktop Frosted Glass Sidebar (exact stSidebar style) */}
-      <aside
-        data-testid="stSidebar"
-        className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen bg-[#0F172A]/65 backdrop-blur-md border-r border-white/[0.06]"
-      >
-        <SidebarBody />
-      </aside>
-
-      {/* Mobile Drawer Backdrop */}
-      {sidebarOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden flex">
-          <div className="fixed inset-0 bg-black/65 backdrop-blur-xs" onClick={() => setSidebarOpen(false)} />
-          <aside className="relative z-50 w-64 max-w-[82vw] h-full bg-[#0F172A]/95 backdrop-blur-md border-r border-white/10 flex flex-col">
-            <SidebarBody />
-          </aside>
-        </div>
-      )}
-
-      {/* Main Content Area */}
-      <div className="flex-1 min-w-0 flex flex-col">
-        {/* Top Glass Action Bar */}
-        <header className="sticky top-0 z-20 bg-[#0F172A]/55 backdrop-blur-md border-b border-white/[0.06] px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <button
-              onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-lg bg-[#1E293B]/60 border border-white/10 text-[#E2E8F0] hover:border-[#38BDF8]/40"
-              aria-label="Open navigation"
-            >
-              <Menu className="h-4 w-4" />
-            </button>
-            <div className="hidden sm:flex items-center gap-2 text-xs text-[#94A3B8]">
-              <span className="h-2 w-2 rounded-full bg-[#34D399] animate-pulse" />
-              <span>Multi-Source Hydro-Climate &amp; Drought Intelligence OS</span>
+    /* Outer Violet -> Magenta Rose -> Warm Orange aura border */
+    <div className="min-h-screen p-2 sm:p-3.5 bg-gradient-to-br from-[#8B5CF6]/45 via-[#EC4899]/35 to-[#F97316]/45">
+      {/* Main Rounded Luminous Rose-Blush Stage */}
+      <div className="min-h-[calc(100vh-1.75rem)] flex flex-col rounded-[26px] bg-gradient-to-b from-[#FFFCFD] via-[#FDF2F5] to-[#FEF5F2] border border-white/80 shadow-[0_24px_80px_-20px_rgba(17,17,22,0.16)] overflow-x-clip">
+        {/* Clean Livo Minimal Sticky Top Bar */}
+        <header className="sticky top-0 z-30 rounded-t-[26px] bg-white/80 backdrop-blur-xl border-b border-[#ECE2E7]/80 px-4 sm:px-8 shrink-0">
+          <div className="max-w-[1440px] mx-auto h-16 flex items-center justify-between gap-4">
+            {/* Left Obsidian Logo Mark */}
+            <div className="flex items-center gap-3 shrink-0">
+              <button
+                onClick={() => setMobileMenuOpen((v) => !v)}
+                className="lg:hidden p-2 rounded-full border border-[#ECE2E7] bg-white text-[#111116]"
+                aria-label="Toggle navigation"
+              >
+                {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              </button>
+              <div className="h-10 w-10 rounded-2xl bg-[#0E0E12] text-white flex items-center justify-center shadow-[0_6px_18px_-4px_rgba(14,14,18,0.45)]">
+                <Droplets className="h-4 w-4 text-white" />
+              </div>
+              <div className="leading-tight hidden sm:block">
+                <div className="text-sm font-bold tracking-tight text-[#111116]">AquaSentinel AI</div>
+                <div className="text-[10px] font-medium text-[#6B6670]">{tr('regionTag', uiLang)}</div>
+              </div>
             </div>
-          </div>
 
-          <div className="flex items-center gap-2.5">
-            <LanguageTranslatorMenu />
-            {user ? (
-              <div className="flex items-center gap-2 pl-2 border-l border-white/10">
+            {/* Centered Minimal Horizontal Navigation Links */}
+            <nav
+              ref={navBarRef}
+              aria-label="Primary sections"
+              className="hidden lg:flex items-center gap-1 max-w-[780px] overflow-x-auto no-scrollbar py-1"
+            >
+              {visibleTabs.map((item) => {
+                const Icon = item.icon;
+                const active = activePage === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => setActivePage(item.id)}
+                    className={`gsap-htab relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-all shrink-0 ${
+                      active
+                        ? 'bg-[#0E0E12] text-white font-semibold shadow-sm'
+                        : 'text-[#524E57] hover:text-[#111116] hover:bg-white/90 font-medium'
+                    }`}
+                  >
+                    <Icon className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-[#F472B6]' : 'text-[#8C858E]'}`} />
+                    <span>{getNavLabel(item.id, uiLang)}</span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* Right Minimal Circular Action Controls */}
+            <div className="flex items-center gap-2 shrink-0">
+              <LanguageTranslatorMenu />
+              {user ? (
+                <div className="flex items-center gap-2 pl-2 border-l border-[#ECE2E7]">
+                  <div className="text-right leading-tight hidden xl:block">
+                    <div className="text-xs font-semibold text-[#111116]">{user.full_name}</div>
+                    <div className="text-[10px] uppercase tracking-wider font-bold livo-gradient-text">
+                      {user.role.replace('_', ' ')}
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => setAuthModalOpen(true)}
+                    className="h-9 w-9 rounded-full border border-[#ECE2E7] bg-white hover:border-[#8B5CF6]/45 text-[#111116] flex items-center justify-center transition-colors shadow-2xs"
+                    title="Session & Password"
+                  >
+                    <KeyRound className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    onClick={logoutSession}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#FECDD3] bg-[#FFF1F2] text-xs font-semibold text-[#BE123C] hover:bg-[#FFE4E6] transition-colors"
+                    title="Sign out"
+                  >
+                    <LogOut className="h-3.5 w-3.5" />
+                    <span className="hidden md:inline">{tr('signOut', uiLang)}</span>
+                  </button>
+                </div>
+              ) : (
                 <button
                   onClick={() => setAuthModalOpen(true)}
-                  className="p-1.5 rounded-lg bg-[#1E293B]/70 border border-white/10 text-[#CBD5E1] hover:text-[#38BDF8] hover:border-[#38BDF8]/40 transition-colors"
-                  title="Session & Password"
+                  className="livo-gradient-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold"
                 >
-                  <KeyRound className="h-3.5 w-3.5" />
+                  <LogIn className="h-3.5 w-3.5" />
+                  {tr('signIn', uiLang)}
                 </button>
-                <button
-                  onClick={logoutSession}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#EF4444]/15 border border-[#EF4444]/35 text-xs font-medium text-[#FCA5A5] hover:bg-[#EF4444]/25 transition-colors"
-                  title="Sign out"
-                >
-                  <LogOut className="h-3.5 w-3.5" />
-                  <span className="hidden md:inline">{tr('signOut', uiLang)}</span>
-                </button>
-              </div>
-            ) : (
-              <button
-                onClick={() => setAuthModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#38BDF8] to-[#818CF8] text-[#0F172A] text-xs font-bold hover:opacity-95 transition-opacity"
-              >
-                <LogIn className="h-3.5 w-3.5" />
-                {tr('signIn', uiLang)}
-              </button>
-            )}
+              )}
+            </div>
           </div>
+
+          {/* Mobile Drawer Dropdown */}
+          {mobileMenuOpen && (
+            <div className="lg:hidden pb-3 pt-1 flex flex-wrap gap-1.5 border-t border-[#ECE2E7]">
+              {visibleTabs.map((item) => {
+                const Icon = item.icon;
+                const active = activePage === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => {
+                      setActivePage(item.id);
+                      setMobileMenuOpen(false);
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs ${
+                      active ? 'bg-[#0E0E12] text-white font-semibold' : 'bg-white border border-[#ECE2E7] text-[#524E57]'
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    <span>{getNavLabel(item.id, uiLang)}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </header>
 
         {sessionNotice && (
-          <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-4">
-            <div className="p-3 rounded-xl bg-[#FBBF24]/15 border border-[#FBBF24]/35 text-xs text-[#FDE68A] flex items-center justify-between">
+          <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-8 pt-4">
+            <div className="p-3 rounded-2xl bg-[#FFF7ED] border border-[#FED7AA] text-xs text-[#9A3412] flex items-center justify-between">
               <span>{sessionNotice}</span>
-              <button onClick={() => setSessionNotice(null)} className="text-[#FBBF24] font-semibold hover:underline">
+              <button onClick={() => setSessionNotice(null)} className="font-semibold hover:underline">
                 Dismiss
               </button>
             </div>
           </div>
         )}
 
+        {/* Luminous Rose-Blush Content Workspace */}
         <main ref={mainRef} className="flex-1 w-full">
-          <div key={activePage} className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 w-full">
+          <div key={activePage} className="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 w-full">
             {children}
           </div>
         </main>
+
+        {/* Bottom Clean White Partner / Telemetry Strip (matches Livo AI footer bar) */}
+        <footer className="bg-white border-t border-[#ECE2E7] rounded-b-[26px] px-6 py-4">
+          <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-[#6B6670]">
+            <div className="flex items-center gap-2 font-medium text-[#111116]">
+              <Sparkles className="h-3.5 w-3.5 text-[#EC4899]" />
+              <span>Real-time CGWB DWLR QC · 35-District Drought ML · Policy RAG</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-4 text-[11px] font-semibold text-[#111116]/75 tracking-tight">
+              <span>CGWB DWLR</span>
+              <span>CHIRPS + MODIS</span>
+              <span>XGBoost 96%</span>
+              <span>Atal Bhujal</span>
+              <span>Maharashtra Act</span>
+            </div>
+          </div>
+        </footer>
       </div>
 
       <AuthModal />

@@ -22,6 +22,18 @@ import {
 } from './features/field-operations/FieldMultilingualReportsPages';
 import { EvaluationLabPage, AdministrationPage } from './features/evaluation/EvaluationAndAdminPages';
 import { DroughtDetectionPage } from './features/drought/DroughtDetectionPage';
+import {
+  VidarbhaForecastPage,
+  VidarbhaOverviewPage,
+} from './features/jalrakshak/VidarbhaOverviewAndForecast';
+import {
+  VidarbhaAgriPage,
+  VidarbhaGroundwaterPage,
+} from './features/jalrakshak/VidarbhaGwAndAgri';
+import {
+  VidarbhaDataModelsPage,
+  VidarbhaPlanningPage,
+} from './features/jalrakshak/VidarbhaDataModelsAndPlanning';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -97,6 +109,18 @@ const AuthLifecycleSync: React.FC = () => {
 const ActiveView: React.FC = () => {
   const activePage = useAppStore((s) => s.activePage);
   switch (activePage) {
+    case 'jalrakshak-overview':
+      return <VidarbhaOverviewPage />;
+    case 'jalrakshak-forecast':
+      return <VidarbhaForecastPage />;
+    case 'jalrakshak-groundwater':
+      return <VidarbhaGroundwaterPage />;
+    case 'jalrakshak-agri':
+      return <VidarbhaAgriPage />;
+    case 'jalrakshak-models':
+      return <VidarbhaDataModelsPage />;
+    case 'jalrakshak-planning':
+      return <VidarbhaPlanningPage />;
     case 'overview':
       return <OverviewPage />;
     case 'drought-detection':

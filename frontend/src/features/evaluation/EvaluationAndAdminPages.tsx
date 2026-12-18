@@ -33,7 +33,7 @@ export const EvaluationLabPage: React.FC = () => {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-lg font-semibold text-[#F8FAFC]">{tr('evalTitle', uiLang)}</h1>
+        <h1 className="text-lg font-semibold text-[#111116]">{tr('evalTitle', uiLang)}</h1>
         <p className="text-xs text-slate-600">
           {tr('evalSub', uiLang)}
         </p>
@@ -55,7 +55,7 @@ export const EvaluationLabPage: React.FC = () => {
           <button
             onClick={() => runMut.mutate()}
             disabled={runMut.isPending}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#0284C7] text-white text-xs font-medium"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#0E0E12] text-white text-xs font-medium"
           >
             <Play className="h-3.5 w-3.5" />
             {runMut.isPending ? 'Executing Live Pipeline...' : 'Execute Live Scenario'}
@@ -80,7 +80,7 @@ export const EvaluationLabPage: React.FC = () => {
               </div>
               <div className="p-3 bg-slate-50 border border-slate-200 rounded">
                 <div className="text-slate-500">Fault F1</div>
-                <div className="text-lg font-semibold text-[#F8FAFC] tabular-nums">
+                <div className="text-lg font-semibold text-[#111116] tabular-nums">
                   {runMut.data.detection_metrics?.fault_detection?.f1 ?? '—'}
                 </div>
               </div>
@@ -92,7 +92,7 @@ export const EvaluationLabPage: React.FC = () => {
               </div>
               <div className="p-3 bg-slate-50 border border-slate-200 rounded">
                 <div className="text-slate-500">Tickets Logged</div>
-                <div className="text-lg font-semibold text-[#F8FAFC] tabular-nums">{runMut.data.tickets_created}</div>
+                <div className="text-lg font-semibold text-[#111116] tabular-nums">{runMut.data.tickets_created}</div>
               </div>
             </div>
           </div>
@@ -100,7 +100,7 @@ export const EvaluationLabPage: React.FC = () => {
       </div>
 
       <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-[#F8FAFC]">
+        <div className="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-[#111116]">
           QC Ablation Benchmark: Raw-Uncleaned vs QC-Validated Pipeline
         </div>
         <div className="overflow-x-auto">
@@ -119,7 +119,7 @@ export const EvaluationLabPage: React.FC = () => {
             <tbody className="divide-y divide-slate-100">
               {ablation.map((row: any) => (
                 <tr key={row.scenario_id}>
-                  <td className="px-4 py-2 font-semibold text-[#F8FAFC]">{row.scenario_id}</td>
+                  <td className="px-4 py-2 font-semibold text-[#111116]">{row.scenario_id}</td>
                   <td className="px-4 py-2 tabular-nums text-red-700 font-semibold">{row.raw_uncleaned_false_crises}</td>
                   <td className="px-4 py-2 tabular-nums">{row.qc_filtered_faults}</td>
                   <td className="px-4 py-2 tabular-nums text-teal-700 font-semibold">{row.qc_false_crisis_rate}</td>
@@ -215,7 +215,7 @@ export const AdministrationPage: React.FC = () => {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-lg font-semibold text-[#F8FAFC]">System Administration, User Provisioning & RBAC Audit</h1>
+        <h1 className="text-lg font-semibold text-[#111116]">System Administration, User Provisioning & RBAC Audit</h1>
         <p className="text-xs text-slate-600">Real-time user status enforcement, server-side role provisioning, and immutable security audit log.</p>
       </div>
 
@@ -231,18 +231,18 @@ export const AdministrationPage: React.FC = () => {
         </div>
         <div className="bg-white border border-slate-200 rounded-lg p-4">
           <div className="text-slate-500">ML Forecast Models Preloaded</div>
-          <div className="text-base font-semibold text-[#F8FAFC] mt-1">{health?.models_preloaded ? 'YES (7d / 1m / 6m)' : 'NO'}</div>
+          <div className="text-base font-semibold text-[#111116] mt-1">{health?.models_preloaded ? 'YES (7d / 1m / 6m)' : 'NO'}</div>
         </div>
         <div className="bg-white border border-slate-200 rounded-lg p-4">
           <div className="text-slate-500">Active Authenticated Role</div>
-          <div className="text-base font-semibold text-[#F8FAFC] mt-1">{user ? user.role.toUpperCase() : 'UNAUTHENTICATED (Read-Only)'}</div>
+          <div className="text-base font-semibold text-[#111116] mt-1">{user ? user.role.toUpperCase() : 'UNAUTHENTICATED (Read-Only)'}</div>
         </div>
       </div>
 
       {canListUsers && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div className="lg:col-span-2 bg-white border border-slate-200 rounded-lg overflow-hidden">
-            <div className="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-[#F8FAFC]">
+            <div className="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-[#111116]">
               Registered Authority & Officer Accounts ({(usersList || []).length})
             </div>
             <div className="overflow-x-auto max-h-80">
@@ -260,7 +260,7 @@ export const AdministrationPage: React.FC = () => {
                   {(usersList || []).map((u: any) => (
                     <tr key={u.id}>
                       <td className="px-4 py-2">
-                        <div className="font-semibold text-[#F8FAFC]">{u.full_name}</div>
+                        <div className="font-semibold text-[#111116]">{u.full_name}</div>
                         <div className="text-[11px] text-slate-500">@{u.username} · {u.email}</div>
                       </td>
                       <td className="px-4 py-2 uppercase font-medium text-slate-700">{u.role}</td>
@@ -293,7 +293,7 @@ export const AdministrationPage: React.FC = () => {
           </div>
 
           <div className="bg-white border border-slate-200 rounded-lg p-4 space-y-3 text-xs h-fit">
-            <div className="font-semibold text-sm text-[#F8FAFC] flex items-center gap-1.5">
+            <div className="font-semibold text-sm text-[#111116] flex items-center gap-1.5">
               <UserPlus className="h-4 w-4 text-teal-700" /> Provision User Account
             </div>
             {!isAdmin ? (
@@ -320,7 +320,7 @@ export const AdministrationPage: React.FC = () => {
                   <input value={newDistrict} onChange={(e) => setNewDistrict(e.target.value)} placeholder="District" className="px-2.5 py-1.5 border border-slate-300 rounded" />
                 </div>
                 <input required type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="Initial Password (8+ chars, A-z, 0-9)" className="w-full px-2.5 py-1.5 border border-slate-300 rounded" />
-                <button disabled={createUserMut.isPending} type="submit" className="w-full py-2 rounded bg-[#0284C7] text-white font-medium hover:bg-[#0369A1]">
+                <button disabled={createUserMut.isPending} type="submit" className="w-full py-2 rounded bg-[#0E0E12] text-white font-medium hover:bg-[#27272F]">
                   Create Active Account
                 </button>
               </form>
@@ -330,7 +330,7 @@ export const AdministrationPage: React.FC = () => {
       )}
 
       <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-[#F8FAFC]">Immutable Governance Audit Logs</div>
+        <div className="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-[#111116]">Immutable Governance Audit Logs</div>
         {!user || user.role === 'field_officer' ? (
           <div className="p-6 text-xs text-slate-500">
             Authenticate as Policymaker, Water Manager, or Researcher to inspect server-side RBAC audit logs.

@@ -122,7 +122,7 @@ export const PolicymakerDesk: React.FC = () => {
       {/* Header & Administrative Downloads */}
       <div className="bg-white border border-slate-200 rounded-lg p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-base font-semibold text-[#F8FAFC]">
+          <h2 className="text-base font-semibold text-[#111116]">
             {tr('policymakerTitle', uiLang)}
           </h2>
           <p className="text-xs text-slate-600 mt-0.5">
@@ -150,7 +150,7 @@ export const PolicymakerDesk: React.FC = () => {
                 `aquasentinel_${district}_administrative_brief.pdf`
               )
             }
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0284C7] text-white text-xs font-medium hover:bg-[#0369A1]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0E0E12] text-white text-xs font-medium hover:bg-[#27272F]"
           >
             <Download className="h-3.5 w-3.5" />
             Download District Brief (PDF)
@@ -163,7 +163,7 @@ export const PolicymakerDesk: React.FC = () => {
                 `aquasentinel_${district}_priority_villages.csv`
               )
             }
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-slate-300 bg-white text-[#F8FAFC] text-xs font-medium hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-slate-300 bg-white text-[#111116] text-xs font-medium hover:bg-slate-50"
           >
             <FileSpreadsheet className="h-3.5 w-3.5" />
             Priority Villages (CSV)
@@ -182,9 +182,9 @@ export const PolicymakerDesk: React.FC = () => {
 
       {/* Executive Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-        <div className="aqua-pop-card gsap-pop gsap-hover-pop p-4 border-t-2 border-t-[#38BDF8]">
+        <div className="aqua-pop-card gsap-pop gsap-hover-pop p-4 border-t-2 border-t-[#8B5CF6]">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Districts / Blocks</div>
-          <div className="text-2xl font-bold text-[#F8FAFC] mt-1.5 tabular-nums">
+          <div className="text-2xl font-bold text-[#111116] mt-1.5 tabular-nums">
             <AnimatedNumber value={summary?.districts_count} /> / <AnimatedNumber value={summary?.blocks_count} />
           </div>
           <div className="text-[11px] text-slate-500 mt-1">CGWB Assessment Units</div>
@@ -205,9 +205,9 @@ export const PolicymakerDesk: React.FC = () => {
             +{summary?.p2_high_villages ?? 0} P2 High priority sites
           </div>
         </div>
-        <div className="aqua-pop-card gsap-pop gsap-hover-pop p-4 border-t-2 border-t-[#38BDF8]">
+        <div className="aqua-pop-card gsap-pop gsap-hover-pop p-4 border-t-2 border-t-[#8B5CF6]">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Active Interventions</div>
-          <div className="text-2xl font-bold text-[#F8FAFC] mt-1.5 tabular-nums">
+          <div className="text-2xl font-bold text-[#111116] mt-1.5 tabular-nums">
             <AnimatedNumber value={summary?.interventions_approved_or_active ?? 0} />
           </div>
           <div className="text-[11px] text-slate-500 mt-1">Approved / In Progress</div>
@@ -227,7 +227,7 @@ export const PolicymakerDesk: React.FC = () => {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <AlertOctagon className="h-4 w-4 text-red-600" />
-            <h3 className="text-sm font-semibold text-[#F8FAFC]">
+            <h3 className="text-sm font-semibold text-[#111116]">
               Critical, Over-Exploited & High-Stress Groundwater Areas ({criticalAreas.length})
             </h3>
           </div>
@@ -250,7 +250,7 @@ export const PolicymakerDesk: React.FC = () => {
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="text-xs font-semibold text-[#F8FAFC]">
+                  <div className="text-xs font-semibold text-[#111116]">
                     {area.taluka} Block · {area.district}
                   </div>
                   <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${CGWB_CAT_BADGE[area.cgwb_category] || CGWB_CAT_BADGE.UNKNOWN}`}>
@@ -276,7 +276,7 @@ export const PolicymakerDesk: React.FC = () => {
       <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
         <div className="px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-[#F8FAFC]">
+            <h3 className="text-sm font-semibold text-[#111116]">
               District & Block Groundwater Availability, Extraction & Recharge Matrix
             </h3>
             <p className="text-[11px] text-slate-500">
@@ -305,7 +305,7 @@ export const PolicymakerDesk: React.FC = () => {
               {blocks.map((b: any) => (
                 <tr key={b.unit_code} className={b.critical_or_overexploited ? 'bg-red-50/20' : ''}>
                   <td className="px-4 py-2.5">
-                    <div className="font-semibold text-[#F8FAFC]">
+                    <div className="font-semibold text-[#111116]">
                       {b.taluka}, {b.district}
                     </div>
                     <div className="text-[11px] text-slate-500">{b.unit_code} · {b.monitored_villages} site(s)</div>
@@ -356,7 +356,7 @@ export const PolicymakerDesk: React.FC = () => {
       <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
         <div className="px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-[#F8FAFC]">
+            <h3 className="text-sm font-semibold text-[#111116]">
               Priority-Wise Villages Requiring Government Attention & Funding
             </h3>
             <p className="text-[11px] text-slate-500">
@@ -365,7 +365,7 @@ export const PolicymakerDesk: React.FC = () => {
           </div>
           <button
             onClick={() => setActivePage('intervention-simulator')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-slate-300 text-xs font-medium text-[#F8FAFC] hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-slate-300 text-xs font-medium text-[#111116] hover:bg-slate-50"
           >
             <Sliders className="h-3.5 w-3.5" /> Open Budget & What-If Simulator
           </button>
@@ -401,7 +401,7 @@ export const PolicymakerDesk: React.FC = () => {
                     <tr className="hover:bg-slate-50/70">
                       <td className="px-3 py-2.5">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-bold text-[#F8FAFC] tabular-nums">#{v.priority_rank}</span>
+                          <span className="font-bold text-[#111116] tabular-nums">#{v.priority_rank}</span>
                           <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${TIER_BADGE[v.priority_tier] || TIER_BADGE['P4 Routine']}`}>
                             {v.priority_tier}
                           </span>
@@ -415,7 +415,7 @@ export const PolicymakerDesk: React.FC = () => {
                             setSelectedStationCode(v.station_code);
                             setActivePage('digital-twin');
                           }}
-                          className="font-semibold text-[#F8FAFC] hover:underline text-left"
+                          className="font-semibold text-[#111116] hover:underline text-left"
                         >
                           {v.village_name}
                         </button>
@@ -425,7 +425,7 @@ export const PolicymakerDesk: React.FC = () => {
                       </td>
 
                       <td className="px-3 py-2.5 tabular-nums">
-                        <div className="font-semibold text-[#F8FAFC]">
+                        <div className="font-semibold text-[#111116]">
                           {v.latest_valid_depth_m !== null ? `${v.latest_valid_depth_m} m` : '—'}
                         </div>
                         <span className={`inline-block mt-0.5 px-1.5 py-0.2 rounded text-[10px] font-semibold ${RISK_BADGE[v.risk_level] || RISK_BADGE.NORMAL}`}>
@@ -459,14 +459,14 @@ export const PolicymakerDesk: React.FC = () => {
                       </td>
 
                       <td className="px-3 py-2.5 tabular-nums">
-                        <div className="font-semibold text-[#F8FAFC]">₹{v.indicative_budget_lakhs_inr} L</div>
+                        <div className="font-semibold text-[#111116]">₹{v.indicative_budget_lakhs_inr} L</div>
                         <div className="text-[10px] text-slate-500">Indicative est.</div>
                       </td>
 
                       <td className="px-3 py-2.5">
                         <button
                           onClick={() => setExpandedStation(isOpen ? null : v.station_code)}
-                          className="inline-flex items-center gap-1 px-2 py-1 rounded border border-slate-300 bg-white text-[11px] font-medium text-[#F8FAFC] hover:bg-slate-50"
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded border border-slate-300 bg-white text-[11px] font-medium text-[#111116] hover:bg-slate-50"
                         >
                           <BookOpen className="h-3 w-3 text-teal-700" />
                           {v.policy_citations?.length || 0} Docs
@@ -483,7 +483,7 @@ export const PolicymakerDesk: React.FC = () => {
                           <button
                             disabled={!canApprove || approveMutation.isPending}
                             onClick={() => approveMutation.mutate(v)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#0284C7] text-white text-[11px] font-medium hover:bg-[#0369A1] disabled:opacity-40"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#0E0E12] text-white text-[11px] font-medium hover:bg-[#27272F] disabled:opacity-40"
                           >
                             <ShieldCheck className="h-3 w-3" />
                             Approve & Fund
@@ -497,7 +497,7 @@ export const PolicymakerDesk: React.FC = () => {
                         <td colSpan={10} className="px-4 py-3 space-y-2.5 border-b border-slate-200">
                           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                             <div>
-                              <strong className="text-[#F8FAFC]">Recommended Conservation Intervention:</strong>{' '}
+                              <strong className="text-[#111116]">Recommended Conservation Intervention:</strong>{' '}
                               <span className="text-slate-800">{v.recommended_intervention}</span>
                             </div>
                             <span className="text-[11px] text-slate-500 tabular-nums">
@@ -508,7 +508,7 @@ export const PolicymakerDesk: React.FC = () => {
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             {(v.policy_citations || []).map((c: any, cIdx: number) => (
                               <div key={cIdx} className="p-3 bg-white border border-teal-200 rounded space-y-1 text-xs">
-                                <div className="font-semibold text-[#F8FAFC]">{c.document_title}</div>
+                                <div className="font-semibold text-[#111116]">{c.document_title}</div>
                                 <div className="text-[11px] text-teal-800">
                                   {c.issuing_authority} · {c.section} (Page {c.page_number}, {c.document_date})
                                 </div>
@@ -531,7 +531,7 @@ export const PolicymakerDesk: React.FC = () => {
       <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
         <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-semibold text-[#F8FAFC]">
+            <h3 className="text-sm font-semibold text-[#111116]">
               Conservation Intervention Approvals & Field Execution Monitor ({interventions.length})
             </h3>
             <p className="text-[11px] text-slate-500">
@@ -569,7 +569,7 @@ export const PolicymakerDesk: React.FC = () => {
               {interventions.map((iv: any) => (
                 <tr key={iv.id}>
                   <td className="px-4 py-2.5">
-                    <div className="font-semibold text-[#F8FAFC]">{iv.title}</div>
+                    <div className="font-semibold text-[#111116]">{iv.title}</div>
                     <div className="text-[11px] text-slate-500">
                       {iv.village_name} ({iv.taluka}, {iv.district}) · {iv.intervention_type}
                     </div>
@@ -585,7 +585,7 @@ export const PolicymakerDesk: React.FC = () => {
                   <td className="px-4 py-2.5 text-[11px]">
                     {iv.monitoring?.ticket_code ? (
                       <div>
-                        <span className="font-medium text-[#F8FAFC]">{iv.monitoring.ticket_code}</span> ({iv.monitoring.ticket_status})
+                        <span className="font-medium text-[#111116]">{iv.monitoring.ticket_code}</span> ({iv.monitoring.ticket_status})
                         <div className="text-slate-500">
                           {iv.monitoring.field_reports_count} report(s) ·{' '}
                           {iv.monitoring.outcome_status || iv.monitoring.latest_supervisor_status || 'Field pending'}
@@ -602,7 +602,7 @@ export const PolicymakerDesk: React.FC = () => {
                           ? 'bg-teal-600 text-white'
                           : iv.status === 'IN_PROGRESS'
                           ? 'bg-sky-600 text-white'
-                          : 'bg-[#0284C7] text-white'
+                          : 'bg-[#0E0E12] text-white'
                       }`}
                     >
                       {iv.status}
@@ -614,7 +614,7 @@ export const PolicymakerDesk: React.FC = () => {
                         <button
                           disabled={!canApprove || statusMutation.isPending}
                           onClick={() => statusMutation.mutate({ id: iv.id, status: 'APPROVED' })}
-                          className="px-2 py-1 rounded bg-[#0284C7] text-white text-[11px] disabled:opacity-40"
+                          className="px-2 py-1 rounded bg-[#0E0E12] text-white text-[11px] disabled:opacity-40"
                         >
                           Approve
                         </button>

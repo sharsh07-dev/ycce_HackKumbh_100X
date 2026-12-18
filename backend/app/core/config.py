@@ -44,12 +44,22 @@ class Settings(BaseSettings):
     POLICY_DOCS_DIR: Path = PROJECT_ROOT / "policy_documents"
     CHROMA_PERSIST_DIR: Path = PROJECT_ROOT / "data" / "chroma_policy_index"
 
-    # Optional external APIs (never mandatory for 60s live evaluation)
+    # Optional external APIs (never mandatory; explicit AUTH_REQUIRED/error state when absent)
     BHASHINI_API_KEY: str = ""
     BHASHINI_USER_ID: str = ""
     BHASHINI_PIPELINE_ID: str = ""
     BHASHINI_API_URL: str = "https://dhruva-api.bhashini.gov.in/services/inference/pipeline"
     GEMINI_API_KEY: str = ""
+    IMD_API_KEY: str = ""
+    CDS_API_URL: str = "https://cds.climate.copernicus.eu/api"
+    CDS_API_KEY: str = ""
+    NASA_EARTHDATA_TOKEN: str = ""
+    CHIRPS_V3_BASE_URL: str = ""
+    GEE_SERVICE_ACCOUNT_JSON: str = ""
+    SMTP_HOST: str = ""
+    SMTP_PORT: int = 587
+    SMTP_USER: str = ""
+    SMTP_PASSWORD: str = ""
 
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000"
 

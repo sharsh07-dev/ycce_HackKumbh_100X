@@ -27,44 +27,43 @@ import {
 import { AnimatedNumber } from '../../components/AnimatedNumber';
 import { apiFetch } from '../../services/api';
 
-/* Exact color palette from maharashtra-drought-prediction/dashboard/app.py */
 const CLASS_STYLE: Record<
   string,
   { bg: string; text: string; border: string; hex: string; short: string }
 > = {
   'No Drought': {
-    bg: 'bg-[#34D399]/18',
-    text: 'text-[#34D399]',
-    border: 'border-[#34D399]/40',
-    hex: '#34D399',
+    bg: 'bg-[#ECFDF5]',
+    text: 'text-[#047857]',
+    border: 'border-[#A7F3D0]',
+    hex: '#10B981',
     short: 'NONE',
   },
   Moderate: {
-    bg: 'bg-[#FBBF24]/18',
-    text: 'text-[#FBBF24]',
-    border: 'border-[#FBBF24]/40',
-    hex: '#FBBF24',
+    bg: 'bg-[#FFF7ED]',
+    text: 'text-[#C2410C]',
+    border: 'border-[#FED7AA]',
+    hex: '#F59E0B',
     short: 'MOD',
   },
   Severe: {
-    bg: 'bg-[#FB923C]/20',
-    text: 'text-[#FB923C]',
-    border: 'border-[#FB923C]/45',
-    hex: '#FB923C',
+    bg: 'bg-[#FDF2F8]',
+    text: 'text-[#BE185D]',
+    border: 'border-[#FBCFE8]',
+    hex: '#EC4899',
     short: 'SEV',
   },
   Extreme: {
-    bg: 'bg-[#EF4444]/25',
-    text: 'text-[#FCA5A5]',
-    border: 'border-[#EF4444]/55',
+    bg: 'bg-[#FFF1F2]',
+    text: 'text-[#BE123C]',
+    border: 'border-[#FECDD3]',
     hex: '#EF4444',
     short: 'EXT',
   },
   'No Data': {
-    bg: 'bg-[#1E293B]/60',
-    text: 'text-[#64748B]',
-    border: 'border-white/10',
-    hex: '#475569',
+    bg: 'bg-[#FDF7F9]',
+    text: 'text-[#8C858E]',
+    border: 'border-[#ECE2E7]',
+    hex: '#D1D5DB',
     short: '—',
   },
 };
@@ -152,8 +151,8 @@ export const DroughtDetectionPage: React.FC = () => {
       const isSelected = district === d.district;
       const circle = L.circleMarker([d.latitude, d.longitude], {
         radius: isSelected ? 11 : Math.max(6, Math.min(11, 5 + d.risk_pct / 12)),
-        color: isSelected ? '#38BDF8' : '#F8FAFC',
-        weight: isSelected ? 3 : 1.2,
+        color: isSelected ? '#8B5CF6' : '#111116',
+        weight: isSelected ? 3 : 1.5,
         fillColor: style.hex,
         fillOpacity: 0.9,
       });
@@ -174,17 +173,17 @@ export const DroughtDetectionPage: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      {/* Main Title & Interactive Filters (mirrors app.py header + sidebar filters) */}
-      <div className="glass-container border border-white/10 p-5 flex flex-wrap items-center justify-between gap-4">
+      {/* Header Card */}
+      <div className="bg-white border border-[#ECE2E7] rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#38BDF8]/15 border border-[#38BDF8]/30 text-[#38BDF8] text-[10px] font-bold uppercase tracking-wider mb-1.5">
-            <Flame className="h-3 w-3" /> Machine Learning Drought Prediction
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#0E0E12] text-white text-[10px] font-bold uppercase tracking-wider mb-1.5">
+            <Sparkles className="h-3 w-3 text-[#F472B6]" /> Multi-Source Drought ML
           </div>
-          <h1 className="text-2xl font-bold">
-            Maharashtra Multi-Source Drought Prediction System
+          <h1 className="text-xl font-extrabold text-[#111116]">
+            <span className="livo-gradient-text">Maharashtra</span> Drought Prediction System
           </h1>
-          <p className="text-xs text-[#94A3B8] mt-1">
-            A deep-learning and tree-based ensemble approach (CHIRPS · MODIS · GLDAS) across 35 districts.
+          <p className="text-xs text-[#6B6670] mt-0.5">
+            CHIRPS Rainfall, MODIS NDVI/ET &amp; GLDAS Soil Moisture across 35 districts (XGBoost 96% · RF 94% · LSTM 89%).
           </p>
         </div>
 
@@ -195,7 +194,7 @@ export const DroughtDetectionPage: React.FC = () => {
               setDistrict(e.target.value);
               if (e.target.value !== 'All Districts') setPredDistrict(e.target.value);
             }}
-            className="px-3 py-1.5 rounded-lg border font-medium"
+            className="px-3 py-2 rounded-full border border-[#ECE2E7] font-semibold"
           >
             {districts.map((d) => (
               <option key={d} value={d}>
@@ -207,7 +206,7 @@ export const DroughtDetectionPage: React.FC = () => {
           <select
             value={startYear}
             onChange={(e) => setStartYear(Number(e.target.value))}
-            className="px-2.5 py-1.5 rounded-lg border font-medium"
+            className="px-3 py-2 rounded-full border border-[#ECE2E7] font-medium"
           >
             {yearOptions.map((y) => (
               <option key={`s-${y}`} value={y}>
@@ -219,7 +218,7 @@ export const DroughtDetectionPage: React.FC = () => {
           <select
             value={endYear}
             onChange={(e) => setEndYear(Number(e.target.value))}
-            className="px-2.5 py-1.5 rounded-lg border font-medium"
+            className="px-3 py-2 rounded-full border border-[#ECE2E7] font-medium"
           >
             {yearOptions.map((y) => (
               <option key={`e-${y}`} value={y}>
@@ -232,64 +231,64 @@ export const DroughtDetectionPage: React.FC = () => {
             href={data?.standalone_dashboard_url || 'http://127.0.0.1:8502'}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#38BDF8] to-[#818CF8] text-[#0F172A] font-bold hover:opacity-95 transition-opacity"
+            className="livo-gradient-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-semibold"
           >
             <ExternalLink className="h-3.5 w-3.5" />
-            Streamlit Dashboard (:8502)
+            Streamlit App (:8502)
           </a>
         </div>
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-[#EF4444]/15 border border-[#EF4444]/35 text-xs text-[#FCA5A5]">
+        <div className="p-4 rounded-2xl bg-[#FFF1F2] border border-[#FECDD3] text-xs text-[#BE123C]">
           Failed to load drought detection datasets: {(error as Error).message}
         </div>
       )}
 
-      {/* Top Metrics (exact #38BDF8 metric value + #94A3B8 label) */}
+      {/* 4 Livo KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="aqua-pop-card gsap-pop p-4">
-          <div className="flex items-center justify-between text-xs text-[#94A3B8]">
+        <div className="aqua-pop-card gsap-pop p-4 border-t-2 border-t-[#8B5CF6]">
+          <div className="flex items-center justify-between text-xs text-[#6B6670]">
             <span>Avg Rainfall (mm)</span>
-            <CloudRain className="h-4 w-4 text-[#38BDF8]" />
+            <CloudRain className="h-4 w-4 text-[#8B5CF6]" />
           </div>
-          <div className="text-2xl font-bold text-[#38BDF8] mt-1.5 tabular-nums">
+          <div className="text-2xl font-extrabold text-[#111116] mt-1.5 tabular-nums">
             <AnimatedNumber value={kpis.avg_rainfall_mm} decimals={1} />
           </div>
-          <div className="text-[11px] text-[#94A3B8] mt-1">CHIRPS monthly mean</div>
+          <div className="text-[11px] text-[#8C858E] mt-1">CHIRPS monthly mean</div>
         </div>
 
-        <div className="aqua-pop-card gsap-pop p-4">
-          <div className="flex items-center justify-between text-xs text-[#94A3B8]">
+        <div className="aqua-pop-card gsap-pop p-4 border-t-2 border-t-[#10B981]">
+          <div className="flex items-center justify-between text-xs text-[#6B6670]">
             <span>Avg Soil Moisture (0–10cm)</span>
-            <Sprout className="h-4 w-4 text-[#34D399]" />
+            <Sprout className="h-4 w-4 text-[#10B981]" />
           </div>
-          <div className="text-2xl font-bold text-[#38BDF8] mt-1.5 tabular-nums">
+          <div className="text-2xl font-extrabold text-[#047857] mt-1.5 tabular-nums">
             <AnimatedNumber value={kpis.avg_soil_moisture} decimals={3} />
           </div>
-          <div className="text-[11px] text-[#94A3B8] mt-1">GLDAS root-zone predictor</div>
+          <div className="text-[11px] text-[#8C858E] mt-1">GLDAS root-zone predictor</div>
         </div>
 
-        <div className="aqua-pop-card gsap-pop p-4">
-          <div className="flex items-center justify-between text-xs text-[#94A3B8]">
-            <span>Avg NDVI</span>
-            <ThermometerSun className="h-4 w-4 text-[#A78BFA]" />
+        <div className="aqua-pop-card gsap-pop p-4 border-t-2 border-t-[#EC4899]">
+          <div className="flex items-center justify-between text-xs text-[#6B6670]">
+            <span>Avg NDVI (MODIS)</span>
+            <ThermometerSun className="h-4 w-4 text-[#EC4899]" />
           </div>
-          <div className="text-2xl font-bold text-[#38BDF8] mt-1.5 tabular-nums">
+          <div className="text-2xl font-extrabold text-[#111116] mt-1.5 tabular-nums">
             <AnimatedNumber value={kpis.avg_ndvi} decimals={3} />
           </div>
-          <div className="text-[11px] text-[#94A3B8] mt-1">Mean Temp: {kpis.avg_temp_c ?? '—'} °C</div>
+          <div className="text-[11px] text-[#8C858E] mt-1">Mean Temp: {kpis.avg_temp_c ?? '—'} °C</div>
         </div>
 
-        <div className="aqua-pop-card gsap-pop p-4">
-          <div className="flex items-center justify-between text-xs text-[#94A3B8]">
-            <span>Extreme/Severe Instances</span>
-            <Flame className="h-4 w-4 text-[#EF4444]" />
+        <div className="aqua-pop-card gsap-pop p-4 border-t-2 border-t-[#F97316]">
+          <div className="flex items-center justify-between text-xs text-[#6B6670]">
+            <span>Extreme / Severe Events</span>
+            <Flame className="h-4 w-4 text-[#F97316]" />
           </div>
-          <div className="text-2xl font-bold text-[#38BDF8] mt-1.5 tabular-nums">
+          <div className="text-2xl font-extrabold livo-gradient-text mt-1.5 tabular-nums">
             <AnimatedNumber value={kpis.severe_extreme_instances} />
           </div>
-          <div className="text-[11px] text-[#94A3B8] mt-1">
+          <div className="text-[11px] text-[#8C858E] mt-1">
             {kpis.severe_extreme_pct ?? 0}% of {kpis.total_observations ?? 0} months
           </div>
         </div>
@@ -297,23 +296,23 @@ export const DroughtDetectionPage: React.FC = () => {
 
       {/* Live Predictor + Environmental Trends */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div className="glass-container border border-white/10 p-5 space-y-3.5">
+        <div className="bg-white border border-[#ECE2E7] rounded-2xl p-5 space-y-3.5">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#F8FAFC] flex items-center gap-2">
-              <Sliders className="h-4 w-4 text-[#38BDF8]" /> Live Drought Severity Predictor
+            <h2 className="text-sm font-bold text-[#111116] flex items-center gap-2">
+              <Sliders className="h-4 w-4 text-[#EC4899]" /> Live Drought Severity Predictor
             </h2>
-            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#34D399]/15 border border-[#34D399]/35 text-[#34D399]">
-              Live RF Model
+            <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#0E0E12] text-white">
+              Live RF
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-2.5 text-xs">
             <div>
-              <label className="block text-[#94A3B8] mb-1">District</label>
+              <label className="block text-[#6B6670] font-medium mb-1">District</label>
               <select
                 value={predDistrict}
                 onChange={(e) => setPredDistrict(e.target.value)}
-                className="w-full px-2.5 py-1.5 rounded-lg border text-xs"
+                className="w-full px-2.5 py-1.5 rounded-xl border text-xs"
               >
                 {districts
                   .filter((d) => d !== 'All Districts')
@@ -325,14 +324,14 @@ export const DroughtDetectionPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-[#94A3B8] mb-1">Month (1–12)</label>
+              <label className="block text-[#6B6670] font-medium mb-1">Month (1–12)</label>
               <input
                 type="number"
                 min={1}
                 max={12}
                 value={predMonth}
                 onChange={(e) => setPredMonth(Number(e.target.value))}
-                className="w-full px-2.5 py-1.5 rounded-lg border text-xs"
+                className="w-full px-2.5 py-1.5 rounded-xl border text-xs"
               />
             </div>
           </div>
@@ -346,7 +345,7 @@ export const DroughtDetectionPage: React.FC = () => {
               { label: `ET Mean: ${predEt} mm`, val: predEt, set: setPredEt, min: 1, max: 25, step: 0.5 },
             ].map((s) => (
               <div key={s.label}>
-                <div className="font-medium text-[#E2E8F0]">{s.label}</div>
+                <div className="font-medium text-[#322F37]">{s.label}</div>
                 <input
                   type="range"
                   min={s.min}
@@ -363,14 +362,14 @@ export const DroughtDetectionPage: React.FC = () => {
           <button
             onClick={() => predictMut.mutate()}
             disabled={predictMut.isPending}
-            className="w-full py-2 rounded-lg bg-gradient-to-r from-[#38BDF8] to-[#818CF8] text-[#0F172A] text-xs font-bold hover:opacity-95 inline-flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 rounded-2xl livo-gradient-btn text-xs font-semibold inline-flex items-center justify-center gap-1.5"
           >
             <Sparkles className="h-3.5 w-3.5" />
             {predictMut.isPending ? 'Predicting Drought Class...' : 'Run 1–3 Month Drought Prediction'}
           </button>
 
           {prediction && (
-            <div className={`p-3 rounded-xl border ${predStyle.bg} ${predStyle.border} space-y-1.5 text-xs`}>
+            <div className={`p-3 rounded-2xl border ${predStyle.bg} ${predStyle.border} space-y-1.5 text-xs`}>
               <div className="flex items-center justify-between">
                 <span className={`font-extrabold text-sm ${predStyle.text}`}>
                   {prediction.predicted_class}
@@ -379,33 +378,33 @@ export const DroughtDetectionPage: React.FC = () => {
                   {prediction.confidence_pct}% confidence
                 </span>
               </div>
-              <p className="text-[11px] leading-relaxed text-[#E2E8F0]">{prediction.advisory}</p>
+              <p className="text-[11px] leading-relaxed text-[#322F37]">{prediction.advisory}</p>
             </div>
           )}
         </div>
 
-        {/* Environmental Trends Chart (exact #38BDF8, #34D399, #A78BFA, #F472B6 colors) */}
-        <div className="lg:col-span-2 glass-container border border-white/10 p-5 space-y-3">
+        {/* Environmental Trends */}
+        <div className="lg:col-span-2 bg-white border border-[#ECE2E7] rounded-2xl p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-[#F8FAFC]">Environmental Trends ({district})</h2>
-              <p className="text-xs text-[#94A3B8]">
+              <h2 className="text-sm font-bold text-[#111116]">Environmental Trends ({district})</h2>
+              <p className="text-xs text-[#6B6670]">
                 CHIRPS Rainfall, GLDAS Soil Moisture, MODIS NDVI &amp; Mean Temperature.
               </p>
             </div>
-            <div className="inline-flex rounded-lg border border-white/10 bg-[#0F172A]/60 p-0.5 text-xs font-semibold">
+            <div className="inline-flex rounded-full border border-[#ECE2E7] bg-[#FDF7F9] p-1 text-xs font-semibold">
               <button
                 onClick={() => setTrendTab('rain_soil')}
-                className={`px-3 py-1 rounded-md ${
-                  trendTab === 'rain_soil' ? 'bg-[#38BDF8] text-[#0F172A]' : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                className={`px-3 py-1 rounded-full transition-colors ${
+                  trendTab === 'rain_soil' ? 'bg-[#0E0E12] text-white' : 'text-[#6B6670] hover:text-[#111116]'
                 }`}
               >
                 Rainfall &amp; Soil Moisture
               </button>
               <button
                 onClick={() => setTrendTab('ndvi_temp')}
-                className={`px-3 py-1 rounded-md ${
-                  trendTab === 'ndvi_temp' ? 'bg-[#38BDF8] text-[#0F172A]' : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                className={`px-3 py-1 rounded-full transition-colors ${
+                  trendTab === 'ndvi_temp' ? 'bg-[#0E0E12] text-white' : 'text-[#6B6670] hover:text-[#111116]'
                 }`}
               >
                 NDVI &amp; Temp
@@ -415,33 +414,33 @@ export const DroughtDetectionPage: React.FC = () => {
 
           <div className="h-72">
             {isLoading ? (
-              <div className="h-full flex items-center justify-center text-xs text-[#94A3B8]">
+              <div className="h-full flex items-center justify-center text-xs text-[#6B6670]">
                 Loading drought telemetry...
               </div>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 {trendTab === 'rain_soil' ? (
                   <ComposedChart data={data?.timeseries || []}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#EFE6EB" />
                     <XAxis dataKey="date" tick={{ fontSize: 10 }} minTickGap={22} />
                     <YAxis yAxisId="left" tick={{ fontSize: 11 }} />
                     <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11 }} />
                     <Tooltip />
                     <Legend wrapperStyle={{ fontSize: 12 }} />
-                    <Bar yAxisId="left" dataKey="rainfall_mm" name="Rainfall (mm)" fill="#38BDF8" radius={[2, 2, 0, 0]} />
+                    <Bar yAxisId="left" dataKey="rainfall_mm" name="Rainfall (mm)" fill="#8B5CF6" radius={[4, 4, 0, 0]} />
                     <Line
                       yAxisId="right"
                       type="monotone"
                       dataKey="soil_moisture_pct"
                       name="Soil Moisture x100"
-                      stroke="#34D399"
+                      stroke="#10B981"
                       strokeWidth={2.5}
                       dot={false}
                     />
                   </ComposedChart>
                 ) : (
                   <ComposedChart data={data?.timeseries || []}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#EFE6EB" />
                     <XAxis dataKey="date" tick={{ fontSize: 10 }} minTickGap={22} />
                     <YAxis yAxisId="left" tick={{ fontSize: 11 }} />
                     <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11 }} />
@@ -452,7 +451,7 @@ export const DroughtDetectionPage: React.FC = () => {
                       type="monotone"
                       dataKey="ndvi"
                       name="NDVI"
-                      stroke="#A78BFA"
+                      stroke="#EC4899"
                       strokeWidth={2.5}
                       dot={false}
                     />
@@ -461,7 +460,7 @@ export const DroughtDetectionPage: React.FC = () => {
                       type="monotone"
                       dataKey="mean_temp_c"
                       name="Mean Temp (C)"
-                      stroke="#F472B6"
+                      stroke="#F97316"
                       strokeWidth={2}
                       dot={false}
                     />
@@ -473,21 +472,19 @@ export const DroughtDetectionPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Drought Severity Matrix + Class Distribution */}
+      {/* Severity Matrix + Class Distribution */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div className="lg:col-span-2 glass-container border border-white/10 p-5 space-y-3">
+        <div className="lg:col-span-2 bg-white border border-[#ECE2E7] rounded-2xl p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-[#F8FAFC]">
+              <h2 className="text-sm font-bold text-[#111116]">
                 Drought Severity Matrix ({data?.filters?.matrix_district || district})
               </h2>
-              <p className="text-xs text-[#94A3B8]">
-                Month × Year SPEI severity progression (`#34D399` · `#FBBF24` · `#FB923C` · `#EF4444`).
-              </p>
+              <p className="text-xs text-[#6B6670]">Month × Year SPEI drought progression.</p>
             </div>
             <div className="flex flex-wrap gap-1.5 text-[10px] font-bold">
               {['No Drought', 'Moderate', 'Severe', 'Extreme'].map((cls) => (
-                <span key={cls} className={`px-2 py-0.5 rounded border ${CLASS_STYLE[cls].bg} ${CLASS_STYLE[cls].text} ${CLASS_STYLE[cls].border}`}>
+                <span key={cls} className={`px-2.5 py-0.5 rounded-full border ${CLASS_STYLE[cls].bg} ${CLASS_STYLE[cls].text} ${CLASS_STYLE[cls].border}`}>
                   {cls}
                 </span>
               ))}
@@ -498,9 +495,9 @@ export const DroughtDetectionPage: React.FC = () => {
             <table className="w-full text-[11px] border-separate border-spacing-1">
               <thead>
                 <tr>
-                  <th className="text-left px-2 py-1 text-[#94A3B8]">Month</th>
+                  <th className="text-left px-2 py-1 text-[#6B6670]">Month</th>
                   {(data?.severity_matrix_years || []).map((yr: number) => (
-                    <th key={yr} className="text-center px-1.5 py-1 font-bold text-[#F8FAFC]">
+                    <th key={yr} className="text-center px-1.5 py-1 font-bold text-[#111116]">
                       {yr}
                     </th>
                   ))}
@@ -509,14 +506,14 @@ export const DroughtDetectionPage: React.FC = () => {
               <tbody>
                 {(data?.severity_matrix || []).map((row: any) => (
                   <tr key={row.month}>
-                    <td className="font-semibold text-[#E2E8F0] px-2 py-1">{row.month_label}</td>
+                    <td className="font-semibold text-[#111116] px-2 py-1">{row.month_label}</td>
                     {row.cells.map((cell: any) => {
                       const st = CLASS_STYLE[cell.drought_class] || CLASS_STYLE['No Data'];
                       return (
                         <td
                           key={`${row.month}-${cell.year}`}
                           title={`${row.month_label} ${cell.year}: ${cell.drought_class}`}
-                          className={`text-center py-1 px-1 rounded font-bold border ${st.bg} ${st.text} ${st.border}`}
+                          className={`text-center py-1 px-1 rounded-md font-bold border ${st.bg} ${st.text} ${st.border}`}
                         >
                           {st.short}
                         </td>
@@ -529,21 +526,21 @@ export const DroughtDetectionPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="glass-container border border-white/10 p-5 space-y-3">
-          <h2 className="text-sm font-semibold text-[#F8FAFC]">Drought Class Distribution</h2>
-          <p className="text-xs text-[#94A3B8]">SPEI class frequencies across selected slice.</p>
+        <div className="bg-white border border-[#ECE2E7] rounded-2xl p-5 space-y-3">
+          <h2 className="text-sm font-bold text-[#111116]">Drought Class Distribution</h2>
+          <p className="text-xs text-[#6B6670]">SPEI class frequencies across selected slice.</p>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data?.class_distribution || []}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#EFE6EB" />
                 <XAxis dataKey="drought_class" tick={{ fontSize: 10 }} />
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Bar dataKey="count" name="Months" radius={[4, 4, 0, 0]}>
+                <Bar dataKey="count" name="Months" radius={[6, 6, 0, 0]}>
                   {(data?.class_distribution || []).map((entry: any) => (
                     <Cell
                       key={entry.drought_class}
-                      fill={CLASS_STYLE[entry.drought_class]?.hex || '#38BDF8'}
+                      fill={CLASS_STYLE[entry.drought_class]?.hex || '#8B5CF6'}
                     />
                   ))}
                 </Bar>
@@ -553,28 +550,28 @@ export const DroughtDetectionPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Geographical Maharashtra District Map + District Leaderboard */}
+      {/* Geographical Map + District Leaderboard */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="glass-container border border-white/10 p-5 space-y-3">
+        <div className="bg-white border border-[#ECE2E7] rounded-2xl p-5 space-y-3">
           <div>
-            <h2 className="text-sm font-semibold text-[#F8FAFC] flex items-center gap-1.5">
-              <MapPin className="h-4 w-4 text-[#38BDF8]" /> Geographical Drought Risk Map (35 Districts)
+            <h2 className="text-sm font-bold text-[#111116] flex items-center gap-1.5">
+              <MapPin className="h-4 w-4 text-[#EC4899]" /> Geographical Drought Risk Map (35 Districts)
             </h2>
-            <p className="text-xs text-[#94A3B8]">Click any district marker to filter telemetry &amp; severity matrix.</p>
+            <p className="text-xs text-[#6B6670]">Click any district marker to filter telemetry &amp; severity matrix.</p>
           </div>
           <div
             ref={mapContainerRef}
-            className="w-full h-80 rounded-xl border border-white/10 overflow-hidden"
+            className="w-full h-80 rounded-2xl border border-[#ECE2E7] overflow-hidden"
           />
         </div>
 
-        <div className="glass-container border border-white/10 overflow-hidden">
-          <div className="px-4 py-3 border-b border-white/10 bg-[#0F172A]/60 flex items-center justify-between">
-            <span className="text-sm font-semibold text-[#F8FAFC]">District Drought Risk Ranking</span>
+        <div className="bg-white border border-[#ECE2E7] rounded-2xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-[#ECE2E7] bg-[#FDF7F9] flex items-center justify-between">
+            <span className="text-sm font-bold text-[#111116]">District Drought Risk Ranking</span>
             {district !== 'All Districts' && (
               <button
                 onClick={() => setDistrict('All Districts')}
-                className="text-xs font-semibold text-[#38BDF8] hover:underline"
+                className="text-xs font-semibold livo-gradient-text hover:underline"
               >
                 Show All Districts
               </button>
@@ -582,7 +579,7 @@ export const DroughtDetectionPage: React.FC = () => {
           </div>
           <div className="overflow-x-auto max-h-80">
             <table className="w-full text-xs text-left">
-              <thead className="bg-[#0F172A]/80 border-b border-white/10 text-[#94A3B8] sticky top-0">
+              <thead className="bg-[#FDF7F9] border-b border-[#ECE2E7] text-[#6B6670] sticky top-0">
                 <tr>
                   <th className="px-3 py-2 font-semibold">District</th>
                   <th className="px-3 py-2 font-semibold">Severe/Ext %</th>
@@ -591,7 +588,7 @@ export const DroughtDetectionPage: React.FC = () => {
                   <th className="px-3 py-2 font-semibold">Latest Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.06]">
+              <tbody className="divide-y divide-[#F3EAEE]">
                 {(data?.district_summary || []).map((d: any) => {
                   const st = CLASS_STYLE[d.latest_class] || CLASS_STYLE['No Drought'];
                   return (
@@ -601,16 +598,16 @@ export const DroughtDetectionPage: React.FC = () => {
                         setDistrict(d.district);
                         setPredDistrict(d.district);
                       }}
-                      className={`cursor-pointer hover:bg-white/[0.05] ${
-                        district === d.district ? 'bg-[#38BDF8]/12' : ''
+                      className={`cursor-pointer hover:bg-[#FDF7F9] ${
+                        district === d.district ? 'bg-[#F5F3FF]' : ''
                       }`}
                     >
-                      <td className="px-3 py-2 font-semibold text-[#F8FAFC]">{d.district}</td>
-                      <td className="px-3 py-2 tabular-nums font-semibold text-[#FB923C]">{d.risk_pct}%</td>
-                      <td className="px-3 py-2 tabular-nums text-[#CBD5E1]">{d.avg_rainfall_mm}</td>
-                      <td className="px-3 py-2 tabular-nums text-[#CBD5E1]">{d.avg_ndvi}</td>
+                      <td className="px-3 py-2 font-bold text-[#111116]">{d.district}</td>
+                      <td className="px-3 py-2 tabular-nums font-semibold text-[#C2410C]">{d.risk_pct}%</td>
+                      <td className="px-3 py-2 tabular-nums text-[#524E57]">{d.avg_rainfall_mm}</td>
+                      <td className="px-3 py-2 tabular-nums text-[#524E57]">{d.avg_ndvi}</td>
                       <td className="px-3 py-2">
-                        <span className={`px-2 py-0.5 rounded border text-[10px] font-bold ${st.bg} ${st.text} ${st.border}`}>
+                        <span className={`px-2 py-0.5 rounded-full border text-[10px] font-bold ${st.bg} ${st.text} ${st.border}`}>
                           {d.latest_class}
                         </span>
                       </td>
@@ -623,55 +620,55 @@ export const DroughtDetectionPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Model Comparison & Feature Importance (exact #38BDF8 & #A78BFA palette) */}
+      {/* Model Performance & Feature Importance */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="glass-container border border-white/10 p-5 space-y-3">
-          <h2 className="text-sm font-semibold text-[#F8FAFC]">Model Performance Comparison</h2>
-          <p className="text-xs text-[#94A3B8]">
+        <div className="bg-white border border-[#ECE2E7] rounded-2xl p-5 space-y-3">
+          <h2 className="text-sm font-bold text-[#111116]">Model Performance Comparison</h2>
+          <p className="text-xs text-[#6B6670]">
             XGBoost (96%), Random Forest SMOTE (94%), &amp; LSTM Time-Series (89%).
           </p>
           <div className="h-60">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data?.model_benchmarks || []}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#EFE6EB" />
                 <XAxis dataKey="model" tick={{ fontSize: 11 }} />
                 <YAxis domain={[0.75, 1.0]} tick={{ fontSize: 11 }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="accuracy" name="Accuracy" fill="#38BDF8" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="f1_score" name="F1-Score" fill="#A78BFA" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="accuracy" name="Accuracy" fill="#8B5CF6" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="f1_score" name="F1-Score" fill="#EC4899" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="glass-container border border-white/10 p-5 space-y-3">
-          <h2 className="text-sm font-semibold text-[#F8FAFC]">Feature Importance (XGBoost)</h2>
-          <p className="text-xs text-[#94A3B8]">
+        <div className="bg-white border border-[#ECE2E7] rounded-2xl p-5 space-y-3">
+          <h2 className="text-sm font-bold text-[#111116]">Feature Importance (XGBoost)</h2>
+          <p className="text-xs text-[#6B6670]">
             Soil Moisture (0-10cm) and NDVI Anomalies lead 1–3 month prediction.
           </p>
           <div className="h-60">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={[...(data?.feature_importance || [])].reverse()} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#EFE6EB" />
                 <XAxis type="number" tick={{ fontSize: 10 }} />
                 <YAxis dataKey="feature" type="category" width={150} tick={{ fontSize: 10 }} />
                 <Tooltip />
-                <Bar dataKey="importance" name="Importance" fill="#38BDF8" radius={[0, 4, 4, 0]} />
+                <Bar dataKey="importance" name="Importance" fill="#F97316" radius={[0, 6, 6, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
       </div>
 
-      {/* Holdout Time-Series Agreement Audit Table */}
+      {/* Holdout Comparison Table */}
       {(data?.comparison_sample || []).length > 0 && (
-        <div className="glass-container border border-white/10 overflow-hidden">
-          <div className="px-4 py-3 border-b border-white/10 bg-[#0F172A]/60 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-semibold text-[#F8FAFC] text-sm">
+        <div className="bg-white border border-[#ECE2E7] rounded-2xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-[#ECE2E7] bg-[#FDF7F9] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-bold text-[#111116] text-sm">
               Model Ensemble Holdout Comparison (Time-Series Audit)
             </span>
-            <div className="flex flex-wrap gap-2 font-semibold text-[#38BDF8]">
+            <div className="flex flex-wrap gap-2 font-semibold livo-gradient-text">
               <span>XGBoost Agree: {data.comparison_stats?.xgb_agreement_pct ?? '—'}%</span>
               <span>· RF Agree: {data.comparison_stats?.rf_agreement_pct ?? '—'}%</span>
               <span>· LSTM Full Acc: {data.comparison_stats?.lstm_full_accuracy_pct ?? '—'}%</span>
@@ -679,7 +676,7 @@ export const DroughtDetectionPage: React.FC = () => {
           </div>
           <div className="overflow-x-auto max-h-64">
             <table className="w-full text-xs text-left">
-              <thead className="bg-[#0F172A]/80 border-b border-white/10 text-[#94A3B8] sticky top-0">
+              <thead className="bg-[#FDF7F9] border-b border-[#ECE2E7] text-[#6B6670] sticky top-0">
                 <tr>
                   <th className="px-4 py-2">Date</th>
                   <th className="px-4 py-2">True SPEI Class</th>
@@ -688,11 +685,11 @@ export const DroughtDetectionPage: React.FC = () => {
                   <th className="px-4 py-2">LSTM</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.06]">
+              <tbody className="divide-y divide-[#F3EAEE]">
                 {(data.comparison_sample as any[]).map((r, idx) => (
-                  <tr key={`${r.date}-${idx}`} className="hover:bg-white/[0.04]">
+                  <tr key={`${r.date}-${idx}`} className="hover:bg-[#FDF7F9]">
                     <td className="px-4 py-2 tabular-nums font-medium">{r.date}</td>
-                    <td className="px-4 py-2 font-bold text-[#38BDF8]">{r.true_label}</td>
+                    <td className="px-4 py-2 font-bold text-[#8B5CF6]">{r.true_label}</td>
                     <td className="px-4 py-2">{r.xgb_pred}</td>
                     <td className="px-4 py-2">{r.rf_pred}</td>
                     <td className="px-4 py-2">{r.lstm_pred}</td>

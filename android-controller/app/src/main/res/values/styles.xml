@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.AquaSentinel" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">#38BDF8</item>
-        <item name="colorPrimaryDark">#0F172A</item>
-        <item name="colorAccent">#818CF8</item>
-        <item name="android:windowBackground">#0F172A</item>
+    <style name="Theme.AquaSentinel" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#0E0E12</item>
+        <item name="colorPrimaryDark">#09090C</item>
+        <item name="colorAccent">#EC4899</item>
+        <item name="android:windowBackground">#FDF2F5</item>
     </style>
 </resources>
