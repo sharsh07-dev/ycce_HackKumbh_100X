@@ -95,11 +95,7 @@ export const DepletionPage: React.FC<DepletionPageProps> = ({ initialStationId }
       <section className="jn-card" style={styles.card}>
         <div style={styles.headerRow}>
           <div>
-            <div style={styles.kicker}>PHASE 3 · HYDROGEOLOGICAL DEPLETION ENGINE</div>
-            <h2 style={styles.title}>Genuine Depletion Analytics &amp; Rainfall Context</h2>
-            <p style={styles.desc}>
-              Evaluates only QC-approved observations (spikes isolated). Increasing depth in m BGL indicates a falling water table.
-            </p>
+            <h2 style={styles.title}>Groundwater Depletion &amp; Rainfall</h2>
           </div>
 
           <div style={styles.controls}>

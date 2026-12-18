@@ -120,11 +120,7 @@ export const SensorQCPage: React.FC<SensorQCPageProps> = ({
       <section className="jn-card" style={styles.card}>
         <div style={styles.headerRow}>
           <div>
-            <div style={styles.kicker}>PHASE 2 · SENSOR QUALITY CONTROL ENGINE</div>
-            <h2 style={styles.title}>Sensor Intelligence &amp; Fault Discrimination</h2>
-            <p style={styles.desc}>
-              Detects isolated Hampel/MAD spikes, stuck sensors, CUSUM drift, noise, range bounds, and missing intervals while preserving raw observations immutably.
-            </p>
+            <h2 style={styles.title}>Sensor Quality Control &amp; Fault Log</h2>
           </div>
           <div style={styles.controls}>
             <select value={stationId} onChange={(e) => setStationId(e.target.value)} style={styles.select}>

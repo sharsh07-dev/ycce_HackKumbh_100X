@@ -98,11 +98,7 @@ export const ForecastingPage: React.FC<ForecastingPageProps> = ({ initialStation
       <section className="jn-card" style={styles.card}>
         <div style={styles.headerRow}>
           <div>
-            <div style={styles.kicker}>PHASE 4 · CHRONOLOGICAL HOLDOUT FORECASTING</div>
-            <h2 style={styles.title}>Groundwater Depth Forecasting &amp; Model Evaluation</h2>
-            <p style={styles.desc}>
-              Trains and benchmarks Persistence Baseline, Ridge Trend, Random Forest, and Gradient Boosting using chronological holdouts. ML is selected only when it beats the baseline.
-            </p>
+            <h2 style={styles.title}>Groundwater Depth Forecast</h2>
           </div>
 
           <div style={styles.controls}>

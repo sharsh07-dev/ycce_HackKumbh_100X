@@ -28,25 +28,6 @@ function loadWatchlistIds(): string[] {
   }
 }
 
-const FAQ_ITEMS = [
-  {
-    q: 'How does JalNetra separate fake sensor spikes from real groundwater depletion?',
-    a: 'Every DWLR reading is evaluated by our Hampel/MAD spike, stuck-sensor, drift, and range QC engine first. Flagged anomalies preserve raw_value immutably with processed_value=null and are excluded before the 35/25/20/20 Depletion Engine runs.',
-  },
-  {
-    q: 'How is Live IoT Testbed telemetry kept distinct from official CGWB/IMD data?',
-    a: 'Physical ESP32 readings ingested via POST /api/v1/iot/readings carry source: "iot_testbed" and data_origin: "iot_testbed", while synthetic demo runs carry is_synthetic: true and simulation_id—never overwriting official datasets.',
-  },
-  {
-    q: 'Why is the 2024 Nagpur District Resource Assessment shown separately?',
-    a: 'The 14 Nagpur District GSDA/CGWB 2024 block assessment units (including Nagpur City Urban) represent official regional balance baselines and are never blended into live station alert status.',
-  },
-  {
-    q: 'How do Marathi and Hindi advisories work during depletion alerts?',
-    a: 'Recommendations include Bhashini ULCA translation payloads (English, Marathi, Hindi) with automatic offline template fallback so field officers and Gram Panchayats receive immediate advisories.',
-  },
-];
-
 export const OverviewPage: React.FC<OverviewPageProps> = ({
   backendStatus,
   onRefreshAll,
@@ -58,7 +39,6 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
   const [alerts, setAlerts] = useState<GWAlertItem[]>([]);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [watchlistIds, setWatchlistIds] = useState<string[]>(() => loadWatchlistIds());
-  const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
 
   const loadData = useCallback(async () => {
     if (backendStatus === 'offline') return;
@@ -170,10 +150,9 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
       <section className="jn-card" style={styles.showcaseBandCard}>
         <div style={styles.showcaseBandTop}>
           <div>
-            <div style={styles.centerKicker}>LIVE DISTRICT TELEMETRY · HACKKUMBH SDG-04</div>
-            <h2 style={styles.showcaseBandTitle}>Nagpur District Groundwater &amp; Sensor Status</h2>
+            <h2 style={styles.showcaseBandTitle}>District Telemetry Summary</h2>
             <p style={styles.showcaseBandSub}>
-              Scope: {summary?.scope || 'Nagpur District, Maharashtra'} · Latest Obs: {lastUpdatedText} · Origin: Observed Reference (Synthetic isolated)
+              {summary?.scope || 'Nagpur District, Maharashtra'} · Updated: {lastUpdatedText} · Observed Data Only
             </p>
           </div>
           <button
@@ -190,7 +169,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               <polyline points="23 4 23 10 17 10" />
               <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
             </svg>
-            <span>{isRefreshing ? 'Refreshing...' : 'Refresh Data'}</span>
+            <span>{isRefreshing ? 'Refreshing...' : 'Refresh'}</span>
           </button>
         </div>
 
@@ -208,22 +187,6 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               <div style={styles.cobaltStatSub}>{item.sub}</div>
             </button>
           ))}
-        </div>
-
-        <div style={styles.trustEcosystemBar}>
-          <span style={styles.trustTitle}>DATA PROVENANCE:</span>
-          <div style={styles.trustBadges}>
-            {[
-              'CGWB DWLR Network',
-              'GSDA 2024 Assessment (14 Units)',
-              'IMD Gridded Rain',
-              'Sentinel-2 STAC',
-              'Open-Meteo ET0',
-              'Bhashini EN/MR/HI',
-            ].map((src) => (
-              <span key={src} style={styles.ecosystemChip}>{src}</span>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -417,82 +380,6 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           )}
         </div>
       </div>
-
-      {/* System Reference FAQ + Quick Navigation */}
-      <section style={styles.faqSplitGrid}>
-        <div>
-          <div style={styles.faqSectionKicker}>METHODOLOGY &amp; DATA POLICY</div>
-          <h2 style={styles.faqHeading}>How JalNetra Decision OS Operates</h2>
-          <div style={styles.faqList}>
-            {FAQ_ITEMS.map((item, idx) => {
-              const isOpen = openFaqIdx === idx;
-              return (
-                <div
-                  key={item.q}
-                  style={{
-                    ...styles.faqCard,
-                    border: isOpen ? '1.5px solid #0066ff' : '1px solid #dce6f5',
-                  }}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
-                    style={styles.faqQuestionBtn}
-                  >
-                    <span style={{ color: isOpen ? '#0066ff' : '#0b1636', fontWeight: 700, textAlign: 'left' }}>
-                      {item.q}
-                    </span>
-                    <span style={isOpen ? styles.chevronCircleActive : styles.chevronCircle}>
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        {isOpen ? <polyline points="18 15 12 9 6 15" /> : <polyline points="6 9 12 15 18 9" />}
-                      </svg>
-                    </span>
-                  </button>
-                  {isOpen && <div style={styles.faqAnswer}>{item.a}</div>}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="jn-card" style={styles.supportCard}>
-          <div style={styles.supportKicker}>DEMO &amp; FIELD WORKFLOW</div>
-          <h3 style={styles.supportTitle}>Verification &amp; Fault Sandbox</h3>
-          <p style={styles.supportDesc}>
-            Run reproducible fault-injection vs. genuine depletion scenarios with full raw_value traceability and Marathi/Hindi advisories.
-          </p>
-          <div style={styles.supportFeatureList}>
-            {[
-              'Instant scenario presets & one-click database reset',
-              'Point-level QC inspection (method, MAD threshold, reason)',
-              'Strict separation of 2024 assessment units & live alerts',
-            ].map((txt, i) => (
-              <div key={txt} style={styles.supportFeatureRow}>
-                <span style={styles.supportIndex}>{i + 1}</span>
-                <span>{txt}</span>
-              </div>
-            ))}
-          </div>
-          <div style={styles.supportBtnRow}>
-            <button
-              type="button"
-              className="jn-btn"
-              style={styles.heroPrimaryBtn}
-              onClick={() => onNavigateTab('data')}
-            >
-              Open Live Sim Lab
-            </button>
-            <button
-              type="button"
-              className="jn-btn"
-              style={styles.heroSecondaryBtn}
-              onClick={() => onNavigateTab('alerts')}
-            >
-              Inspect Alerts
-            </button>
-          </div>
-        </div>
-      </section>
     </div>
   );
 };

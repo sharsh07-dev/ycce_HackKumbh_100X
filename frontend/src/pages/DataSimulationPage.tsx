@@ -401,12 +401,7 @@ export const DataSimulationPage: React.FC<DataSimulationPageProps> = ({
                 Raw values immutable · Official 2024 assessment isolated
               </span>
             </div>
-            <h2 style={styles.title}>
-              Sensor Fault Discrimination vs. Genuine Groundwater Depletion
-            </h2>
-            <p style={styles.desc}>
-              Run canonical scenarios in one click to verify how JalNetra isolates anomalous DWLR spikes using Hampel/MAD while detecting genuine falling water tables on valid readings only.
-            </p>
+            <h2 style={styles.title}>Fault Simulation &amp; Station Telemetry</h2>
           </div>
 
           <div style={styles.stationControlBox}>
@@ -537,7 +532,7 @@ export const DataSimulationPage: React.FC<DataSimulationPageProps> = ({
                     : `${activeStation?.name || 'Station'} · Observed Baseline Telemetry`}
                 </div>
                 <div style={styles.chartHint}>
-                  Units: <code>m BGL</code> · <em>Higher depth = lower water table</em> · Click any data point for full provenance &amp; QC explanation
+                  <code>m BGL</code> · Higher depth = lower water table · Click point to inspect
                 </div>
               </div>
               {simResult && (
@@ -712,12 +707,8 @@ export const DataSimulationPage: React.FC<DataSimulationPageProps> = ({
               <div style={styles.alertSummaryBannerAmber}>{sensorAlert.trigger_reason}</div>
               <div style={styles.metaList}>
                 <div>
-                  <strong>Fault Types:</strong>{' '}
-                  {(sensorAlert.evidence?.fault_types || []).join(', ') || 'spike'}
-                </div>
-                <div>
-                  <strong>Raw Data Policy:</strong>{' '}
-                  <code>raw_value</code> preserved immutably; flagged readings excluded from aquifer depletion scoring.
+                  <strong>Fault:</strong>{' '}
+                  {(sensorAlert.evidence?.fault_types || []).join(', ') || 'spike'} · Excluded from depletion
                 </div>
               </div>
               {sensorAlert.recommendations?.[0] && (
@@ -729,7 +720,7 @@ export const DataSimulationPage: React.FC<DataSimulationPageProps> = ({
             </div>
           ) : (
             <div style={styles.calmBox}>
-              All evaluated readings passed Hampel/MAD spike, stuck-sensor, drift, and range checks.
+              All readings valid.
             </div>
           )}
         </div>
@@ -800,9 +791,9 @@ export const DataSimulationPage: React.FC<DataSimulationPageProps> = ({
             </div>
           ) : (
             <div style={styles.calmBox}>
-              <strong>No active depletion alert</strong> — Station status remains{' '}
+              <strong>No active depletion alert</strong> — Status:{' '}
               <strong>{depletionSummary ? String(depletionSummary.depletion_status).toUpperCase() : 'NORMAL'}</strong>{' '}
-              (Risk Score: {depletionSummary?.risk_score ?? 'Low'}{depletionSummary?.risk_score != null ? '/100' : ''}). Isolated sensor spikes never trigger depletion alerts.
+              (Score: {depletionSummary?.risk_score ?? '0'}/100)
             </div>
           )}
         </div>
@@ -813,10 +804,9 @@ export const DataSimulationPage: React.FC<DataSimulationPageProps> = ({
         <section className="jn-card" style={styles.card}>
           <div style={styles.advHeader}>
             <div>
-              <div style={styles.kicker}>MULTILINGUAL FIELD ADVISORY · BHASHINI INTEGRATION</div>
-              <h3 style={styles.subTitle}>Officer &amp; Gram Panchayat Alert Broadcast Preview</h3>
+              <h3 style={styles.subTitle}>Multilingual Officer Advisory</h3>
               <span style={styles.fallbackPill}>
-                {advisoryPayload?.provider || 'Bhashini-ready (Offline Fallback Active)'}
+                {advisoryPayload?.provider || 'Offline Fallback'}
               </span>
             </div>
             <div style={styles.langBtnGroup} role="group" aria-label="Advisory Language Switcher">
@@ -847,12 +837,10 @@ export const DataSimulationPage: React.FC<DataSimulationPageProps> = ({
             <div style={styles.badgeRow}>
               <span style={styles.officialBadge}>Official 2024 Assessment</span>
               <span style={styles.provenanceChip}>
-                {assessmentMeta?.assessed_units_count || all2024Blocks.length || 14} Nagpur Assessed Units · Never blended into live station alert status
+                {assessmentMeta?.assessed_units_count || all2024Blocks.length || 14} Units · Static Reference
               </span>
             </div>
-            <h3 style={styles.subTitle}>
-              2024 Nagpur District Dynamic Groundwater Resource Assessment (GSDA / CGWB)
-            </h3>
+            <h3 style={styles.subTitle}>Nagpur District 2024 Resource Assessment</h3>
           </div>
           <button
             type="button"
@@ -866,11 +854,9 @@ export const DataSimulationPage: React.FC<DataSimulationPageProps> = ({
 
         {stationAssessment2024 && !showAllAssessmentUnits && (
           <div style={styles.assessHighlight}>
-            <strong>{stationAssessment2024.assessment_unit}</strong> — Category:{' '}
-            <strong>{stationAssessment2024.category}</strong> · Extraction Stage:{' '}
-            <strong>{stationAssessment2024.stage_of_extraction_pct}%</strong> · Extractable:{' '}
-            {stationAssessment2024.annual_extractable_mcm} MCM / Extraction: {stationAssessment2024.annual_extraction_mcm} MCM.{' '}
-            <span style={{ color: '#4b5563' }}>({stationAssessment2024.note})</span>
+            <strong>{stationAssessment2024.assessment_unit}</strong> · Category:{' '}
+            <strong>{stationAssessment2024.category}</strong> · Extraction:{' '}
+            <strong>{stationAssessment2024.stage_of_extraction_pct}%</strong> ({stationAssessment2024.annual_extraction_mcm} / {stationAssessment2024.annual_extractable_mcm} MCM)
           </div>
         )}
 

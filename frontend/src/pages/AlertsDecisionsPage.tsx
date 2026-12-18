@@ -98,11 +98,7 @@ export const AlertsDecisionsPage: React.FC<AlertsDecisionsPageProps> = ({
           <section className="jn-card" style={styles.card}>
             <div style={styles.headerRow}>
               <div>
-                <div style={styles.kicker}>PHASES 5 &amp; 7 · ALERT LIFECYCLE &amp; DECISION SUPPORT</div>
-                <h2 style={styles.title}>Groundwater &amp; Sensor Alert Workspace</h2>
-                <p style={styles.desc}>
-                  Separates sensor-quality anomalies from genuine groundwater depletion candidates, provides deterministic action recommendations, and audits every officer status change.
-                </p>
+                <h2 style={styles.title}>Alert Queue &amp; Officer Actions</h2>
               </div>
               <div style={styles.controls}>
                 <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} style={styles.select}>

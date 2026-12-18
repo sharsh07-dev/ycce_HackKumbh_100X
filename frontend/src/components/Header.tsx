@@ -20,38 +20,31 @@ const HERO_COPY: Record<
   {
     headlineLead: string;
     headlineAccent: string;
-    subtitle: string;
     placeholder: string;
     primaryCta: string;
     secondaryCta: string;
   }
 > = {
   EN: {
-    headlineLead: 'Groundwater Intelligence for',
+    headlineLead: 'Groundwater Control —',
     headlineAccent: 'Nagpur District',
-    subtitle:
-      'Isolate DWLR sensor spikes and stuck faults via Hampel/MAD quality control while tracking genuine aquifer depletion across verified stations.',
     placeholder: 'Search station or taluka (Katol, Saoner, Umred...)',
-    primaryCta: 'Launch Sim Lab',
-    secondaryCta: 'GIS Aquifer Map',
+    primaryCta: 'Sim Lab',
+    secondaryCta: 'GIS Map',
   },
   HI: {
-    headlineLead: 'भूजल बुद्धिमत्ता प्रणाली —',
+    headlineLead: 'भूजल नियंत्रण —',
     headlineAccent: 'नागपुर जिला',
-    subtitle:
-      'सेंसर दोषों को हैंपेल/MAD QC से अलग करें, वास्तविक भूजल गिरावट पहचानें और प्रमाण-आधारित सलाह भेजें।',
-    placeholder: 'स्टेशन या तालुका खोजें (काटोल, सावनेर, उमरेड...)',
-    primaryCta: 'सिम लैब खोलें',
-    secondaryCta: 'जीआईएस मानचित्र',
+    placeholder: 'स्टेशन या तालुका खोजें (काटोल, सावनेर...)',
+    primaryCta: 'सिम लैब',
+    secondaryCta: 'मानचित्र',
   },
   MR: {
-    headlineLead: 'भूजल बुद्धिमत्ता प्रणाली —',
+    headlineLead: 'भूजल नियंत्रण —',
     headlineAccent: 'नागपूर जिल्हा',
-    subtitle:
-      'सेन्सर बिघाड वेगळे करा, खऱ्या भूजल घटीचे मूल्यांकन करा आणि अचूक क्षेत्रीय सूचना प्रसारित करा.',
-    placeholder: 'स्टेशन किंवा तालुका शोधा (काटोल, सावनेर, उमरेड...)',
-    primaryCta: 'सिम लॅब सुरू करा',
-    secondaryCta: 'जीआयएस नकाशा',
+    placeholder: 'स्टेशन किंवा तालुका शोधा (काटोल, सावनेर...)',
+    primaryCta: 'सिम लॅब',
+    secondaryCta: 'नकाशा',
   },
 };
 
@@ -230,7 +223,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* Clean Engineering Overview Header */}
+      {/* Compact Government Command Header on Overview (zero filler prose) */}
       {showHero && (
         <div style={styles.heroBand}>
           <div style={styles.heroInner}>
@@ -238,68 +231,34 @@ export const Header: React.FC<HeaderProps> = ({
               <h1 style={styles.heroTitle}>
                 {copy.headlineLead} <span style={styles.heroAccent}>{copy.headlineAccent}</span>
               </h1>
-              <p style={styles.heroSubtitle}>{copy.subtitle}</p>
-
-              <form onSubmit={handleSearchSubmit} style={styles.searchRow}>
-                <div style={styles.searchInputWrap}>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8" />
-                    <path d="M21 21l-4.35-4.35" />
-                  </svg>
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={copy.placeholder}
-                    style={styles.searchInput}
-                  />
-                </div>
-                <button type="submit" className="jn-btn" style={styles.heroPrimaryBtn}>
-                  {copy.primaryCta}
-                </button>
-                <button
-                  type="button"
-                  className="jn-btn"
-                  onClick={() => onTabChange('map')}
-                  style={styles.heroSecondaryBtn}
-                >
-                  {copy.secondaryCta}
-                </button>
-              </form>
             </div>
 
-            {/* Clean Engineering Pipeline Spec Card (No decorative mascots or fake values) */}
-            <div style={styles.heroRight}>
-              <div style={styles.pipelineCard}>
-                <div style={styles.pipelineHeader}>
-                  <span style={styles.pipelineKicker}>DECISION PIPELINE ARCHITECTURE</span>
-                  <span style={styles.pipelineBadge}>SDG-04 · 2024 ISOLATED</span>
-                </div>
-                <div style={styles.pipelineList}>
-                  <div style={styles.pipelineRow}>
-                    <span style={styles.stepNum}>01</span>
-                    <div>
-                      <div style={styles.stepTitle}>Sensor Quality Gate (Hampel / MAD + Stuck)</div>
-                      <div style={styles.stepSub}>Preserves raw_value; excludes suspect faults from trend scoring</div>
-                    </div>
-                  </div>
-                  <div style={styles.pipelineRow}>
-                    <span style={styles.stepNum}>02</span>
-                    <div>
-                      <div style={styles.stepTitle}>Depletion Scoring (35 / 25 / 20 / 20 Weights)</div>
-                      <div style={styles.stepSub}>Depth decline, seasonal deviation, nearby agreement &amp; rain deficit</div>
-                    </div>
-                  </div>
-                  <div style={styles.pipelineRow}>
-                    <span style={styles.stepNum}>03</span>
-                    <div>
-                      <div style={styles.stepTitle}>Forecasting &amp; Multilingual Advisories</div>
-                      <div style={styles.stepSub}>Chronological holdout CV + Bhashini-ready EN / MR / HI alerts</div>
-                    </div>
-                  </div>
-                </div>
+            <form onSubmit={handleSearchSubmit} style={styles.searchRow}>
+              <div style={styles.searchInputWrap}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="M21 21l-4.35-4.35" />
+                </svg>
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={copy.placeholder}
+                  style={styles.searchInput}
+                />
               </div>
-            </div>
+              <button type="submit" className="jn-btn" style={styles.heroPrimaryBtn}>
+                {copy.primaryCta}
+              </button>
+              <button
+                type="button"
+                className="jn-btn"
+                onClick={() => onTabChange('map')}
+                style={styles.heroSecondaryBtn}
+              >
+                {copy.secondaryCta}
+              </button>
+            </form>
           </div>
         </div>
       )}
@@ -426,114 +385,60 @@ const styles: Record<string, React.CSSProperties> = {
   },
   heroBand: {
     backgroundColor: '#f1f6fc',
-    padding: '1.65rem 1.75rem 1.45rem',
+    padding: '1rem 1.75rem 0.25rem',
   },
   heroInner: {
     maxWidth: '1360px',
     margin: '0 auto',
-    display: 'grid',
-    gridTemplateColumns: 'minmax(0, 1.15fr) minmax(320px, 0.95fr)',
+    display: 'flex',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    gap: '1.75rem',
+    flexWrap: 'wrap',
+    gap: '0.85rem',
   },
-  heroLeft: { display: 'flex', flexDirection: 'column', gap: '0.7rem' },
+  heroLeft: { display: 'flex', alignItems: 'center' },
   heroTitle: {
-    fontSize: 'clamp(1.65rem, 2.7vw, 2.2rem)',
+    fontSize: '1.35rem',
     fontWeight: 800,
-    letterSpacing: '-0.03em',
+    letterSpacing: '-0.02em',
     color: '#0b1636',
-    lineHeight: 1.18,
+    lineHeight: 1.2,
     margin: 0,
   },
   heroAccent: { color: '#0066ff' },
-  heroSubtitle: {
-    fontSize: '0.9rem',
-    color: '#4e5d78',
-    maxWidth: '580px',
-    lineHeight: 1.55,
-    margin: 0,
-  },
-  searchRow: { display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap', marginTop: '0.25rem' },
+  searchRow: { display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' },
   searchInputWrap: {
     display: 'flex',
     alignItems: 'center',
-    gap: '0.5rem',
+    gap: '0.45rem',
     backgroundColor: '#ffffff',
     border: '1px solid #cbd9ee',
     borderRadius: '7px',
-    padding: '0 0.8rem',
-    height: '40px',
-    minWidth: '230px',
-    flex: '1 1 240px',
-    maxWidth: '330px',
+    padding: '0 0.75rem',
+    height: '36px',
+    minWidth: '240px',
   },
-  searchInput: { border: 'none', outline: 'none', backgroundColor: 'transparent', fontSize: '0.8rem', color: '#0b1636', width: '100%' },
+  searchInput: { border: 'none', outline: 'none', backgroundColor: 'transparent', fontSize: '0.78rem', color: '#0b1636', width: '100%' },
   heroPrimaryBtn: {
-    height: '40px',
-    padding: '0 1.1rem',
+    height: '36px',
+    padding: '0 0.95rem',
     borderRadius: '7px',
     border: 'none',
     backgroundColor: '#0066ff',
     color: '#ffffff',
-    fontSize: '0.82rem',
+    fontSize: '0.78rem',
     fontWeight: 700,
     cursor: 'pointer',
   },
   heroSecondaryBtn: {
-    height: '40px',
-    padding: '0 1.05rem',
+    height: '36px',
+    padding: '0 0.95rem',
     borderRadius: '7px',
     border: '1px solid #cbd9ee',
     backgroundColor: '#ffffff',
     color: '#0b1636',
-    fontSize: '0.82rem',
+    fontSize: '0.78rem',
     fontWeight: 700,
     cursor: 'pointer',
   },
-  heroRight: { display: 'flex', justifyContent: 'stretch' },
-  pipelineCard: {
-    width: '100%',
-    backgroundColor: '#ffffff',
-    border: '1px solid #dce6f5',
-    borderRadius: '12px',
-    padding: '1rem 1.15rem',
-    boxShadow: '0 2px 10px rgba(7, 13, 45, 0.04)',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '0.7rem',
-  },
-  pipelineHeader: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: '0.5rem',
-    paddingBottom: '0.5rem',
-    borderBottom: '1px solid #eef3fb',
-  },
-  pipelineKicker: { fontSize: '0.67rem', fontWeight: 800, letterSpacing: '0.06em', color: '#0066ff' },
-  pipelineBadge: {
-    fontSize: '0.64rem',
-    fontWeight: 700,
-    fontFamily: 'var(--font-mono)',
-    color: '#070d2d',
-    backgroundColor: '#eff6ff',
-    padding: '0.16rem 0.5rem',
-    borderRadius: '5px',
-  },
-  pipelineList: { display: 'flex', flexDirection: 'column', gap: '0.55rem' },
-  pipelineRow: { display: 'flex', alignItems: 'flex-start', gap: '0.65rem' },
-  stepNum: {
-    fontFamily: 'var(--font-mono)',
-    fontSize: '0.68rem',
-    fontWeight: 800,
-    color: '#0066ff',
-    backgroundColor: '#eff6ff',
-    border: '1px solid #dbeafe',
-    borderRadius: '5px',
-    padding: '0.14rem 0.4rem',
-    flexShrink: 0,
-    marginTop: '0.08rem',
-  },
-  stepTitle: { fontSize: '0.78rem', fontWeight: 700, color: '#0b1636', lineHeight: 1.25 },
-  stepSub: { fontSize: '0.71rem', color: '#64748b', lineHeight: 1.35 },
 };
