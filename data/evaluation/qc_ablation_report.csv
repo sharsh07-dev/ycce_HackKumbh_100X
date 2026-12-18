@@ -1,0 +1,8 @@
+scenario_id,readings,raw_uncleaned_false_crises,qc_filtered_faults,qc_missing_gaps,qc_false_crisis_rate,fault_precision,fault_recall,fault_f1,depletion_recall,depletion_f1,missed_depletion_rate,latency_ms
+isolated_spike,48,1,2,0,0.0,1.0,1.0,1.0,0.0,0.0,0.0,1205.3
+sensor_drift,48,14,24,0,0.0,1.0,0.923,0.96,0.0,0.0,0.0,903.84
+flatline,48,0,5,0,0.0,1.0,1.0,1.0,0.0,0.0,0.0,1222.82
+missing_timestamp,42,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1243.18
+genuine_rapid_depletion,48,0,0,0,0.0,0.0,0.0,0.0,1.0,0.973,0.0,1372.0
+combined_fault_and_depletion,48,2,2,0,0.0,1.0,1.0,1.0,1.0,0.938,0.0,1344.05
+multi_station_regional_depletion,144,0,0,0,0.0,0.0,0.0,0.0,1.0,0.964,0.0,3623.83

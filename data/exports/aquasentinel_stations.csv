@@ -1,0 +1,14 @@
+station_code,name,district,taluka,aquifer_type,specific_yield,latest_valid_depth_m,risk_level,stage_of_extraction_pct,extraction_status,latest_qc_faults,warning_threshold_m,critical_threshold_m
+NGP-HNG-01,Hingna MIDC Piezometer,Nagpur,Hingna,Deccan Basalt,0.02,4.217,WARNING,76.9,OFFICIAL,0,15.0,18.0
+NGP-HNG-02,Hingna Wanadongri DWLR,Nagpur,Hingna,Deccan Basalt,0.02,4.13,WARNING,76.9,OFFICIAL,0,14.5,17.5
+NGP-KLM-01,Kalmeshwar Basalt Basin,Nagpur,Kalmeshwar,Deccan Basalt,0.02,3.812,WARNING,68.0,OFFICIAL,0,14.0,17.0
+NGP-KMP-01,Kamptee Kanhan Riverbank,Nagpur,Kamptee,Alluvium,0.095,3.287,WARNING,68.1,OFFICIAL,0,12.0,15.0
+NGP-KMP-02,Kamptee Mauda Corridor,Nagpur,Kamptee,Alluvium,0.095,3.342,WARNING,68.1,OFFICIAL,0,12.0,14.5
+NGP-KTL-01,Katol Citrus Orchard Belt,Nagpur,Katol,Deccan Basalt,0.02,6.041,WARNING,116.5,ESTIMATED,0,17.0,20.5
+NGP-NAG-01,Nagpur Ambazari Catchment,Nagpur,Nagpur,Deccan Basalt,0.02,5.299,WARNING,95.5,OFFICIAL,0,16.0,19.0
+NGP-NAG-02,Nagpur Gorewada Ridge,Nagpur,Nagpur,Deccan Basalt,0.02,5.587,WARNING,95.5,OFFICIAL,0,16.5,19.5
+NGP-SNR-01,Saoner Pench Valley DWLR,Nagpur,Saoner,Alluvium,0.095,3.52,WARNING,62.1,OFFICIAL,0,12.5,15.5
+NGP-UMR-01,Umred Sandstone Fringe,Nagpur,Umred,Sandstone / Basalt,0.045,3.805,WARNING,50.3,OFFICIAL,0,13.5,16.5
+UNSEEN-NGP-STAGE-01,DWLR Station UNSEEN-NGP-STAGE-01,Nagpur,Nagpur,Deccan Basalt,0.02,20.96,CRITICAL,125.0,ESTIMATED,2,14.8,17.5
+VRD-AMR-01,Amravati Morshi Over-Exploited,Amravati,Morshi,Deccan Basalt,0.02,6.371,WARNING,107.2,OFFICIAL,0,19.0,23.0
+VRD-WRD-01,Wardha Arvi Upland DWLR,Wardha,Arvi,Deccan Basalt,0.02,4.504,WARNING,100.9,ESTIMATED,0,15.8,19.0

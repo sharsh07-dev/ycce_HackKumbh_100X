@@ -1,0 +1,49 @@
+station_id,timestamp,water_level_depth_m,discharge_lps,rainfall_mm,temperature_c,evapotranspiration_mm,battery_voltage,signal_csq,unit,timezone,latitude,longitude,aquifer_type,specific_yield,well_depth_m,watch_threshold_m,warning_threshold_m,critical_threshold_m,emergency_threshold_m,source
+DEMO-08-MIXED-UNITS,2026-10-04T00:00:00Z,11.384,1.5,0.0,31.2,5.0,3.58,19,m_bgl,UTC,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-04 11:30:00,37.48,1.5,0.0,31.2,5.0,3.58,19,ft_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,04-10-2026 17:30,1139.573,1.5,0.0,31.2,5.0,3.58,19,cm_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-04T18:00:00Z,11.468,1.5,0.0,31.2,5.0,3.58,19,m_bgl,UTC,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-05 05:30:00,37.563,1.5,0.0,31.2,5.0,3.58,19,ft_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,05-10-2026 11:30,1141.81,1.5,0.0,31.2,5.0,3.58,19,cm_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-05T12:00:00Z,11.399,1.5,0.0,31.2,5.0,3.58,19,m_bgl,UTC,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-05 23:30:00,37.375,1.5,0.0,31.2,5.0,3.58,19,ft_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,06-10-2026 05:30,1136.437,1.5,0.0,31.2,5.0,3.58,19,cm_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-06T06:00:00Z,11.356,1.5,0.0,31.2,5.0,3.58,19,m_bgl,UTC,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-06 17:30:00,37.323,1.5,0.0,31.2,5.0,3.58,19,ft_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,06-10-2026 23:30,1138.207,1.5,0.0,31.2,5.0,3.58,19,cm_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-07T00:00:00Z,11.388,1.5,0.0,31.2,5.0,3.58,19,m_bgl,UTC,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-07 11:30:00,37.424,1.5,0.0,31.2,5.0,3.58,19,ft_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,07-10-2026 17:30,1142.95,1.5,0.0,31.2,5.0,3.58,19,cm_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-07T18:00:00Z,11.425,1.5,0.0,31.2,5.0,3.58,19,m_bgl,UTC,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-08 05:30:00,37.505,1.5,0.0,31.2,5.0,3.58,19,ft_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,08-10-2026 11:30,1144.29,1.5,0.0,31.2,5.0,3.58,19,cm_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-08T12:00:00Z,11.414,1.5,0.0,31.2,5.0,3.58,19,m_bgl,UTC,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-08 23:30:00,37.302,1.5,0.0,31.2,5.0,3.58,19,ft_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,09-10-2026 05:30,1136.869,1.5,0.0,31.2,5.0,3.58,19,cm_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-09T06:00:00Z,11.378,1.5,0.0,31.2,5.0,3.58,19,m_bgl,UTC,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-09 17:30:00,37.255,1.5,0.0,31.2,5.0,3.58,19,ft_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,09-10-2026 23:30,1136.201,1.5,0.0,31.2,5.0,3.58,19,cm_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-10T00:00:00Z,11.391,1.5,0.0,31.2,5.0,3.58,19,m_bgl,UTC,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-10 11:30:00,37.513,1.5,0.0,31.2,5.0,3.58,19,ft_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,10-10-2026 17:30,1140.254,1.5,0.0,31.2,5.0,3.58,19,cm_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-10T18:00:00Z,11.459,1.5,0.0,31.2,5.0,3.58,19,m_bgl,UTC,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-11 05:30:00,37.451,1.5,0.0,31.2,5.0,3.58,19,ft_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,11-10-2026 11:30,1144.09,1.5,0.0,31.2,5.0,3.58,19,cm_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-11T12:00:00Z,11.403,1.5,0.0,31.2,5.0,3.58,19,m_bgl,UTC,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-11 23:30:00,37.517,1.5,0.0,31.2,5.0,3.58,19,ft_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,12-10-2026 05:30,1140.516,1.5,0.0,31.2,5.0,3.58,19,cm_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-12T06:00:00Z,11.394,1.5,0.0,31.2,5.0,3.58,19,m_bgl,UTC,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-12 17:30:00,37.217,1.5,0.0,31.2,5.0,3.58,19,ft_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,12-10-2026 23:30,1137.467,1.5,0.0,31.2,5.0,3.58,19,cm_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-13T00:00:00Z,11.36,1.5,0.0,31.2,5.0,3.58,19,m_bgl,UTC,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-13 11:30:00,37.327,1.5,0.0,31.2,5.0,3.58,19,ft_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,13-10-2026 17:30,1141.613,1.5,0.0,31.2,5.0,3.58,19,cm_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-13T18:00:00Z,11.442,1.5,0.0,31.2,5.0,3.58,19,m_bgl,UTC,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-14 05:30:00,37.535,1.5,0.0,31.2,5.0,3.58,19,ft_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,14-10-2026 11:30,1142.731,1.5,0.0,31.2,5.0,3.58,19,cm_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-14T12:00:00Z,11.417,1.5,0.0,31.2,5.0,3.58,19,m_bgl,UTC,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-14 23:30:00,37.558,1.5,0.0,31.2,5.0,3.58,19,ft_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,15-10-2026 05:30,1141.152,1.5,0.0,31.2,5.0,3.58,19,cm_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-15T06:00:00Z,11.395,1.5,0.0,31.2,5.0,3.58,19,m_bgl,UTC,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,2026-10-15 17:30:00,37.434,1.5,0.0,31.2,5.0,3.58,19,ft_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv
+DEMO-08-MIXED-UNITS,15-10-2026 23:30,1134.376,1.5,0.0,31.2,5.0,3.58,19,cm_bgl,IST,21.105,78.985,Deccan Basalt,0.02,70.0,12.0,14.8,17.5,21.0,demo_showcase_csv

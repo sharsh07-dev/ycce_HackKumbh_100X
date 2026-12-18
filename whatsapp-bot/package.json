@@ -1,0 +1,18 @@
+{
+  "name": "aquasentinel-whatsapp-bot",
+  "version": "1.0.0",
+  "description": "Real-time Baileys WhatsApp bot trained on grounded CGWB / Atal Jal / Nagpur DWLR data & telemetry alerts",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "train": "node src/train.js",
+    "test": "node tests/bot_brain.test.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.2.4",
+    "pino": "^9.6.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

@@ -1,0 +1,43 @@
+# Python & testing caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Environment files (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Node & Frontend build artifacts
+node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+
+# WhatsApp live session credentials & runtime logs (do not commit private sessions)
+whatsapp-bot/auth_info/
+whatsapp-bot/data/
+whatsapp-bot/whatsapp-qr.png
+
+# Android Gradle & local build caches (keep dist/AquaSentinel-Controller.apk)
+android-controller/.gradle/
+android-controller/build/
+android-controller/app/build/
+android-controller/local.properties
+
+# Mutable runtime databases & uploaded photos (regenerated via scripts/import_data.py)
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/evaluation/*.db
+data/evaluation/*.db-shm
+data/evaluation/*.db-wal
+data/chroma_policy_index/
+data/uploads/
+data/field_photos/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AquaSentinel" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#0F2942</item>
+        <item name="colorPrimaryDark">#091B2D</item>
+        <item name="colorAccent">#0D9488</item>
+        <item name="android:windowBackground">#F8FAFC</item>
+    </style>
+</resources>

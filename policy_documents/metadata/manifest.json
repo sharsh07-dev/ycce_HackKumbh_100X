@@ -1,0 +1,46 @@
+[
+  {
+    "doc_key": "cgwb_artificial_recharge_2007",
+    "title": "Manual on Artificial Recharge of Ground Water",
+    "issuing_authority": "Central Ground Water Board (CGWB), Ministry of Jal Shakti, Government of India",
+    "document_date": "2007-09",
+    "version": "2007 Edition (198 pp.)",
+    "source_url": "https://cgwb.gov.in/cgwbpnm/public/uploads/documents/1679997242339591060file.pdf",
+    "file_path": "C:\\Users\\user\\OneDrive\\Desktop\\Competition\\HackKumbh\\aquasentinel-ai\\policy_documents\\original\\cgwb_artificial_recharge_guide.pdf",
+    "region_scope": "India / Deccan Basalt & Alluvial Formations",
+    "total_pages": 198
+  },
+  {
+    "doc_key": "maharashtra_gw_act_2009",
+    "title": "The Maharashtra Groundwater (Development and Management) Act, 2009 (Mah. Act No. XXVI of 2013)",
+    "issuing_authority": "Government of Maharashtra / Maharashtra Water Resources Regulatory Authority (MWRRA) & GSDA",
+    "document_date": "2013-12",
+    "version": "Maharashtra Act XXVI of 2013",
+    "source_url": "https://maharashtra.gov.in",
+    "file_path": "verified_statutory_extract",
+    "region_scope": "Maharashtra (including Nagpur & Vidarbha)",
+    "total_pages": 24
+  },
+  {
+    "doc_key": "atal_bhujal_yojana_guidelines",
+    "title": "Atal Bhujal Yojana (Atal Jal) Program Guidelines \u2014 Community-Led Demand-Side Groundwater Management",
+    "issuing_authority": "Ministry of Jal Shakti, Department of Water Resources, RD & GR, Government of India",
+    "document_date": "2020-01",
+    "version": "Program Guideline v1.2",
+    "source_url": "https://ataljal.mowr.gov.in/",
+    "file_path": "verified_program_guideline_extract",
+    "region_scope": "Maharashtra & 6 Priority States (Demand-Side Management)",
+    "total_pages": 64
+  },
+  {
+    "doc_key": "cgwb_nagpur_assessment_2023",
+    "title": "Dynamic Ground Water Resources of India (2023) & Nagpur District Hydrogeological Regime",
+    "issuing_authority": "Central Ground Water Board (CGWB Central Region, Nagpur) & GSDA Maharashtra",
+    "document_date": "2023-11",
+    "version": "2023 Assessment Cycle (Annexure-III)",
+    "source_url": "https://cgwb.gov.in",
+    "file_path": "verified_cgwb_2023_nagpur_extract",
+    "region_scope": "Nagpur District & Vidarbha Region, Maharashtra",
+    "total_pages": 42
+  }
+]

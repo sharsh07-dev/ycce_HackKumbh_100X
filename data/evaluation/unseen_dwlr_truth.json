@@ -1,0 +1,338 @@
+[
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-20T00:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-20T06:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-20T12:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-20T18:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-21T00:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-21T06:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-21T12:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-21T18:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-22T00:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-22T06:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-22T12:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-22T18:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-23T00:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-23T06:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-23T12:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-23T18:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-24T00:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-24T06:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-24T12:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-24T18:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-25T00:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-25T06:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-25T12:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-25T18:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-26T00:00:00+00:00",
+    "is_fault": true,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-26T06:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-26T12:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-26T18:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-27T00:00:00+00:00",
+    "is_fault": true,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-27T06:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-27T12:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-27T18:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-28T00:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": false,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-28T06:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": true,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-28T12:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": true,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-28T18:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": true,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-29T00:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": true,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-29T06:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": true,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-29T12:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": true,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-29T18:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": true,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-30T00:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": true,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-30T06:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": true,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-30T12:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": true,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-11-30T18:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": true,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-12-01T00:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": true,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-12-01T06:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": true,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-12-01T12:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": true,
+    "is_missing": false
+  },
+  {
+    "station_code": "UNSEEN-NGP-STAGE-01",
+    "timestamp": "2026-12-01T18:00:00+00:00",
+    "is_fault": false,
+    "is_depletion": true,
+    "is_missing": false
+  }
+]

@@ -1,0 +1,644 @@
+{
+  "latency": {
+    "evaluated_at": "2026-12-18T11:42:46.031658+00:00",
+    "input_file": "data\\evaluation\\unseen_dwlr.csv",
+    "total_live_latency_ms": 2831.35,
+    "total_live_latency_sec": 2.831,
+    "within_60s_sla": true,
+    "stage_timings_ms": {
+      "startup_model_preload_ms": 698.61,
+      "csv_load_ms": 2.88,
+      "policy_index_ms": 750.79,
+      "normalize_and_qc_ms": 423.39,
+      "hydrology_UNSEEN-NGP-STAGE-01_ms": 17.27,
+      "forecast_7d_1m_6m_UNSEEN-NGP-STAGE-01_ms": 605.78,
+      "crisis_rag_decision_UNSEEN-NGP-STAGE-01_ms": 46.1,
+      "ticket_and_multilingual_UNSEEN-NGP-STAGE-01_ms": 16.84
+    }
+  },
+  "live_stage": {
+    "total_readings": 48,
+    "faults_filtered": 2,
+    "depletion_breaches_detected": 1,
+    "forecasts_refreshed": 3,
+    "alerts_triggered": 1,
+    "tickets_created": 1,
+    "stations": [
+      {
+        "station_code": "UNSEEN-NGP-STAGE-01",
+        "five_point_assessment": {
+          "station_code": "UNSEEN-NGP-STAGE-01",
+          "evaluated_at": "2026-12-19 00:00:00+00:00",
+          "sensor_health": "MINOR_FAULTS_FILTERED",
+          "groundwater_trend": "RAPID_DEPLETION",
+          "depletion_risk": "CRITICAL",
+          "data_confidence": "MEDIUM",
+          "crisis_status": "Confirmed threshold breach based on configured policy",
+          "outcome_label": "Confirmed threshold breach based on configured policy",
+          "latest_valid_depth_m": 20.96,
+          "sensor_fault_count": 2,
+          "genuine_depletion_flagged": true,
+          "evidence": {
+            "total_readings": 48,
+            "valid_readings": 46,
+            "filtered_faults": 2,
+            "missing_gaps": 0,
+            "fault_types": [
+              "impossible_physical_reading",
+              "isolated_spike"
+            ],
+            "thresholds_m": {
+              "watch": 12.0,
+              "warning": 14.8,
+              "critical": 17.5,
+              "emergency": 21.0
+            }
+          }
+        },
+        "hydrology": {
+          "station_code": "UNSEEN-NGP-STAGE-01",
+          "aquifer_type": "Deccan Basalt",
+          "specific_yield": 0.02,
+          "latest_valid_depth_m": 20.96,
+          "latest_timestamp": "2026-12-01T18:00:00+00:00",
+          "trends": {
+            "daily_slope_m_per_day": 1.92,
+            "weekly_slope_m_per_day": 1.2512,
+            "monthly_slope_m_per_day": 0.5837,
+            "seasonal_slope_m_per_day": 0.5837,
+            "rate_of_decline_m_per_day": 0.6833,
+            "recovery_rate_m_per_day": 0.0085,
+            "pre_monsoon_mean_m": null,
+            "post_monsoon_mean_m": 14.399,
+            "water_table_fluctuation_m": null,
+            "seasonal_groundwater_anomaly_m": 0.72
+          },
+          "recharge": {
+            "measured_water_table_rise_m_90d": 0.093,
+            "specific_yield_used": 0.02,
+            "estimated_wtf_recharge_mm_90d": 1.86,
+            "modelled_rainfall_recharge_mm_90d": 0.0,
+            "daily_recharge_index": 0.0,
+            "seasonal_recharge_index": 4.7,
+            "rainfall_total_mm_90d": 0.0,
+            "rainfall_correlation_r": null,
+            "rainfall_lag_days": null,
+            "formula": "Recharge (mm) = Specific Yield (Sy) x Measured Water-Table Rise (m) x 1000",
+            "assumptions": "Uses aquifer-specific yield Sy=0.02 (Deccan Basalt); ignores sub-8mm barometric fluctuations."
+          },
+          "extraction": {
+            "stage_of_extraction_pct": 125.0,
+            "extraction_category": "Over-Exploited",
+            "annual_extraction_mcm": null,
+            "annual_extractable_resource_mcm": null,
+            "data_status": "ESTIMATED",
+            "source_year": null,
+            "source_reference": "Estimated from validated DWLR drawdown proxy; official CGWB block MCM unavailable.",
+            "taluka": "Nagpur"
+          }
+        },
+        "forecasts": {
+          "station_code": "UNSEEN-NGP-STAGE-01",
+          "status": "OK",
+          "valid_days_used": 12,
+          "horizons": {
+            "7d": {
+              "horizon": "7d",
+              "horizon_days": 7,
+              "model_name": "xgboost",
+              "model_version": "v1.0.0",
+              "input_cutoff": "2026-12-01T00:00:00+00:00",
+              "latest_valid_observation_m": 20.24,
+              "predicted_end_depth_m": 20.657,
+              "predicted_stage_pct": null,
+              "confidence_label": "low",
+              "weather_assumption": "Climatological monthly rainfall/ET/temperature baseline fitted strictly on training split (zero future weather leakage).",
+              "metrics": {
+                "mae_m": 0.1724,
+                "rmse_m": 0.377,
+                "mape_pct": 9.27,
+                "r2": 0.8937,
+                "pi90_coverage_pct": 96.2,
+                "pi90_half_width_m": 0.79,
+                "persistence_improvement_pct": 53.74
+              },
+              "feature_attributions": {
+                "rolling_std_30d": -0.1919,
+                "et_30d": -0.1493,
+                "rain_90d": 0.1348,
+                "delta_1d": 0.1285,
+                "delta_7d": 0.1195,
+                "delta_14d": 0.0752,
+                "cos_doy": 0.0723,
+                "clim_target_rain_mm": 0.0592
+              },
+              "points": [
+                {
+                  "step_index": 1,
+                  "target_timestamp": "2026-12-02T00:00:00+00:00",
+                  "predicted_depth_m": 20.315,
+                  "lower_bound_m": 20.017,
+                  "upper_bound_m": 20.614,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 2,
+                  "target_timestamp": "2026-12-03T00:00:00+00:00",
+                  "predicted_depth_m": 20.379,
+                  "lower_bound_m": 19.957,
+                  "upper_bound_m": 20.801,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 3,
+                  "target_timestamp": "2026-12-04T00:00:00+00:00",
+                  "predicted_depth_m": 20.438,
+                  "lower_bound_m": 19.921,
+                  "upper_bound_m": 20.955,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 4,
+                  "target_timestamp": "2026-12-05T00:00:00+00:00",
+                  "predicted_depth_m": 20.495,
+                  "lower_bound_m": 19.898,
+                  "upper_bound_m": 21.092,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 5,
+                  "target_timestamp": "2026-12-06T00:00:00+00:00",
+                  "predicted_depth_m": 20.55,
+                  "lower_bound_m": 19.883,
+                  "upper_bound_m": 21.218,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 6,
+                  "target_timestamp": "2026-12-07T00:00:00+00:00",
+                  "predicted_depth_m": 20.605,
+                  "lower_bound_m": 19.873,
+                  "upper_bound_m": 21.336,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 7,
+                  "target_timestamp": "2026-12-08T00:00:00+00:00",
+                  "predicted_depth_m": 20.657,
+                  "lower_bound_m": 19.868,
+                  "upper_bound_m": 21.447,
+                  "predicted_stage_pct": null
+                }
+              ]
+            },
+            "1m": {
+              "horizon": "1m",
+              "horizon_days": 30,
+              "model_name": "linear_trend",
+              "model_version": "v1.0.0",
+              "input_cutoff": "2026-12-01T00:00:00+00:00",
+              "latest_valid_observation_m": 20.24,
+              "predicted_end_depth_m": 26.466,
+              "predicted_stage_pct": null,
+              "confidence_label": "low",
+              "weather_assumption": "Climatological monthly rainfall/ET/temperature baseline fitted strictly on training split (zero future weather leakage).",
+              "metrics": {
+                "mae_m": 1.3034,
+                "rmse_m": 1.864,
+                "mape_pct": 54.81,
+                "r2": 0.477,
+                "pi90_coverage_pct": 74.4,
+                "pi90_half_width_m": 1.644,
+                "persistence_improvement_pct": 40.29
+              },
+              "feature_attributions": {
+                "et_30d": -1.2838,
+                "cos_doy": 1.127,
+                "water_balance_30d": -0.9822,
+                "rain_90d": 0.7451,
+                "clim_target_rain_mm": 0.4325,
+                "depth_vs_clim_anom_m": -0.3754,
+                "latest_depth_m": -0.3528,
+                "discharge_lps": 0.2963
+              },
+              "points": [
+                {
+                  "step_index": 1,
+                  "target_timestamp": "2026-12-02T00:00:00+00:00",
+                  "predicted_depth_m": 20.552,
+                  "lower_bound_m": 20.252,
+                  "upper_bound_m": 20.852,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 2,
+                  "target_timestamp": "2026-12-04T00:00:00+00:00",
+                  "predicted_depth_m": 21.061,
+                  "lower_bound_m": 20.541,
+                  "upper_bound_m": 21.581,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 3,
+                  "target_timestamp": "2026-12-06T00:00:00+00:00",
+                  "predicted_depth_m": 21.527,
+                  "lower_bound_m": 20.855,
+                  "upper_bound_m": 22.198,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 4,
+                  "target_timestamp": "2026-12-08T00:00:00+00:00",
+                  "predicted_depth_m": 21.97,
+                  "lower_bound_m": 21.176,
+                  "upper_bound_m": 22.764,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 5,
+                  "target_timestamp": "2026-12-11T00:00:00+00:00",
+                  "predicted_depth_m": 22.608,
+                  "lower_bound_m": 21.659,
+                  "upper_bound_m": 23.557,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 6,
+                  "target_timestamp": "2026-12-15T00:00:00+00:00",
+                  "predicted_depth_m": 23.424,
+                  "lower_bound_m": 22.301,
+                  "upper_bound_m": 24.547,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 7,
+                  "target_timestamp": "2026-12-19T00:00:00+00:00",
+                  "predicted_depth_m": 24.212,
+                  "lower_bound_m": 22.938,
+                  "upper_bound_m": 25.485,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 8,
+                  "target_timestamp": "2026-12-23T00:00:00+00:00",
+                  "predicted_depth_m": 24.979,
+                  "lower_bound_m": 23.571,
+                  "upper_bound_m": 26.387,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 9,
+                  "target_timestamp": "2026-12-27T00:00:00+00:00",
+                  "predicted_depth_m": 25.729,
+                  "lower_bound_m": 24.199,
+                  "upper_bound_m": 27.26,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 10,
+                  "target_timestamp": "2026-12-31T00:00:00+00:00",
+                  "predicted_depth_m": 26.466,
+                  "lower_bound_m": 24.822,
+                  "upper_bound_m": 28.11,
+                  "predicted_stage_pct": null
+                }
+              ]
+            },
+            "6m": {
+              "horizon": "6m",
+              "horizon_days": 180,
+              "model_name": "xgboost",
+              "model_version": "v1.0.0",
+              "input_cutoff": "2026-12-01T00:00:00+00:00",
+              "latest_valid_observation_m": 20.24,
+              "predicted_end_depth_m": 24.805,
+              "predicted_stage_pct": null,
+              "confidence_label": "low",
+              "weather_assumption": "Climatological monthly rainfall/ET/temperature baseline fitted strictly on training split (zero future weather leakage).",
+              "metrics": {
+                "mae_m": 1.669,
+                "rmse_m": 2.8301,
+                "mape_pct": 29.35,
+                "r2": 0.5035,
+                "pi90_coverage_pct": 74.8,
+                "pi90_half_width_m": 2.438,
+                "persistence_improvement_pct": 64.91
+              },
+              "feature_attributions": {
+                "target_sin_doy": 6.7937,
+                "latest_depth_m": -4.5558,
+                "clim_target_delta_m": 2.0134,
+                "rain_90d": -1.6629,
+                "discharge_lps": 1.2042,
+                "temp_7d": -0.7534,
+                "cos_doy": 0.5932,
+                "sin_doy": 0.5155
+              },
+              "points": [
+                {
+                  "step_index": 1,
+                  "target_timestamp": "2026-12-08T00:00:00+00:00",
+                  "predicted_depth_m": 20.502,
+                  "lower_bound_m": 20.021,
+                  "upper_bound_m": 20.983,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 2,
+                  "target_timestamp": "2026-12-15T00:00:00+00:00",
+                  "predicted_depth_m": 20.722,
+                  "lower_bound_m": 20.043,
+                  "upper_bound_m": 21.402,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 3,
+                  "target_timestamp": "2026-12-31T00:00:00+00:00",
+                  "predicted_depth_m": 21.183,
+                  "lower_bound_m": 20.188,
+                  "upper_bound_m": 22.179,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 4,
+                  "target_timestamp": "2027-01-15T00:00:00+00:00",
+                  "predicted_depth_m": 21.588,
+                  "lower_bound_m": 20.369,
+                  "upper_bound_m": 22.807,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 5,
+                  "target_timestamp": "2027-01-30T00:00:00+00:00",
+                  "predicted_depth_m": 21.976,
+                  "lower_bound_m": 20.569,
+                  "upper_bound_m": 23.384,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 6,
+                  "target_timestamp": "2027-02-14T00:00:00+00:00",
+                  "predicted_depth_m": 22.353,
+                  "lower_bound_m": 20.779,
+                  "upper_bound_m": 23.926,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 7,
+                  "target_timestamp": "2027-03-01T00:00:00+00:00",
+                  "predicted_depth_m": 22.721,
+                  "lower_bound_m": 20.997,
+                  "upper_bound_m": 24.444,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 8,
+                  "target_timestamp": "2027-03-16T00:00:00+00:00",
+                  "predicted_depth_m": 23.081,
+                  "lower_bound_m": 21.219,
+                  "upper_bound_m": 24.943,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 9,
+                  "target_timestamp": "2027-03-31T00:00:00+00:00",
+                  "predicted_depth_m": 23.435,
+                  "lower_bound_m": 21.445,
+                  "upper_bound_m": 25.426,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 10,
+                  "target_timestamp": "2027-04-15T00:00:00+00:00",
+                  "predicted_depth_m": 23.784,
+                  "lower_bound_m": 21.673,
+                  "upper_bound_m": 25.895,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 11,
+                  "target_timestamp": "2027-04-30T00:00:00+00:00",
+                  "predicted_depth_m": 24.128,
+                  "lower_bound_m": 21.903,
+                  "upper_bound_m": 26.354,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 12,
+                  "target_timestamp": "2027-05-15T00:00:00+00:00",
+                  "predicted_depth_m": 24.469,
+                  "lower_bound_m": 22.135,
+                  "upper_bound_m": 26.803,
+                  "predicted_stage_pct": null
+                },
+                {
+                  "step_index": 13,
+                  "target_timestamp": "2027-05-30T00:00:00+00:00",
+                  "predicted_depth_m": 24.805,
+                  "lower_bound_m": 22.367,
+                  "upper_bound_m": 27.243,
+                  "predicted_stage_pct": null
+                }
+              ]
+            }
+          }
+        },
+        "crisis": {
+          "risk_assessment_id": "dcc1a8b4-4c7d-49ae-906f-67f0079137ea",
+          "station_code": "UNSEEN-NGP-STAGE-01",
+          "risk_level": "CRITICAL",
+          "risk_score": 99.9,
+          "depletion_probability": 0.99,
+          "triggered_thresholds": [
+            "Current valid depth 20.96m >= Critical threshold 17.5m",
+            "7-day forecast 20.66m crosses Critical threshold 17.5m",
+            "1-month forecast 26.47m crosses Critical threshold 17.5m",
+            "CGWB/proxy extraction stage 125.0% >= 90% Critical threshold",
+            "Sustained multi-step genuine groundwater depletion trajectory detected"
+          ],
+          "uncertainty_notes": "Data confidence: MEDIUM. Sensor faults quarantined: 2. Forecasts use climatological rainfall/ET assumptions (zero future weather leakage).",
+          "alert_id": "930f2759-ccb1-41c4-a7f4-33a9667462fb",
+          "alert_category": "COMBINED",
+          "alert_title": "[CRITICAL] Genuine Depletion Breach at UNSEEN-NGP-STAGE-01 (Nagpur)",
+          "recommended_intervention": "1) Enforce Section 4 pumping/borewell regulation under Maharashtra Groundwater Act 2009 (Stage of Extraction 125.0%) and convene Watershed Water Resources Committee (Section 29). 2) Mandate immediate 20-30% extraction curtailment via PMKSY micro-irrigation & Atal Jal community water budgeting. 3) Prioritize distributed percolation tanks, nalah bunds, and dug-well gravity recharge (CGWB Table 5.3 Group-I Basalt). Grounded references: Manual on Artificial Recharge of Ground Water (Table 5.3 Group I Consolidated Formations (Deccan Traps / Basalt Recharge Structures), p.60); Atal Bhujal Yojana (Atal Jal) Program Guidelines \u2014 Community-Led Demand-Side Groundwater Management (Disbursement Linked Indicators (DLI-1 & DLI-4): Telemetry Disclosure & Arresting Water-Table Decline, p.28); The Maharashtra Groundwater (Development and Management) Act, 2009 (Mah. Act No. XXVI of 2013) (Section 2(1)(xvi) & Section 4: Notified Over-Exploited & Critical Watersheds, p.2).",
+          "policy_citations": [
+            {
+              "policy_chunk_id": "a31067b6-19c4-4a64-a728-8e591750f993",
+              "document_title": "Manual on Artificial Recharge of Ground Water",
+              "issuing_authority": "Central Ground Water Board (CGWB), Ministry of Jal Shakti, Government of India",
+              "document_date": "2007-09",
+              "page_number": 60,
+              "section": "Table 5.3 Group I Consolidated Formations (Deccan Traps / Basalt Recharge Structures)",
+              "supporting_excerpt": "Planning of Artificial Recharge Schemes Manual on Artificial Recharge of Ground Water 48 Table 5.3 Suitability of Artificial Recharge Structures for Different Hydrogeological Settings Group I - Consolidated Formations: This group covers the hard crystalline igneous and metamorphic rocks, as well as hard massive indurate Pre-Cambrian sedimentary formations. The late Mesozoic, early Tertiary and Deccan and Rajamahal Volcanics, which cover a large a",
+              "source_url": "https://cgwb.gov.in/cgwbpnm/public/uploads/documents/1679997242339591060file.pdf",
+              "relevance_score": 0.99,
+              "relevance_reason": "Matched CRITICAL condition in Deccan Basalt hydrogeology against cgwb_artificial_recharge_2007 (p.60)."
+            },
+            {
+              "policy_chunk_id": "c105e77d-5b88-492f-8f34-9fbfb5977f23",
+              "document_title": "Atal Bhujal Yojana (Atal Jal) Program Guidelines \u2014 Community-Led Demand-Side Groundwater Management",
+              "issuing_authority": "Ministry of Jal Shakti, Department of Water Resources, RD & GR, Government of India",
+              "document_date": "2020-01",
+              "page_number": 28,
+              "section": "Disbursement Linked Indicators (DLI-1 & DLI-4): Telemetry Disclosure & Arresting Water-Table Decline",
+              "supporting_excerpt": "Under Atal Jal DLI-1 and DLI-4, blocks must publicly disclose pre-monsoon and post-monsoon DWLR/piezometer water levels, execute community-verified water budgets, and demonstrate measurable reduction in the rate of groundwater level decline via convergence of MGNREGS recharge works and extraction regulation.",
+              "source_url": "https://ataljal.mowr.gov.in/",
+              "relevance_score": 0.907,
+              "relevance_reason": "Matched CRITICAL condition in Deccan Basalt hydrogeology against atal_bhujal_yojana_guidelines (p.28)."
+            },
+            {
+              "policy_chunk_id": "35debb9f-0bbb-443f-ad14-e079168c1089",
+              "document_title": "The Maharashtra Groundwater (Development and Management) Act, 2009 (Mah. Act No. XXVI of 2013)",
+              "issuing_authority": "Government of Maharashtra / Maharashtra Water Resources Regulatory Authority (MWRRA) & GSDA",
+              "document_date": "2013-12",
+              "page_number": 2,
+              "section": "Section 2(1)(xvi) & Section 4: Notified Over-Exploited & Critical Watersheds",
+              "supporting_excerpt": "Section 2(1)(xvi) defines 'notified areas' as areas included in over-exploited, critical, or water quality-affected watersheds or aquifers formally notified under Section 4 by the State Groundwater Authority based on GSDA/CGWB technical estimation. Once notified, strict regulatory controls apply on sinking new deep borewells for agricultural or industrial extraction and regulating total draft.",
+              "source_url": "https://maharashtra.gov.in",
+              "relevance_score": 0.901,
+              "relevance_reason": "Matched CRITICAL condition in Deccan Basalt hydrogeology against maharashtra_gw_act_2009 (p.2)."
+            }
+          ]
+        },
+        "ticket": {
+          "ticket_code": "TKT-UNSEEN-NGP-STAGE-01-36EC69",
+          "status": "ASSIGNED",
+          "sla_deadline": "2026-12-19T11:42:30.363325+00:00"
+        },
+        "multilingual_alerts": [
+          {
+            "notification_id": "52920735-350a-4683-a44c-a2926eafa495",
+            "language_code": "en",
+            "language_name": "English",
+            "translation_provider": "offline_template_en",
+            "delivery_status": "DELIVERED",
+            "message_text": "[AquaSentinel Crisis Alert | Severity: CRITICAL] Station UNSEEN-NGP-STAGE-01 (DWLR Station UNSEEN-NGP-STAGE-01, Nagpur, Nagpur): Verified groundwater depth breached threshold at 20.96 m_bgl (2 sensor fault(s) filtered). Forecasts: 7d=20.66 m_bgl, 1m=26.47 m_bgl, 6m=24.80 m_bgl. Action: Enforce extraction moderation, micro-irrigation, and aquifer recharge inspection. Policy Ref: Manual on Artificial Recharge of Ground Water (Table 5.3 Group I Consolidated Formations (Deccan Traps / Basalt Recharge Structures), p.60)."
+          },
+          {
+            "notification_id": "49f7194b-b4f6-4988-82c7-02149eebce9f",
+            "language_code": "mr",
+            "language_name": "Marathi",
+            "translation_provider": "offline_template_mr",
+            "delivery_status": "DELIVERED",
+            "message_text": "[AquaSentinel \u0938\u0902\u0915\u091f \u0938\u0942\u091a\u0928\u093e | \u0938\u094d\u0924\u0930: CRITICAL] \u0915\u0947\u0902\u0926\u094d\u0930 UNSEEN-NGP-STAGE-01 (DWLR Station UNSEEN-NGP-STAGE-01, \u0924\u093e\u0932\u0941\u0915\u093e Nagpur, \u091c\u093f\u0932\u094d\u0939\u093e Nagpur): \u0938\u0924\u094d\u092f\u093e\u092a\u093f\u0924 \u092d\u0942\u091c\u0932 \u092a\u093e\u0924\u0933\u0940 20.96 m_bgl \u092a\u0930\u094d\u092f\u0902\u0924 \u0916\u093e\u0932\u093e\u0935\u0932\u0940 \u0906\u0939\u0947 (2 \u0938\u0926\u094b\u0937 \u0938\u0947\u0928\u094d\u0938\u0930 \u0928\u094b\u0902\u0926\u0940 \u0935\u0917\u0933\u0932\u094d\u092f\u093e). \u0905\u0902\u0926\u093e\u091c: 7d=20.66 m_bgl, 1m=26.47 m_bgl, 6m=24.80 m_bgl. \u0924\u093e\u0924\u094d\u0915\u093e\u0933 \u0915\u093e\u0930\u094d\u092f\u0935\u093e\u0939\u0940: \u0909\u092a\u0938\u093e \u0928\u093f\u092f\u0902\u0924\u094d\u0930\u0923, \u0938\u0942\u0915\u094d\u0937\u094d\u092e \u0938\u093f\u0902\u091a\u0928 \u0935 \u092a\u093e\u091d\u0930 \u0924\u0932\u093e\u0935/\u0930\u093f\u091a\u093e\u0930\u094d\u091c \u0936\u093e\u092b\u094d\u091f \u0924\u092a\u093e\u0938\u0923\u0940 \u0938\u0941\u0930\u0942 \u0915\u0930\u093e. \u0938\u0902\u0926\u0930\u094d\u092d: Manual on Artificial Recharge of Ground Water (Table 5.3 Group I Consolidated Formations (Deccan Traps / Basalt Recharge Structures), p.60)."
+          },
+          {
+            "notification_id": "4dc00438-4df2-440e-ab2c-ab6811ea43c0",
+            "language_code": "hi",
+            "language_name": "Hindi",
+            "translation_provider": "offline_template_hi",
+            "delivery_status": "DELIVERED",
+            "message_text": "[AquaSentinel \u0938\u0902\u0915\u091f \u091a\u0947\u0924\u093e\u0935\u0928\u0940 | \u0938\u094d\u0924\u0930: CRITICAL] \u0938\u094d\u091f\u0947\u0936\u0928 UNSEEN-NGP-STAGE-01 (DWLR Station UNSEEN-NGP-STAGE-01, \u0924\u093e\u0932\u0941\u0915\u093e Nagpur, \u091c\u093f\u0932\u093e Nagpur): \u0938\u0924\u094d\u092f\u093e\u092a\u093f\u0924 \u092d\u0942\u091c\u0932 \u0938\u094d\u0924\u0930 20.96 m_bgl \u092a\u0930 \u092a\u0939\u0941\u0902\u091a \u0917\u092f\u093e \u0939\u0948 (2 \u0938\u0947\u0902\u0938\u0930 \u0924\u094d\u0930\u0941\u091f\u093f\u092f\u093e\u0901 \u0905\u0932\u0917 \u0915\u0940 \u0917\u0908\u0902). \u092a\u0942\u0930\u094d\u0935\u093e\u0928\u0941\u092e\u093e\u0928: 7d=20.66 m_bgl, 1m=26.47 m_bgl, 6m=24.80 m_bgl. \u0905\u0928\u0941\u0936\u0902\u0938\u093f\u0924 \u0915\u093e\u0930\u094d\u0930\u0935\u093e\u0908: \u092d\u0942\u091c\u0932 \u0928\u093f\u0915\u093e\u0938\u0940 \u092a\u0930 \u0928\u093f\u092f\u0902\u0924\u094d\u0930\u0923, \u0938\u0942\u0915\u094d\u0937\u094d\u092e \u0938\u093f\u0902\u091a\u093e\u0908 \u0914\u0930 \u0930\u093f\u091a\u093e\u0930\u094d\u091c \u0938\u0902\u0930\u091a\u0928\u093e\u0913\u0902 \u0915\u093e \u0928\u093f\u0930\u0940\u0915\u094d\u0937\u0923 \u0915\u0930\u0947\u0902\u0964 \u0938\u0902\u0926\u0930\u094d\u092d: Manual on Artificial Recharge of Ground Water (Table 5.3 Group I Consolidated Formations (Deccan Traps / Basalt Recharge Structures), p.60)."
+          }
+        ]
+      }
+    ]
+  },
+  "qc_ablation": [
+    {
+      "scenario_id": "isolated_spike",
+      "readings": 48,
+      "raw_uncleaned_false_crises": 1,
+      "qc_filtered_faults": 2,
+      "qc_missing_gaps": 0,
+      "qc_false_crisis_rate": 0.0,
+      "fault_precision": 1.0,
+      "fault_recall": 1.0,
+      "fault_f1": 1.0,
+      "depletion_recall": 0.0,
+      "depletion_f1": 0.0,
+      "missed_depletion_rate": 0.0,
+      "latency_ms": 1205.3
+    },
+    {
+      "scenario_id": "sensor_drift",
+      "readings": 48,
+      "raw_uncleaned_false_crises": 14,
+      "qc_filtered_faults": 24,
+      "qc_missing_gaps": 0,
+      "qc_false_crisis_rate": 0.0,
+      "fault_precision": 1.0,
+      "fault_recall": 0.923,
+      "fault_f1": 0.96,
+      "depletion_recall": 0.0,
+      "depletion_f1": 0.0,
+      "missed_depletion_rate": 0.0,
+      "latency_ms": 903.84
+    },
+    {
+      "scenario_id": "flatline",
+      "readings": 48,
+      "raw_uncleaned_false_crises": 0,
+      "qc_filtered_faults": 5,
+      "qc_missing_gaps": 0,
+      "qc_false_crisis_rate": 0.0,
+      "fault_precision": 1.0,
+      "fault_recall": 1.0,
+      "fault_f1": 1.0,
+      "depletion_recall": 0.0,
+      "depletion_f1": 0.0,
+      "missed_depletion_rate": 0.0,
+      "latency_ms": 1222.82
+    },
+    {
+      "scenario_id": "missing_timestamp",
+      "readings": 42,
+      "raw_uncleaned_false_crises": 0,
+      "qc_filtered_faults": 0,
+      "qc_missing_gaps": 1,
+      "qc_false_crisis_rate": 0.0,
+      "fault_precision": 0.0,
+      "fault_recall": 0.0,
+      "fault_f1": 0.0,
+      "depletion_recall": 0.0,
+      "depletion_f1": 0.0,
+      "missed_depletion_rate": 0.0,
+      "latency_ms": 1243.18
+    },
+    {
+      "scenario_id": "genuine_rapid_depletion",
+      "readings": 48,
+      "raw_uncleaned_false_crises": 0,
+      "qc_filtered_faults": 0,
+      "qc_missing_gaps": 0,
+      "qc_false_crisis_rate": 0.0,
+      "fault_precision": 0.0,
+      "fault_recall": 0.0,
+      "fault_f1": 0.0,
+      "depletion_recall": 1.0,
+      "depletion_f1": 0.973,
+      "missed_depletion_rate": 0.0,
+      "latency_ms": 1372.0
+    },
+    {
+      "scenario_id": "combined_fault_and_depletion",
+      "readings": 48,
+      "raw_uncleaned_false_crises": 2,
+      "qc_filtered_faults": 2,
+      "qc_missing_gaps": 0,
+      "qc_false_crisis_rate": 0.0,
+      "fault_precision": 1.0,
+      "fault_recall": 1.0,
+      "fault_f1": 1.0,
+      "depletion_recall": 1.0,
+      "depletion_f1": 0.938,
+      "missed_depletion_rate": 0.0,
+      "latency_ms": 1344.05
+    },
+    {
+      "scenario_id": "multi_station_regional_depletion",
+      "readings": 144,
+      "raw_uncleaned_false_crises": 0,
+      "qc_filtered_faults": 0,
+      "qc_missing_gaps": 0,
+      "qc_false_crisis_rate": 0.0,
+      "fault_precision": 0.0,
+      "fault_recall": 0.0,
+      "fault_f1": 0.0,
+      "depletion_recall": 1.0,
+      "depletion_f1": 0.964,
+      "missed_depletion_rate": 0.0,
+      "latency_ms": 3623.83
+    }
+  ]
+}

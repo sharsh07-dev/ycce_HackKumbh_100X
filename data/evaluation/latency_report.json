@@ -1,0 +1,17 @@
+{
+  "evaluated_at": "2026-12-18T11:42:46.031658+00:00",
+  "input_file": "data\\evaluation\\unseen_dwlr.csv",
+  "total_live_latency_ms": 2831.35,
+  "total_live_latency_sec": 2.831,
+  "within_60s_sla": true,
+  "stage_timings_ms": {
+    "startup_model_preload_ms": 698.61,
+    "csv_load_ms": 2.88,
+    "policy_index_ms": 750.79,
+    "normalize_and_qc_ms": 423.39,
+    "hydrology_UNSEEN-NGP-STAGE-01_ms": 17.27,
+    "forecast_7d_1m_6m_UNSEEN-NGP-STAGE-01_ms": 605.78,
+    "crisis_rag_decision_UNSEEN-NGP-STAGE-01_ms": 46.1,
+    "ticket_and_multilingual_UNSEEN-NGP-STAGE-01_ms": 16.84
+  }
+}

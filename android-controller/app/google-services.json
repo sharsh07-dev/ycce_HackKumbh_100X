@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "700135123758",
+    "firebase_url": "https://hackkumbh-default-rtdb.firebaseio.com",
+    "project_id": "hackkumbh",
+    "storage_bucket": "hackkumbh.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:700135123758:android:3f370ffa4b37e33794e8bf",
+        "android_client_info": {
+          "package_name": "com.aquasentinel.controller"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAZdyZq22B0sQV1idjdzfCzBaEEEOVXR0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

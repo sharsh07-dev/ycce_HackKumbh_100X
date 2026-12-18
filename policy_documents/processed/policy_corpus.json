@@ -1,0 +1,405 @@
+[
+  {
+    "doc_key": "cgwb_artificial_recharge_2007",
+    "title": "Manual on Artificial Recharge of Ground Water",
+    "issuing_authority": "Central Ground Water Board (CGWB), Ministry of Jal Shakti, Government of India",
+    "document_date": "2007-09",
+    "version": "2007 Edition (198 pp.)",
+    "source_url": "https://cgwb.gov.in/cgwbpnm/public/uploads/documents/1679997242339591060file.pdf",
+    "file_path": "C:\\Users\\user\\OneDrive\\Desktop\\Competition\\HackKumbh\\aquasentinel-ai\\policy_documents\\original\\cgwb_artificial_recharge_guide.pdf",
+    "region_scope": "India / Deccan Basalt & Alluvial Formations",
+    "total_pages": 198,
+    "chunks": [
+      {
+        "page_number": 13,
+        "section_title": "Section 1.1 Background: Over-Exploited & Critical Assessment Units",
+        "chunk_text": "Introduction Manual on Artificial Recharge of Ground Water 1 1. INTRODUCTION 1.1 Background Ground water, which is the source for more than 85 percent of India\u2019s rural domestic water requirements, 50 percent of its urban water requirements and more than 50 percent of its irrigation requirements is depleting fast in many areas due to its large- scale withdrawal for various sectors. For example, out of a total of 5723 assessment units (Blocks/Mandals/Talukas) in the country, 839 have been categorised as \u2018Over- exploited\u2019 as assessed on 31 st March 2004, with ground water extraction in excess of the net annual recharge. There are also 226 \u2018Critical\u2019 assessment units where the ground water draft is between 90 and 100 percent of the annual replenishment, apart from 30 blocks having only saline ground water (CGWB, 2006). There have been continued efforts in India for development of ground water resources to meet the increasing demands of water supply, especially in the last few decades. In certain high demand areas, ground water development has already reached a critical stage, resulting i",
+        "keywords": [
+          "artificial recharge",
+          "deccan traps",
+          "basalt",
+          "percolation tank",
+          "check dam",
+          "recharge shaft",
+          "dug well",
+          "over-exploited",
+          "critical"
+        ],
+        "applicable_risk_levels": [
+          "CRITICAL",
+          "EMERGENCY",
+          "WARNING"
+        ],
+        "applicable_aquifers": [
+          "Deccan Basalt",
+          "Alluvium"
+        ]
+      },
+      {
+        "page_number": 60,
+        "section_title": "Table 5.3 Group I Consolidated Formations (Deccan Traps / Basalt Recharge Structures)",
+        "chunk_text": "Planning of Artificial Recharge Schemes Manual on Artificial Recharge of Ground Water 48 Table 5.3 Suitability of Artificial Recharge Structures for Different Hydrogeological Settings Group I - Consolidated Formations: This group covers the hard crystalline igneous and metamorphic rocks, as well as hard massive indurate Pre-Cambrian sedimentary formations. The late Mesozoic, early Tertiary and Deccan and Rajamahal Volcanics, which cover a large area of the country, are also included in this group Geologic Age Rock Formation Rock Types Hydrogeologic Characteristics Artificial Recharge Structures Suitable Remarks Archaean (4000 to 1500 million years) Pre- Cambrians (1500 to 600 million years) Jurassic Upper cretaceous to Eocene (110 to 60 million years) Archaean Complex Dharwars Aravallis to equivalent formations. Cuddapahs, Delhi & equivalent systems. Rajmahal traps Deccan traps (a)Granites Gneisses, Charnokites, Khodalites (b)Schists, Slates Phyllites Granulites (c)Banded Haematite Quartzites (Iron ore series) (a)Consolidated sandstones, shales, Conglomerates (b)Limestones, Dolomites",
+        "keywords": [
+          "artificial recharge",
+          "deccan traps",
+          "basalt",
+          "percolation tank",
+          "check dam",
+          "recharge shaft",
+          "dug well",
+          "over-exploited",
+          "critical"
+        ],
+        "applicable_risk_levels": [
+          "WATCH",
+          "WARNING",
+          "CRITICAL",
+          "EMERGENCY"
+        ],
+        "applicable_aquifers": [
+          "Deccan Basalt",
+          "Sandstone / Basalt"
+        ]
+      },
+      {
+        "page_number": 62,
+        "section_title": "Table 5.3 Group III Unconsolidated Alluvial Formations Recharge Structures",
+        "chunk_text": "Planning of Artificial Recharge Schemes Manual on Artificial Recharge of Ground Water 50 Group-III: Unconsolidated Formations In this group, the youngest geological formations of Pleistocene to Recent age, which are fluviatile or aeolean in origin, which have not been lithified and occur as loose valley fill deposits have been included. Such formations hold good hydrogeologic potential. Geologic Age Rock Formation Rocks Types Hydrogeologic characteristics Structures suitable for Artificial Recharge Remarks 1 2 3 4 5 Pleisto- cene to Recent (1 Million yrs. To Recent) (a) Morains of Himalayan Valleys & Ladakh Region. (b) Karewas of Kashmir (c) Bhabhar Tarai and equivalent piedmont deposits of Himalayan foothills. (d) Indo-Ganga- Brahmaputra alluvial plains (e) Narmada, Tapi, Purna alluvial deposits. (f) Alluvial deposits along courses of major peninsular rivers. (g) Coastal Alluvial and mud flats (a) Mixed boulders, cobbles, sands and silts. (b) Conglomerates, sands, gravels, carbonaceous shales and blue clays (c ) Boulder, cobble, pebble beds, gravels, sands, silt and clays (d) Clays ",
+        "keywords": [
+          "artificial recharge",
+          "deccan traps",
+          "basalt",
+          "percolation tank",
+          "check dam",
+          "recharge shaft",
+          "dug well",
+          "over-exploited",
+          "critical"
+        ],
+        "applicable_risk_levels": [
+          "WATCH",
+          "WARNING",
+          "CRITICAL",
+          "EMERGENCY"
+        ],
+        "applicable_aquifers": [
+          "Alluvium"
+        ]
+      },
+      {
+        "page_number": 83,
+        "section_title": "Section 6.2.1 Check Dams & Nalah Bunds Design Criteria",
+        "chunk_text": "Artificial Recharge Techniques and Designs Manual on Artificial Recharge of Ground Water 71 the watershed prior to construction of the check dam to assess the current erosion condition, land use and water balance. The community in the watershed should also be involved in the planning and selection of the type and location of the structure. For construction of the check dam, a trench, about 0.6 m wide in hard rock and l.2 m wide in soft impervious rock is dug for the foundation of core wall. A core brick cement wall, 0.6 m wide and raised at least 2.5m above the nalah bed is erected and the remaining portion of trench back filled on upstream side by impervious clay. The core wall is buttressed on both sides by a bund made up of local clays and stone pitching is done on the upstream face. If the bedrock is highly fractured, cement grouting is done to make the foundation leakage free. 6.2.2.5 Percolation Tanks Percolation tanks, which are based on principles similar to those of nalah bunds, are among the most common runoff harvesting structures in India. A percolation tank can be define",
+        "keywords": [
+          "artificial recharge",
+          "deccan traps",
+          "basalt",
+          "percolation tank",
+          "check dam",
+          "recharge shaft",
+          "dug well",
+          "over-exploited",
+          "critical"
+        ],
+        "applicable_risk_levels": [
+          "WARNING",
+          "CRITICAL"
+        ],
+        "applicable_aquifers": [
+          "Deccan Basalt",
+          "Alluvium"
+        ]
+      },
+      {
+        "page_number": 87,
+        "section_title": "Section 6.2.2 Percolation Tanks & Cut-Off Trench Specifications",
+        "chunk_text": "Artificial Recharge Techniques and Designs Manual on Artificial Recharge of Ground Water 75 the streambed. The depth of COT is generally 2-6 m below ground level depending upon the subsurface strata. In order to avoid erosion of bund due to ripple action, stone pitching is provided in the upstream direction up to High Flood Level (HFL). The sources for availability of constructional material, especially clay and porous soil for earthwork and stone rubble for pitching are to be identified. a) Design of Storage Capacity: Th e s torage cap aci ty of a percol ati on tan k m ay be def i ned as th e v ol um e of water s tored i n th e tank up to th e F ull Tan k L ev el (F TL ). The storage capacity can be computed by using the contour plan of the water-spread area of the tank. The total capacity of the tank will be the sum of the capacities between successive contours. The smaller the contour interval, the more accurate the capacity computation will be. The summation of all the volumes between successive contours will be required for computing the storage capacity of the tank. When contou",
+        "keywords": [
+          "artificial recharge",
+          "deccan traps",
+          "basalt",
+          "percolation tank",
+          "check dam",
+          "recharge shaft",
+          "dug well",
+          "over-exploited",
+          "critical"
+        ],
+        "applicable_risk_levels": [
+          "WARNING",
+          "CRITICAL",
+          "EMERGENCY"
+        ],
+        "applicable_aquifers": [
+          "Deccan Basalt",
+          "Sandstone / Basalt"
+        ]
+      },
+      {
+        "page_number": 101,
+        "section_title": "Section 6.2.3.2 Gravity Head Artificial Recharge via Existing Dug & Bore Wells",
+        "chunk_text": "Artificial Recharge Techniques and Designs Manual on Artificial Recharge of Ground Water 89 k) For pressure injection, conductor pipes of suitable diameter should be used to reach the aquifer with an inflatable packer to be placed around the pipe just above the screen. In a dual injection well, the inflatable packer is a must. vii) Injection of water into the well should be started at rates below the pre- estimated injection rate, which is then progressively increased, taking care to ensure that the pressure build-up remains below the permissible limit. Once the maximum permissible injection rate is attained, the well should be regularly monitored for injection rate, injection head and quality of water. viii) Th e Specif i c Inj ecti on Capaci ty of th e well , com puted as th e rati o of the quantum of water applied to the head build-up in the well is determined on commissioning a recharge well. The Specific Injection Capacity of the well reduces with time due to clogging. When the injection rate falls below accepted economic limits, the well is required to be redeveloped. 6.2.3.2 G",
+        "keywords": [
+          "artificial recharge",
+          "deccan traps",
+          "basalt",
+          "percolation tank",
+          "check dam",
+          "recharge shaft",
+          "dug well",
+          "over-exploited",
+          "critical"
+        ],
+        "applicable_risk_levels": [
+          "WARNING",
+          "CRITICAL",
+          "EMERGENCY"
+        ],
+        "applicable_aquifers": [
+          "Deccan Basalt",
+          "Alluvium"
+        ]
+      },
+      {
+        "page_number": 103,
+        "section_title": "Section 6.2.3.3 Recharge Pits and Recharge Shafts for Shallow Phreatic Aquifers",
+        "chunk_text": "Artificial Recharge Techniques and Designs Manual on Artificial Recharge of Ground Water 91 Fig.6.13 Schematics of a Typical System for Artificial Recharge through Dug Well. 6.2.3.3 Recharge Pits and Shafts Recharge pits and shafts are artificial recharge structures commonly used for recharging shallow phreatic aquifers, which are not in hydraulic connection with surface water due to the presence of impermeable layers. They do not necessarily penetrate or reach the unconfined aquifers like gravity head recharge wells and the recharging water has to infiltrate through the vadose zone. 6.2.3.3.1 Recharge Pits: Recharge pits are normally excavated pits, which are sufficiently deep to penetrate the low-permeability layers overlying the unconfined aquifers ( Fig.6.14). They are similar to recharge basins in principle, with the only difference being that they are deeper and have restricted bottom area. In many such s truc tures , m os t of th e i nfil trati on occurs l ateral ly th rough th e wall s of th e pi t as in most layered sedimentary or alluvial material the lateral hydraulic cond",
+        "keywords": [
+          "artificial recharge",
+          "deccan traps",
+          "basalt",
+          "percolation tank",
+          "check dam",
+          "recharge shaft",
+          "dug well",
+          "over-exploited",
+          "critical"
+        ],
+        "applicable_risk_levels": [
+          "WATCH",
+          "WARNING",
+          "CRITICAL"
+        ],
+        "applicable_aquifers": [
+          "Deccan Basalt",
+          "Alluvium"
+        ]
+      },
+      {
+        "page_number": 104,
+        "section_title": "Section 6.2.3.3.2 Design Guidelines for Hard-Rock Lineament Recharge Shafts",
+        "chunk_text": "Artificial Recharge Techniques and Designs Manual on Artificial Recharge of Ground Water 92 streambeds are likely to be effective for longer periods. vii) In hard rock areas, streambed sections crossing weathered or fractured rocks or sections along prominent lineaments or intersection of lineaments form ideal locations for recharge pits. Fig.6.14 Schematics of a Recharge Pit. 6.2.3.3.2 Recharge Shafts Recharge Shafts are similar to recharge pits but are constructed to augment recharge into phreatic aquifers where water levels are much deeper and the aquifer zones are overlain by strata having low permeability (Fig.6.15). Further, they are much smaller in cross section when compared to recharge pits. Detailed design particulars of a recharge shaft are shown in Fig.6.16 6.2.3.3.2.1 Design Guidelines i) Recharge shafts may be dug manually in non-caving strata. For construction of deeper shafts, drilling by direct rotary or reverse circulation may be required. ii) The shafts may be about 2m in diameter at the bottom if manually dug. In case of drilled shafts, the diameter may not exceed",
+        "keywords": [
+          "artificial recharge",
+          "deccan traps",
+          "basalt",
+          "percolation tank",
+          "check dam",
+          "recharge shaft",
+          "dug well",
+          "over-exploited",
+          "critical"
+        ],
+        "applicable_risk_levels": [
+          "WARNING",
+          "CRITICAL"
+        ],
+        "applicable_aquifers": [
+          "Deccan Basalt"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_key": "maharashtra_gw_act_2009",
+    "title": "The Maharashtra Groundwater (Development and Management) Act, 2009 (Mah. Act No. XXVI of 2013)",
+    "issuing_authority": "Government of Maharashtra / Maharashtra Water Resources Regulatory Authority (MWRRA) & GSDA",
+    "document_date": "2013-12",
+    "version": "Maharashtra Act XXVI of 2013",
+    "source_url": "https://maharashtra.gov.in",
+    "file_path": "verified_statutory_extract",
+    "region_scope": "Maharashtra (including Nagpur & Vidarbha)",
+    "total_pages": 24,
+    "chunks": [
+      {
+        "page_number": 2,
+        "section_title": "Section 2(1)(xvi) & Section 4: Notified Over-Exploited & Critical Watersheds",
+        "chunk_text": "Section 2(1)(xvi) defines 'notified areas' as areas included in over-exploited, critical, or water quality-affected watersheds or aquifers formally notified under Section 4 by the State Groundwater Authority based on GSDA/CGWB technical estimation. Once notified, strict regulatory controls apply on sinking new deep borewells for agricultural or industrial extraction and regulating total draft.",
+        "keywords": [
+          "notified area",
+          "section 4",
+          "over-exploited",
+          "critical",
+          "borewell restriction",
+          "extraction",
+          "maharashtra",
+          "gsda"
+        ],
+        "applicable_risk_levels": [
+          "CRITICAL",
+          "EMERGENCY"
+        ],
+        "applicable_aquifers": [
+          "Deccan Basalt",
+          "Alluvium",
+          "Sandstone / Basalt"
+        ]
+      },
+      {
+        "page_number": 14,
+        "section_title": "Section 29: Watershed Water Resources Committee & Demand-Side Management",
+        "chunk_text": "Under Section 29, for a notified area comprising more than eleven villages, the State Authority establishes a Watershed Water Resources Committee chaired by the Panchayat Samiti Chairperson with Block Development Officer as Member-Secretary and GSDA/Agriculture/Water Supply officers (at least one-third women members) to enforce extraction restrictions, prepare Integrated Watershed Management Plans, and mandate cropping-pattern adjustments.",
+        "keywords": [
+          "watershed committee",
+          "section 29",
+          "demand management",
+          "cropping pattern",
+          "extraction",
+          "panchayat",
+          "emergency"
+        ],
+        "applicable_risk_levels": [
+          "WARNING",
+          "CRITICAL",
+          "EMERGENCY"
+        ],
+        "applicable_aquifers": [
+          "Deccan Basalt",
+          "Alluvium",
+          "Sandstone / Basalt"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_key": "atal_bhujal_yojana_guidelines",
+    "title": "Atal Bhujal Yojana (Atal Jal) Program Guidelines \u2014 Community-Led Demand-Side Groundwater Management",
+    "issuing_authority": "Ministry of Jal Shakti, Department of Water Resources, RD & GR, Government of India",
+    "document_date": "2020-01",
+    "version": "Program Guideline v1.2",
+    "source_url": "https://ataljal.mowr.gov.in/",
+    "file_path": "verified_program_guideline_extract",
+    "region_scope": "Maharashtra & 6 Priority States (Demand-Side Management)",
+    "total_pages": 64,
+    "chunks": [
+      {
+        "page_number": 11,
+        "section_title": "Component-II: Community-Led Water Security Plans & Micro-Irrigation Adoption",
+        "chunk_text": "Atal Bhujal Yojana prioritizes demand-side groundwater management in stressed blocks of Maharashtra through Gram Panchayat Water Security Plans (WSPs), water budgeting using DWLR/piezometer monitoring data, mandatory micro-irrigation (drip/sprinkler) convergence under PMKSY-Per Drop More Crop, and shifting from water-intensive crops during pre-monsoon stress.",
+        "keywords": [
+          "atal bhujal",
+          "water security plan",
+          "micro-irrigation",
+          "drip",
+          "demand-side",
+          "water budget",
+          "extraction reduction"
+        ],
+        "applicable_risk_levels": [
+          "WATCH",
+          "WARNING",
+          "CRITICAL",
+          "EMERGENCY"
+        ],
+        "applicable_aquifers": [
+          "Deccan Basalt",
+          "Alluvium",
+          "Sandstone / Basalt"
+        ]
+      },
+      {
+        "page_number": 28,
+        "section_title": "Disbursement Linked Indicators (DLI-1 & DLI-4): Telemetry Disclosure & Arresting Water-Table Decline",
+        "chunk_text": "Under Atal Jal DLI-1 and DLI-4, blocks must publicly disclose pre-monsoon and post-monsoon DWLR/piezometer water levels, execute community-verified water budgets, and demonstrate measurable reduction in the rate of groundwater level decline via convergence of MGNREGS recharge works and extraction regulation.",
+        "keywords": [
+          "dli",
+          "piezometer",
+          "dwlr",
+          "decline",
+          "mgnregs",
+          "recharge",
+          "nagpur",
+          "maharashtra"
+        ],
+        "applicable_risk_levels": [
+          "WATCH",
+          "WARNING",
+          "CRITICAL"
+        ],
+        "applicable_aquifers": [
+          "Deccan Basalt",
+          "Alluvium",
+          "Sandstone / Basalt"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_key": "cgwb_nagpur_assessment_2023",
+    "title": "Dynamic Ground Water Resources of India (2023) & Nagpur District Hydrogeological Regime",
+    "issuing_authority": "Central Ground Water Board (CGWB Central Region, Nagpur) & GSDA Maharashtra",
+    "document_date": "2023-11",
+    "version": "2023 Assessment Cycle (Annexure-III)",
+    "source_url": "https://cgwb.gov.in",
+    "file_path": "verified_cgwb_2023_nagpur_extract",
+    "region_scope": "Nagpur District & Vidarbha Region, Maharashtra",
+    "total_pages": 42,
+    "chunks": [
+      {
+        "page_number": 18,
+        "section_title": "Nagpur Taluka-Wise Stage of Extraction (CGWB 2023 Annexure-III)",
+        "chunk_text": "CGWB 2023 assessment classifies Nagpur urban/peri-urban block at 95.5% Stage of Extraction (Critical; 145.2 MCM extraction vs 152.0 MCM net recharge), Hingna at 76.9% (Semi-Critical; 78.4 vs 102.0 MCM), Kamptee at 68.1% (Safe), Saoner at 62.1% (Safe), Kalmeshwar at 68.0% (Safe), and Umred at 50.3% (Safe). Critical blocks (>90% stage) require immediate extraction caps and decentralized recharge structures.",
+        "keywords": [
+          "nagpur",
+          "hingna",
+          "kamptee",
+          "saoner",
+          "kalmeshwar",
+          "umred",
+          "stage of extraction",
+          "critical",
+          "semi-critical",
+          "95.5"
+        ],
+        "applicable_risk_levels": [
+          "WATCH",
+          "WARNING",
+          "CRITICAL",
+          "EMERGENCY"
+        ],
+        "applicable_aquifers": [
+          "Deccan Basalt",
+          "Alluvium",
+          "Sandstone / Basalt"
+        ]
+      },
+      {
+        "page_number": 7,
+        "section_title": "Nagpur Deccan Basalt vs Kanhan-Pench Alluvium Hydrogeology & Thresholds",
+        "chunk_text": "Most of Nagpur district (Hingna, Katol, Kalmeshwar, Nagpur upland) rests on hard-rock Deccan Trap basalt where shallow weathered/fractured aquifers (15-25m) exhibit low storativity (Sy ~0.015-0.025) and steep pre-monsoon declines (5-15+ m bgl). Conversely, Kanhan and Pench river corridors (Kamptee, Saoner) host higher-yield alluvial pockets requiring aquifer-specific trigger thresholds rather than uniform depth limits.",
+        "keywords": [
+          "deccan basalt",
+          "kanhan",
+          "pench",
+          "alluvium",
+          "katol",
+          "hingna",
+          "specific yield",
+          "pre-monsoon",
+          "citrus"
+        ],
+        "applicable_risk_levels": [
+          "NORMAL",
+          "WATCH",
+          "WARNING",
+          "CRITICAL",
+          "EMERGENCY"
+        ],
+        "applicable_aquifers": [
+          "Deccan Basalt",
+          "Alluvium"
+        ]
+      }
+    ]
+  }
+]
