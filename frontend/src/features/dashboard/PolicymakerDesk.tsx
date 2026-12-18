@@ -7,14 +7,23 @@ import {
   ChevronDown,
   ChevronUp,
   Download,
+  ExternalLink,
   FileSpreadsheet,
+  MapPin,
+  MessageSquareWarning,
   PlayCircle,
   ShieldCheck,
   Sliders,
+  Smartphone,
 } from 'lucide-react';
 import { AnimatedNumber } from '../../components/AnimatedNumber';
 import { apiFetch, downloadExportFile } from '../../services/api';
+import {
+  updateAndroidReportStatus,
+  type AndroidCitizenReport,
+} from '../../services/firebaseRealtime';
 import { useAppStore } from '../../stores/useAppStore';
+import { useFirebaseSignalStore } from '../../stores/useFirebaseSignalStore';
 import { tr } from '../../utils/i18n';
 
 const TIER_BADGE: Record<string, string> = {
@@ -43,10 +52,42 @@ const CGWB_CAT_BADGE: Record<string, string> = {
 export const PolicymakerDesk: React.FC = () => {
   const qc = useQueryClient();
   const { user, setActivePage, setSelectedStationCode, uiLang } = useAppStore();
+  const androidReports = useFirebaseSignalStore((s) => s.androidReports);
+  const latestReport = useFirebaseSignalStore((s) => s.latestReport);
+  const highlightedReportId = useFirebaseSignalStore((s) => s.highlightedReportId);
+  const mergeAndroidReports = useFirebaseSignalStore((s) => s.mergeAndroidReports);
+  const setActiveReportPopup = useFirebaseSignalStore((s) => s.setActiveReportPopup);
   const [district, setDistrict] = useState<string>('all');
   const [expandedStation, setExpandedStation] = useState<string | null>(null);
   const [actionMsg, setActionMsg] = useState<string | null>(null);
   const [actionErr, setActionErr] = useState<string | null>(null);
+
+  const androidDbQuery = useQuery<any[]>({
+    queryKey: ['android-reports'],
+    queryFn: () => apiFetch('/governance/android-reports'),
+  });
+
+  const handleAndroidReportStatus = async (rep: AndroidCitizenReport, nextStatus: string) => {
+    try {
+      await updateAndroidReportStatus(
+        rep.report_id,
+        nextStatus,
+        latestReport?.report_id === rep.report_id
+      );
+      if (canApprove) {
+        await apiFetch(`/governance/android-reports/${encodeURIComponent(rep.report_id)}/status`, {
+          method: 'PATCH',
+          body: JSON.stringify({ status: nextStatus }),
+        }).catch(() => undefined);
+      }
+      mergeAndroidReports([{ ...rep, status: nextStatus }]);
+      setActionErr(null);
+      setActionMsg(`Mobile complaint ${rep.report_id.slice(0, 10)} updated to ${nextStatus} & synced back to Android.`);
+      qc.invalidateQueries({ queryKey: ['android-reports'] });
+    } catch (e: any) {
+      setActionErr(e?.message || 'Failed to update mobile complaint status.');
+    }
+  };
 
   const briefQuery = useQuery({
     queryKey: ['policymaker-brief', district],
@@ -221,6 +262,151 @@ export const PolicymakerDesk: React.FC = () => {
           <div className="text-[11px] text-slate-500 mt-1">Verified field outcomes</div>
         </div>
       </div>
+
+      {/* Live Android Mobile Citizen Reports & Complaints (Firebase + Backend Sync) */}
+      {(() => {
+        const mergedMap = new Map<string, AndroidCitizenReport>();
+        for (const row of androidDbQuery.data || []) {
+          const rid = String(row.report_id || row.id);
+          mergedMap.set(rid, {
+            event_id: `db_${rid}`,
+            report_id: rid,
+            activityType: row.activityType || 'Water Complaint',
+            description: row.description || '',
+            gpsLocation: `Lat: ${Number(row.latitude || 21.1458).toFixed(4)}, Lng: ${Number(row.longitude || 79.0882).toFixed(4)}`,
+            latitude: Number(row.latitude || 21.1458),
+            longitude: Number(row.longitude || 79.0882),
+            imageUrl: row.imageUrl || undefined,
+            reporter: row.reporter || 'Mobile Citizen',
+            status: row.status === 'SUBMITTED' ? 'PENDING' : row.status || 'PENDING',
+            severity: 'MODERATE',
+            source: 'android_app',
+            submittedAt: row.created_at || new Date().toISOString(),
+          });
+        }
+        for (const rtdbRep of androidReports) {
+          mergedMap.set(rtdbRep.report_id, rtdbRep);
+        }
+        const combinedReports = Array.from(mergedMap.values()).sort(
+          (a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime()
+        );
+        const pendingCount = combinedReports.filter((r) => r.status === 'PENDING' || r.status === 'SUBMITTED').length;
+
+        return (
+          <div className="bg-white border border-[#DDD6FE] rounded-xl overflow-hidden shadow-2xs">
+            <div className="px-5 py-3.5 border-b border-[#ECE2E7] bg-gradient-to-r from-[#F5F3FF]/70 via-[#FDF2F8]/70 to-white flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <div className="p-1.5 rounded-lg bg-[#0E0E12] text-white">
+                  <Smartphone className="h-4 w-4 text-[#F472B6]" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-[#111116] flex items-center gap-2">
+                    Live Android Citizen Reports &amp; Complaints
+                    {pendingCount > 0 && (
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EC4899] text-white">
+                        {pendingCount} Pending
+                      </span>
+                    )}
+                  </h3>
+                  <p className="text-[11px] text-slate-600">
+                    Real-time bidirectional sync with Android App (`hackkumbh` Firebase RTDB + Firestore + Backend DB)
+                  </p>
+                </div>
+              </div>
+              {combinedReports.length > 0 && (
+                <button
+                  onClick={() => setActiveReportPopup(combinedReports[0])}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#DDD6FE] bg-white text-xs font-semibold text-[#111116] hover:border-[#EC4899]"
+                >
+                  <MessageSquareWarning className="h-3.5 w-3.5 text-[#EC4899]" />
+                  Inspect Latest Popup
+                </button>
+              )}
+            </div>
+
+            {combinedReports.length === 0 ? (
+              <div className="px-5 py-5 text-xs text-slate-500">
+                Listening on Firebase RTDB (`aquasentinel/android_reports`) &amp; Firestore (`reports`). Any report or complaint sent from the Android app will immediately pop up and appear here.
+              </div>
+            ) : (
+              <div className="divide-y divide-slate-100 max-h-96 overflow-y-auto">
+                {combinedReports.map((rep) => {
+                  const isHighlighted = highlightedReportId === rep.report_id;
+                  return (
+                    <div
+                      key={rep.report_id}
+                      className={`p-4 flex flex-wrap items-start justify-between gap-4 ${
+                        isHighlighted ? 'bg-[#FDF2F8]/60 ring-1 ring-inset ring-[#EC4899]/40' : ''
+                      }`}
+                    >
+                      <div className="space-y-1.5 flex-1 min-w-[260px]">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-xs font-bold text-[#111116]">{rep.activityType}</span>
+                          <span
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                              rep.status === 'RESOLVED'
+                                ? 'bg-slate-100 text-slate-700'
+                                : rep.status === 'VERIFIED'
+                                ? 'bg-teal-100 text-teal-800'
+                                : rep.status === 'INVESTIGATING'
+                                ? 'bg-sky-100 text-sky-800'
+                                : 'bg-amber-100 text-amber-800'
+                            }`}
+                          >
+                            {rep.status}
+                          </span>
+                          <span className="text-[11px] text-slate-500">
+                            {rep.reporter || 'Mobile Citizen'} · {new Date(rep.submittedAt).toLocaleString()}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-700">{rep.description}</p>
+                        <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+                          <span className="inline-flex items-center gap-1 font-mono">
+                            <MapPin className="h-3 w-3 text-[#EC4899]" />
+                            {rep.gpsLocation}
+                          </span>
+                          {rep.imageUrl && (
+                            <a
+                              href={rep.imageUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 text-teal-700 font-semibold hover:underline"
+                            >
+                              <ExternalLink className="h-3 w-3" />
+                              View Photo Evidence
+                            </a>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                        <button
+                          onClick={() => handleAndroidReportStatus(rep, 'INVESTIGATING')}
+                          className="px-2.5 py-1 rounded-lg border border-sky-200 bg-sky-50 text-sky-800 text-[11px] font-semibold hover:bg-sky-100"
+                        >
+                          Investigating
+                        </button>
+                        <button
+                          onClick={() => handleAndroidReportStatus(rep, 'VERIFIED')}
+                          className="px-2.5 py-1 rounded-lg bg-teal-700 text-white text-[11px] font-semibold hover:bg-teal-800"
+                        >
+                          Verify
+                        </button>
+                        <button
+                          onClick={() => handleAndroidReportStatus(rep, 'RESOLVED')}
+                          className="px-2.5 py-1 rounded-lg bg-[#0E0E12] text-white text-[11px] font-semibold hover:bg-[#27272F]"
+                        >
+                          Resolve
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        );
+      })()}
 
       {/* Requirement #2: Critical & Over-Exploited Areas Spotlight */}
       <div className="bg-white border border-red-200 rounded-lg p-5 space-y-3">

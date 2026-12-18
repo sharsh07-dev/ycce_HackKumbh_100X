@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===================================================
+         AquaSafe Citizen Design System — Color Tokens v2
+         Deep Ocean Navy + Aqua Cyan accent palette
+         =================================================== -->
+
+    <!-- Brand Primary: Deep Ocean Navy -->
+    <color name="primary">#0B3C5D</color>
+    <color name="primary_variant">#06263C</color>
+    <color name="primary_light">#1D6FA5</color>
+    <color name="primary_subtle">#E6F4FA</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <!-- Accent: Ocean Cyan — used for active states, selected icons -->
+    <color name="accent">#0284C7</color>
+    <color name="accent_light">#38BDF8</color>
+    <color name="accent_subtle">#E0F7FA</color>
+    <color name="accent_stroke">#7DD3FC</color>
+
+    <!-- Backgrounds & Surfaces -->
+    <color name="background">#F2F7FA</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#EAF3F8</color>
+    <color name="surface_tint">#DCECF5</color>
+
+    <!-- Uber Style Design System Tokens -->
+    <color name="uber_bg">#FFFFFF</color>
+    <color name="uber_card_bg">#F2F8FB</color>
+    <color name="uber_tile_bg">#EBF4F9</color>
+    <color name="uber_black">#0B253A</color>
+    <color name="uber_text_secondary">#47657A</color>
+    <color name="uber_pill_bg">#E0F2FE</color>
+    <color name="uber_avatar_bg">#1D6FA5</color>
+    <color name="uber_blue">#0284C7</color>
+
+    <!-- Typography -->
+    <color name="text_primary">#0B253A</color>
+    <color name="text_secondary">#47657A</color>
+    <color name="text_tertiary">#849FB0</color>
+    <color name="border">#D3E4EE</color>
+    <color name="divider">#E4EFF5</color>
+
+    <!-- Emergency Severity System -->
+    <!-- Extreme / Flash Flood / SOS — urgent crimson -->
+    <color name="extreme">#DC2626</color>
+    <color name="extreme_subtle">#FEE2E2</color>
+    <color name="extreme_stroke">#FCA5A5</color>
+
+    <!-- High Danger / Rising Water Surge — deep surge cobalt blue -->
+    <color name="high">#1D4ED8</color>
+    <color name="high_subtle">#DBEAFE</color>
+    <color name="high_stroke">#93C5FD</color>
+
+    <!-- Warning / Moderate Water Watch — meteorological amber -->
+    <color name="warning">#D97706</color>
+    <color name="warning_subtle">#FEF3C7</color>
+    <color name="warning_stroke">#FCD34D</color>
+
+    <!-- Safe / All Clear — coastal seafoam teal -->
+    <color name="safe">#0D9488</color>
+    <color name="safe_subtle">#E6FBF6</color>
+    <color name="safe_stroke">#99F6E4</color>
+
+    <!-- Bottom Navigation -->
+    <color name="bottom_nav_bg">#FFFFFF</color>
+    <color name="bottom_nav_active">#0284C7</color>
+    <color name="bottom_nav_inactive">#849FB0</color>
+    <color name="bottom_nav_indicator">#E0F2FE</color>
+
+    <!-- Top Bar -->
+    <color name="top_bar_bg">#FFFFFF</color>
+
+    <!-- Legacy / Material standards -->
+    <color name="black">#0B253A</color>
+    <color name="white">#FFFFFF</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- Map Canvas Overlays -->
+    <color name="map_land">#EEF4F8</color>
+    <color name="map_water">#BAE6FD</color>
+    <color name="map_road_major">#D8E4EC</color>
+    <color name="map_road_minor">#E6EFF5</color>
+    <color name="map_safe_route">#0D9488</color>
+    <color name="map_fire_zone_fill">#440284C7</color>
+    <color name="map_fire_zone_stroke">#0369A1</color>
+    <color name="map_high_risk_fill">#330EA5E9</color>
+    <color name="map_high_risk_stroke">#0284C7</color>
+    <color name="map_safe_zone_fill">#260D9488</color>
+    <color name="map_safe_zone_stroke">#0D9488</color>
+
+    <!-- Control Room Marine Channel Tokens -->
+    <color name="whatsapp_teal_dark">#0B3C5D</color>
+    <color name="whatsapp_teal_light">#0284C7</color>
+    <color name="whatsapp_teal_appbar">#0B4F7A</color>
+    <color name="whatsapp_green">#06B6D4</color>
+    <color name="whatsapp_chat_bg">#EAF3F8</color>
+    <color name="whatsapp_user_bubble">#E0F2FE</color>
+    <color name="whatsapp_manager_bubble">#FFFFFF</color>
+    <color name="whatsapp_check_blue">#0284C7</color>
+    <color name="whatsapp_system_badge">#FEF3C4</color>
+    <color name="whatsapp_input_bg">#FFFFFF</color>
+    <color name="whatsapp_ticket_active_bg">#E6FBF6</color>
+    <color name="whatsapp_ticket_active_stroke">#5EEAD4</color>
+    <color name="whatsapp_ticket_inactive_bg">#EFF6FF</color>
+    <color name="whatsapp_ticket_inactive_stroke">#93C5FD</color>
+</resources>

@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Soft aqua safety glow -->
+    <path
+        android:fillColor="#E0F7FA"
+        android:pathData="M32,6 A26,26 0 1,0 32,58 A26,26 0 1,0 32,6 Z" />
+    <!-- High-ground shelter roof / cabin triangle -->
+    <path
+        android:fillColor="#0B3C5D"
+        android:pathData="M32,16 L16,32 L48,32 Z" />
+    <!-- Shelter building base -->
+    <path
+        android:fillColor="#0284C7"
+        android:pathData="M20,32 L44,32 L44,48 L20,48 Z" />
+    <!-- Shelter door with warm beacon light -->
+    <path
+        android:fillColor="#BAE6FD"
+        android:pathData="M28,38 L36,38 L36,48 L28,48 Z" />
+    <!-- High-ground safety beacon pin on top -->
+    <path
+        android:fillColor="#0D9488"
+        android:pathData="M32,10 A3,3 0 1,0 32,16 A3,3 0 1,0 32,10 Z" />
+</vector>

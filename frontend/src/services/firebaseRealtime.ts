@@ -196,3 +196,266 @@ export async function pushFirebaseSignal(
   }
   return payload;
 }
+
+export interface AndroidCitizenReport {
+  event_id: string;
+  report_id: string;
+  activityType: string;
+  description: string;
+  gpsLocation: string;
+  latitude: number;
+  longitude: number;
+  imageUrl?: string;
+  reporter?: string;
+  status: string;
+  severity?: string;
+  source?: string;
+  submittedAt: string;
+}
+
+const LATEST_REPORT_ENDPOINT = `${FIREBASE_CONFIG.databaseURL}/aquasentinel/latest_report.json`;
+const ANDROID_REPORTS_ENDPOINT = `${FIREBASE_CONFIG.databaseURL}/aquasentinel/android_reports.json`;
+const FIRESTORE_REPORTS_ENDPOINT = `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/reports`;
+
+function parseGpsPair(gpsLocation: string, latVal: unknown, lngVal: unknown): { lat: number; lng: number } {
+  const nLat = Number(latVal);
+  const nLng = Number(lngVal);
+  if (Number.isFinite(nLat) && Number.isFinite(nLng) && (nLat !== 0 || nLng !== 0)) {
+    return { lat: nLat, lng: nLng };
+  }
+  const m = /Lat:\s*([-\d.]+)\s*,\s*Lng:\s*([-\d.]+)/i.exec(gpsLocation || '');
+  if (m) {
+    const pLat = Number(m[1]);
+    const pLng = Number(m[2]);
+    if (Number.isFinite(pLat) && Number.isFinite(pLng)) {
+      return { lat: pLat, lng: pLng };
+    }
+  }
+  return { lat: 21.1458, lng: 79.0882 };
+}
+
+function parseReport(raw: unknown, fallbackId?: string): AndroidCitizenReport | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const obj = raw as Record<string, unknown>;
+  const description = typeof obj.description === 'string' ? obj.description : '';
+  const activityType =
+    typeof obj.activityType === 'string' && obj.activityType.trim()
+      ? obj.activityType
+      : 'Water Complaint';
+  const gpsLocation = typeof obj.gpsLocation === 'string' ? obj.gpsLocation : '';
+  const { lat, lng } = parseGpsPair(gpsLocation, obj.latitude, obj.longitude);
+  const reportId =
+    (typeof obj.report_id === 'string' && obj.report_id) ||
+    (typeof obj.reportId === 'string' && obj.reportId) ||
+    fallbackId ||
+    `rep_${Date.now()}`;
+  const submittedAt =
+    (typeof obj.submittedAt === 'string' && obj.submittedAt) || new Date().toISOString();
+  const eventId =
+    (typeof obj.event_id === 'string' && obj.event_id) || `rep_${reportId}_${submittedAt}`;
+
+  return {
+    event_id: eventId,
+    report_id: reportId,
+    activityType,
+    description,
+    gpsLocation: gpsLocation || `Lat: ${lat.toFixed(4)}, Lng: ${lng.toFixed(4)}`,
+    latitude: lat,
+    longitude: lng,
+    imageUrl: typeof obj.imageUrl === 'string' ? obj.imageUrl : undefined,
+    reporter: typeof obj.reporter === 'string' ? obj.reporter : 'Mobile Citizen',
+    status: typeof obj.status === 'string' && obj.status.trim() ? obj.status : 'PENDING',
+    severity: typeof obj.severity === 'string' ? obj.severity : 'MODERATE',
+    source: typeof obj.source === 'string' ? obj.source : 'android_app',
+    submittedAt,
+  };
+}
+
+export function subscribeFirebaseLatestReport(
+  onReport: (report: AndroidCitizenReport | null) => void
+): () => void {
+  let closed = false;
+  let es: EventSource | null = null;
+  let current: AndroidCitizenReport | null = null;
+
+  try {
+    es = new EventSource(LATEST_REPORT_ENDPOINT);
+    es.addEventListener('put', ((ev: MessageEvent) => {
+      if (closed) return;
+      try {
+        const parsed = JSON.parse(ev.data) as { path?: string; data?: unknown };
+        if (parsed.path === '/' || !parsed.path) {
+          current = parsed.data ? parseReport(parsed.data) : null;
+          onReport(current);
+        } else if (parsed.path && current) {
+          const key = parsed.path.replace(/^\//, '');
+          current = parseReport({ ...current, [key]: parsed.data }, current.report_id);
+          onReport(current);
+        }
+      } catch {
+        // Ignore malformed SSE keepalives
+      }
+    }) as EventListener);
+    es.addEventListener('patch', ((ev: MessageEvent) => {
+      if (closed) return;
+      try {
+        const parsed = JSON.parse(ev.data) as { data?: Record<string, unknown> };
+        if (parsed.data && typeof parsed.data === 'object') {
+          current = parseReport({ ...(current ?? {}), ...parsed.data }, current?.report_id);
+          onReport(current);
+        }
+      } catch {
+        // Ignore malformed patch frames
+      }
+    }) as EventListener);
+  } catch {
+    // EventSource unavailable
+  }
+
+  return () => {
+    closed = true;
+    es?.close();
+    es = null;
+  };
+}
+
+export function subscribeFirebaseAndroidReports(
+  onReports: (reports: AndroidCitizenReport[]) => void
+): () => void {
+  let closed = false;
+  let es: EventSource | null = null;
+  const recordMap = new Map<string, AndroidCitizenReport>();
+
+  const emitSorted = () => {
+    const sorted = Array.from(recordMap.values()).sort(
+      (a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime()
+    );
+    onReports(sorted);
+  };
+
+  try {
+    es = new EventSource(ANDROID_REPORTS_ENDPOINT);
+    es.addEventListener('put', ((ev: MessageEvent) => {
+      if (closed) return;
+      try {
+        const parsed = JSON.parse(ev.data) as { path?: string; data?: unknown };
+        if (parsed.path === '/' || !parsed.path) {
+          recordMap.clear();
+          if (parsed.data && typeof parsed.data === 'object') {
+            for (const [id, val] of Object.entries(parsed.data as Record<string, unknown>)) {
+              const r = parseReport(val, id);
+              if (r) recordMap.set(r.report_id, r);
+            }
+          }
+          emitSorted();
+        } else {
+          const cleanPath = parsed.path.replace(/^\//, '');
+          const [docId, fieldKey] = cleanPath.split('/');
+          if (!docId) return;
+          if (!fieldKey) {
+            if (parsed.data === null) {
+              recordMap.delete(docId);
+            } else {
+              const r = parseReport(parsed.data, docId);
+              if (r) recordMap.set(r.report_id, r);
+            }
+          } else {
+            const existing = recordMap.get(docId);
+            if (existing) {
+              const updated = parseReport({ ...existing, [fieldKey]: parsed.data }, docId);
+              if (updated) recordMap.set(docId, updated);
+            }
+          }
+          emitSorted();
+        }
+      } catch {
+        // Ignore malformed SSE frames
+      }
+    }) as EventListener);
+  } catch {
+    // EventSource unavailable
+  }
+
+  return () => {
+    closed = true;
+    es?.close();
+    es = null;
+  };
+}
+
+export async function fetchFirestoreReports(): Promise<AndroidCitizenReport[]> {
+  try {
+    const res = await fetch(`${FIRESTORE_REPORTS_ENDPOINT}?pageSize=30`);
+    if (!res.ok) return [];
+    const data = (await res.json()) as {
+      documents?: Array<{
+        name: string;
+        createTime?: string;
+        fields?: Record<
+          string,
+          { stringValue?: string; doubleValue?: number; integerValue?: string; timestampValue?: string }
+        >;
+      }>;
+    };
+    const out: AndroidCitizenReport[] = [];
+    for (const doc of data.documents || []) {
+      const id = doc.name.split('/').pop() || doc.name;
+      const f = doc.fields || {};
+      const gpsLocation = f.gpsLocation?.stringValue || '';
+      const { lat, lng } = parseGpsPair(
+        gpsLocation,
+        f.latitude?.doubleValue ?? f.latitude?.integerValue,
+        f.longitude?.doubleValue ?? f.longitude?.integerValue
+      );
+      const submittedAt = f.timestamp?.timestampValue || doc.createTime || new Date().toISOString();
+      out.push({
+        event_id: `fs_${id}`,
+        report_id: f.reportId?.stringValue || id,
+        activityType: f.activityType?.stringValue || 'Water Complaint',
+        description: f.description?.stringValue || '',
+        gpsLocation: gpsLocation || `Lat: ${lat.toFixed(4)}, Lng: ${lng.toFixed(4)}`,
+        latitude: lat,
+        longitude: lng,
+        imageUrl: f.imageUrl?.stringValue || undefined,
+        reporter: f.reporter?.stringValue || 'Mobile Citizen',
+        status: f.status?.stringValue || 'PENDING',
+        severity: 'MODERATE',
+        source: f.source?.stringValue || 'android_firestore',
+        submittedAt,
+      });
+    }
+    return out.sort((a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime());
+  } catch {
+    return [];
+  }
+}
+
+export async function updateAndroidReportStatus(
+  reportId: string,
+  nextStatus: string,
+  isLatestMatch = false
+): Promise<void> {
+  const patchBody = JSON.stringify({ status: nextStatus });
+  await fetch(`${FIREBASE_CONFIG.databaseURL}/aquasentinel/android_reports/${encodeURIComponent(reportId)}.json`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: patchBody,
+  }).catch(() => undefined);
+
+  if (isLatestMatch) {
+    await fetch(LATEST_REPORT_ENDPOINT, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: patchBody,
+    }).catch(() => undefined);
+  }
+
+  await fetch(
+    `${FIRESTORE_REPORTS_ENDPOINT}/${encodeURIComponent(reportId)}?updateMask.fieldPaths=status`,
+    {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields: { status: { stringValue: nextStatus } } }),
+    }
+  ).catch(() => undefined);
+}

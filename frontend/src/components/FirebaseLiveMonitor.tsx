@@ -5,9 +5,13 @@ import {
   AlertOctagon,
   BellOff,
   CheckCircle2,
+  ClipboardCheck,
   ExternalLink,
+  MapPin,
+  MessageSquareWarning,
   Radio,
   ShieldAlert,
+  Smartphone,
   Volume2,
   X,
   Zap,
@@ -20,8 +24,13 @@ import {
 import { alarmAudio } from '../services/alarmAudio';
 import { apiFetch } from '../services/api';
 import {
+  fetchFirestoreReports,
   pushFirebaseSignal,
+  subscribeFirebaseAndroidReports,
+  subscribeFirebaseLatestReport,
   subscribeFirebaseLiveSignal,
+  updateAndroidReportStatus,
+  type AndroidCitizenReport,
   type FirebaseLiveSignal,
 } from '../services/firebaseRealtime';
 import { useAppStore } from '../stores/useAppStore';
@@ -38,25 +47,39 @@ export const FirebaseLiveMonitor: React.FC = () => {
   const alarmActive = useFirebaseSignalStore((s) => s.alarmActive);
   const alarmMuted = useFirebaseSignalStore((s) => s.alarmMuted);
   const audioArmed = useFirebaseSignalStore((s) => s.audioArmed);
+  const activeReportPopup = useFirebaseSignalStore((s) => s.activeReportPopup);
+  const latestReport = useFirebaseSignalStore((s) => s.latestReport);
   const setSignal = useFirebaseSignalStore((s) => s.setSignal);
   const setStatus = useFirebaseSignalStore((s) => s.setStatus);
   const setAudioState = useFirebaseSignalStore((s) => s.setAudioState);
+  const setLatestReport = useFirebaseSignalStore((s) => s.setLatestReport);
+  const mergeAndroidReports = useFirebaseSignalStore((s) => s.mergeAndroidReports);
+  const setActiveReportPopup = useFirebaseSignalStore((s) => s.setActiveReportPopup);
+  const setHighlightedReportId = useFirebaseSignalStore((s) => s.setHighlightedReportId);
 
   const [realSpikeModalOpen, setRealSpikeModalOpen] = useState(false);
   const [fakeSpikeBannerOpen, setFakeSpikeBannerOpen] = useState(false);
   const [normalToastOpen, setNormalToastOpen] = useState(false);
   const [ingestPending, setIngestPending] = useState(false);
   const [ingestFeedback, setIngestFeedback] = useState<string | null>(null);
+  const [reportActionPending, setReportActionPending] = useState(false);
 
   const lastEventIdRef = useRef<string | null>(null);
   const hasInitialFrameRef = useRef(false);
+  const lastReportEventIdRef = useRef<string | null>(null);
+  const hasInitialReportFrameRef = useRef(false);
+  const syncedReportIdsRef = useRef<Set<string>>(new Set());
   const normalTimerRef = useRef<number | null>(null);
 
   const modalBackdropRef = useRef<HTMLDivElement>(null);
   const modalCardRef = useRef<HTMLDivElement>(null);
+  const reportBackdropRef = useRef<HTMLDivElement>(null);
+  const reportCardRef = useRef<HTMLDivElement>(null);
   const modalMetricRef = useRef<HTMLDivElement>(null);
   const fakeToastRef = useRef<HTMLDivElement>(null);
   const normalToastRef = useRef<HTMLDivElement>(null);
+
+  useGsapModalPop(Boolean(activeReportPopup), reportBackdropRef, reportCardRef);
 
   useGsapModalPop(
     realSpikeModalOpen && signal?.mode === 'real_spike',
@@ -163,6 +186,131 @@ export const FirebaseLiveMonitor: React.FC = () => {
       }
     };
   }, [setAudioState, setSignal, setStatus]);
+
+  useEffect(() => {
+    const syncToBackend = async (rep: AndroidCitizenReport) => {
+      if (syncedReportIdsRef.current.has(rep.report_id)) return;
+      syncedReportIdsRef.current.add(rep.report_id);
+      try {
+        await apiFetch('/governance/android-reports', {
+          method: 'POST',
+          body: JSON.stringify({
+            report_id: rep.report_id,
+            activityType: rep.activityType,
+            description: rep.description,
+            gpsLocation: rep.gpsLocation,
+            latitude: rep.latitude,
+            longitude: rep.longitude,
+            imageUrl: rep.imageUrl || '',
+            reporter: rep.reporter || 'Mobile Citizen',
+            status: rep.status,
+            severity: rep.severity || 'MODERATE',
+            submittedAt: rep.submittedAt,
+          }),
+        });
+        void queryClient.invalidateQueries({ queryKey: ['android-reports'] });
+        void queryClient.invalidateQueries({ queryKey: ['policymaker-brief'] });
+        void queryClient.invalidateQueries({ queryKey: ['alerts'] });
+      } catch {
+        syncedReportIdsRef.current.delete(rep.report_id);
+      }
+    };
+
+    const unsubLatestReport = subscribeFirebaseLatestReport((nextReport) => {
+      setLatestReport(nextReport);
+      if (!nextReport) return;
+
+      mergeAndroidReports([nextReport]);
+      void syncToBackend(nextReport);
+
+      const isNew = nextReport.event_id !== lastReportEventIdRef.current;
+      const isFirst = !hasInitialReportFrameRef.current;
+      hasInitialReportFrameRef.current = true;
+      lastReportEventIdRef.current = nextReport.event_id;
+
+      const dismissedId =
+        typeof window !== 'undefined' ? sessionStorage.getItem('aqua_dismissed_report_id') : null;
+      const shouldPopup =
+        (isNew && !isFirst) ||
+        (nextReport.status === 'PENDING' && dismissedId !== nextReport.event_id);
+
+      if (shouldPopup) {
+        setActiveReportPopup(nextReport);
+      }
+    });
+
+    const unsubReportsMap = subscribeFirebaseAndroidReports((reports) => {
+      if (reports.length > 0) {
+        mergeAndroidReports(reports);
+        reports.slice(0, 5).forEach((r) => {
+          void syncToBackend(r);
+        });
+      }
+    });
+
+    void fetchFirestoreReports().then((fsReports) => {
+      if (fsReports.length > 0) {
+        mergeAndroidReports(fsReports);
+        fsReports.slice(0, 5).forEach((r) => {
+          void syncToBackend(r);
+        });
+      }
+    });
+
+    const fsTimer = window.setInterval(() => {
+      void fetchFirestoreReports().then((fsReports) => {
+        if (fsReports.length > 0) {
+          mergeAndroidReports(fsReports);
+        }
+      });
+    }, 15_000);
+
+    return () => {
+      unsubLatestReport();
+      unsubReportsMap();
+      window.clearInterval(fsTimer);
+    };
+  }, [mergeAndroidReports, queryClient, setActiveReportPopup, setLatestReport]);
+
+  const dismissReportPopup = () => {
+    if (activeReportPopup && typeof window !== 'undefined') {
+      sessionStorage.setItem('aqua_dismissed_report_id', activeReportPopup.event_id);
+    }
+    setActiveReportPopup(null);
+  };
+
+  const handleReportStatusFromPopup = async (nextStatus: 'INVESTIGATING' | 'VERIFIED' | 'RESOLVED') => {
+    if (!activeReportPopup) return;
+    setReportActionPending(true);
+    try {
+      await updateAndroidReportStatus(
+        activeReportPopup.report_id,
+        nextStatus,
+        latestReport?.report_id === activeReportPopup.report_id
+      );
+      if (user && ['policymaker', 'water_manager', 'field_officer'].includes(user.role)) {
+        await apiFetch(`/governance/android-reports/${encodeURIComponent(activeReportPopup.report_id)}/status`, {
+          method: 'PATCH',
+          body: JSON.stringify({ status: nextStatus }),
+        }).catch(() => undefined);
+      }
+      const updated = { ...activeReportPopup, status: nextStatus };
+      mergeAndroidReports([updated]);
+      setActiveReportPopup(updated);
+      void queryClient.invalidateQueries({ queryKey: ['android-reports'] });
+      void queryClient.invalidateQueries({ queryKey: ['policymaker-brief'] });
+    } finally {
+      setReportActionPending(false);
+    }
+  };
+
+  const handleOpenPolicyCheckerFromReport = () => {
+    if (activeReportPopup) {
+      setHighlightedReportId(activeReportPopup.report_id);
+    }
+    dismissReportPopup();
+    setActivePage('overview');
+  };
 
   const handleAcknowledgeSilence = () => {
     alarmAudio.stopAlarmBeep();
@@ -501,6 +649,130 @@ export const FirebaseLiveMonitor: React.FC = () => {
               <div className="text-[11px] text-slate-400 flex items-center justify-between border-t border-slate-100 pt-2.5 font-mono">
                 <span>Source: {signal.source || 'android_apk_controller'}</span>
                 <span>{new Date(signal.triggered_at).toLocaleString()}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Android Citizen Report / Complaint Popup Modal for Policy Checker Web Dashboard */}
+      {activeReportPopup && (
+        <div
+          ref={reportBackdropRef}
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="android-report-modal-title"
+          className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-[2px] flex items-center justify-center p-4"
+        >
+          <div
+            ref={reportCardRef}
+            className="max-w-lg w-full bg-white rounded-3xl border border-[#DDD6FE] shadow-[0_28px_70px_-14px_rgba(139,92,246,0.32)] overflow-hidden text-[#111116]"
+          >
+            <div className="bg-[#0E0E12] px-5 py-4 text-white flex items-center justify-between border-b-2 border-[#EC4899]">
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-xl bg-gradient-to-br from-[#8B5CF6] to-[#EC4899]">
+                  <Smartphone className="h-5 w-5 text-white" />
+                </div>
+                <div>
+                  <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-pink-200 flex items-center gap-1.5">
+                    <MessageSquareWarning className="h-3 w-3" />
+                    Incoming Android Citizen Report / Complaint
+                  </div>
+                  <h2 id="android-report-modal-title" className="text-base font-extrabold tracking-tight">
+                    {activeReportPopup.activityType}
+                  </h2>
+                </div>
+              </div>
+              <button
+                onClick={dismissReportPopup}
+                className="p-1.5 rounded-lg hover:bg-white/15 text-white transition-colors"
+                aria-label="Dismiss citizen report popup"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FDF2F8] border border-[#FBCFE8] font-bold text-[#9D174D]">
+                  Severity: {activeReportPopup.severity || 'MODERATE'}
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 font-bold text-amber-800">
+                  Status: {activeReportPopup.status}
+                </span>
+              </div>
+
+              <div className="p-3.5 rounded-2xl bg-[#FDF7F9] border border-[#ECE2E7] space-y-1.5">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-[#8C858E]">
+                  Complaint Description
+                </div>
+                <p className="text-sm text-[#111116] leading-relaxed">
+                  {activeReportPopup.description || 'Citizen submitted a water safety / drought complaint.'}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <div className="p-2.5 rounded-xl border border-[#ECE2E7] bg-white">
+                  <div className="text-[10px] font-semibold uppercase text-[#8C858E]">GPS Location</div>
+                  <div className="font-mono text-[#111116] mt-0.5 flex items-center gap-1">
+                    <MapPin className="h-3.5 w-3.5 text-[#EC4899] shrink-0" />
+                    <span className="truncate">{activeReportPopup.gpsLocation}</span>
+                  </div>
+                </div>
+                <div className="p-2.5 rounded-xl border border-[#ECE2E7] bg-white">
+                  <div className="text-[10px] font-semibold uppercase text-[#8C858E]">Reporter &amp; Time</div>
+                  <div className="font-medium text-[#111116] mt-0.5 truncate">
+                    {activeReportPopup.reporter || 'Mobile Citizen'} ·{' '}
+                    {new Date(activeReportPopup.submittedAt).toLocaleTimeString()}
+                  </div>
+                </div>
+              </div>
+
+              {activeReportPopup.imageUrl && (
+                <a
+                  href={activeReportPopup.imageUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block rounded-2xl overflow-hidden border border-[#ECE2E7] hover:opacity-95 transition"
+                >
+                  <img
+                    src={activeReportPopup.imageUrl}
+                    alt="Android report evidence"
+                    className="w-full max-h-44 object-cover"
+                  />
+                </a>
+              )}
+
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <button
+                  onClick={handleOpenPolicyCheckerFromReport}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl livo-gradient-btn text-xs font-semibold"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  View in Policy Checker Desk
+                </button>
+                <button
+                  disabled={reportActionPending}
+                  onClick={() => handleReportStatusFromPopup('INVESTIGATING')}
+                  className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 text-xs font-semibold hover:bg-sky-100 disabled:opacity-50"
+                >
+                  Investigate
+                </button>
+                <button
+                  disabled={reportActionPending}
+                  onClick={() => handleReportStatusFromPopup('VERIFIED')}
+                  className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-teal-700 text-white text-xs font-semibold hover:bg-teal-800 disabled:opacity-50"
+                >
+                  <ClipboardCheck className="h-3.5 w-3.5" />
+                  Verify Report
+                </button>
+                <button
+                  disabled={reportActionPending}
+                  onClick={dismissReportPopup}
+                  className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50 ml-auto"
+                >
+                  Dismiss
+                </button>
               </div>
             </div>
           </div>

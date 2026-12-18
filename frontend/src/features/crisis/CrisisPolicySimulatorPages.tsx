@@ -10,9 +10,10 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { AlertTriangle, BookOpen, CheckCircle2, Search, ShieldAlert, Sliders } from 'lucide-react';
+import { AlertTriangle, BookOpen, CheckCircle2, Search, ShieldAlert, Sliders, Smartphone } from 'lucide-react';
 import { apiFetch } from '../../services/api';
 import { useAppStore } from '../../stores/useAppStore';
+import { useFirebaseSignalStore } from '../../stores/useFirebaseSignalStore';
 import { tr } from '../../utils/i18n';
 import type { AlertItem, PolicyCitation } from '../../types';
 import { StationSelectorBar } from '../stations/MonitoringAndTwinPages';
@@ -151,7 +152,9 @@ export const CrisisCommandCentrePage: React.FC = () => {
 };
 
 export const PolicyIntelligencePage: React.FC = () => {
-  const uiLang = useAppStore((s) => s.uiLang);
+  const { uiLang, setActivePage } = useAppStore();
+  const androidReports = useFirebaseSignalStore((s) => s.androidReports);
+  const setActiveReportPopup = useFirebaseSignalStore((s) => s.setActiveReportPopup);
   const [query, setQuery] = useState('Deccan basalt over-exploited watershed recharge percolation tank Nagpur');
   const [riskLevel, setRiskLevel] = useState('CRITICAL');
   const [aquiferType, setAquiferType] = useState('Deccan Basalt');
@@ -173,6 +176,34 @@ export const PolicyIntelligencePage: React.FC = () => {
           {tr('policySub', uiLang)}
         </p>
       </div>
+
+      {androidReports.filter((r) => r.status === 'PENDING' || r.status === 'SUBMITTED').length > 0 && (
+        <div className="p-4 rounded-xl bg-gradient-to-r from-[#FDF2F8] via-white to-[#F5F3FF] border border-[#FBCFE8] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 text-xs">
+            <Smartphone className="h-4 w-4 text-[#EC4899] shrink-0" />
+            <div>
+              <strong className="text-[#111116]">
+                {androidReports.filter((r) => r.status === 'PENDING' || r.status === 'SUBMITTED').length} Live Android Citizen Report(s)
+              </strong>{' '}
+              awaiting policy check &amp; verification.
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setActiveReportPopup(androidReports[0])}
+              className="px-3 py-1.5 rounded-lg bg-[#0E0E12] text-white text-xs font-semibold"
+            >
+              Inspect Popup
+            </button>
+            <button
+              onClick={() => setActivePage('overview')}
+              className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-[#111116]"
+            >
+              Open Policy Desk
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
         <div className="flex flex-wrap gap-2">

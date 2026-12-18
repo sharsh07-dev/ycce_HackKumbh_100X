@@ -618,3 +618,217 @@ def update_intervention_status_endpoint(
         return res
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+
+class AndroidReportIngestRequest(BaseModel):
+    report_id: str = Field(..., min_length=1, max_length=64)
+    activityType: str = "Water Complaint"
+    description: str = ""
+    gpsLocation: str = ""
+    latitude: float = 21.1458
+    longitude: float = 79.0882
+    imageUrl: str = ""
+    reporter: str = "Mobile Citizen"
+    status: str = "PENDING"
+    severity: str = "MODERATE"
+    submittedAt: Optional[str] = None
+
+
+class AndroidReportStatusPatchRequest(BaseModel):
+    status: str = Field(..., min_length=2, max_length=24)
+    notes: Optional[str] = None
+
+
+def _map_android_category(activity_type: str) -> str:
+    low = (activity_type or "").lower()
+    if "dry" in low and "well" in low:
+        return "dry_well"
+    if "borewell" in low:
+        return "failed_borewell"
+    if "tanker" in low:
+        return "tanker_request"
+    if "pipeline" in low or "leak" in low or "drain" in low:
+        return "damaged_pipeline"
+    if "shortage" in low or "drinking" in low:
+        return "drinking_shortage"
+    return "water_hazard"
+
+
+def _infer_vidarbha_district(lat: float, lon: float) -> str:
+    centers = {
+        "Nagpur": (21.1458, 79.0882),
+        "Wardha": (20.7453, 78.6022),
+        "Amravati": (20.9320, 77.7523),
+        "Yavatmal": (20.3899, 78.1307),
+        "Akola": (20.7002, 77.0082),
+        "Bhandara": (21.1667, 79.6500),
+        "Chandrapur": (19.9615, 79.2961),
+    }
+    best_name, best_dist = "Nagpur", 999999.0
+    for name, (clat, clon) in centers.items():
+        d = (lat - clat) ** 2 + (lon - clon) ** 2
+        if d < best_dist:
+            best_dist = d
+            best_name = name
+    return best_name
+
+
+@router.post("/android-reports")
+def ingest_android_report(payload: AndroidReportIngestRequest, db: Session = Depends(get_db)):
+    """Idempotently ingest a citizen report/complaint submitted from the Android APK."""
+    from app.models.domain import AuditLog
+    from app.models.jalsankat import CitizenReport, ReliefAlert, ReliefVillage
+
+    clean_id = payload.report_id.strip()
+    complaint_code = f"APP-{clean_id[:40]}"
+    existing = db.execute(select(CitizenReport).where(CitizenReport.complaint_code == complaint_code)).scalar_one_or_none()
+    if existing is not None:
+        return {
+            "id": existing.id,
+            "report_id": clean_id,
+            "complaint_code": existing.complaint_code,
+            "status": existing.status,
+            "district_name": existing.district_name,
+            "created": False,
+        }
+
+    lat = float(payload.latitude or 21.1458)
+    lon = float(payload.longitude or 79.0882)
+    district = _infer_vidarbha_district(lat, lon)
+    nearest_village = (
+        db.execute(select(ReliefVillage).where(ReliefVillage.district_name == district).limit(1)).scalar_one_or_none()
+    )
+    cat = _map_android_category(payload.activityType)
+    mapped_status = payload.status.upper() if payload.status else "PENDING"
+    if mapped_status == "PENDING":
+        mapped_status = "SUBMITTED"
+
+    rep = CitizenReport(
+        complaint_code=complaint_code,
+        reporter_name_masked=payload.reporter[:100] or "Mobile Citizen",
+        reporter_phone_masked="MOBILE-APP",
+        village_id=nearest_village.id if nearest_village else None,
+        village_name=nearest_village.name if nearest_village else (payload.gpsLocation[:80] or f"{district} Sector"),
+        district_name=district,
+        latitude=lat,
+        longitude=lon,
+        category=cat,
+        affected_households=65 if payload.severity.upper() in ("HIGH", "CRITICAL") else 25,
+        estimated_requirement_l=12000.0 if cat in ("drinking_shortage", "tanker_request", "dry_well") else 5000.0,
+        description=f"[{payload.activityType}] {payload.description}".strip(),
+        original_language="en",
+        photo_url=(payload.imageUrl or "")[:300],
+        status=mapped_status,
+        data_provenance="ANDROID_APP",
+    )
+    db.add(rep)
+    db.flush()
+
+    if payload.severity.upper() in ("HIGH", "CRITICAL") or cat in ("drinking_shortage", "damaged_pipeline", "dry_well"):
+        db.add(
+            ReliefAlert(
+                alert_code=f"APP-ALT-{uuid.uuid4().hex[:6].upper()}",
+                severity="CRITICAL" if payload.severity.upper() == "CRITICAL" else "HIGH",
+                trigger_rule="ANDROID_CITIZEN_REPORT",
+                location_label=payload.gpsLocation or f"{rep.village_name}, {district}",
+                district_name=district,
+                reason_en=f"Android Report {complaint_code} ({payload.activityType}): {payload.description[:180]}",
+                reason_mr=f"मोबाईल तक्रार {complaint_code} ({payload.activityType}): {payload.description[:140]}",
+                reason_hi=f"मोबाइल शिकायत {complaint_code} ({payload.activityType}): {payload.description[:140]}",
+                triggering_measurement=payload.activityType,
+                recommended_action="Verify Android field photo/GPS on Policy Checker Desk & dispatch inspection.",
+                assigned_authority="policymaker",
+                status="ACTIVE",
+            )
+        )
+
+    db.add(
+        AuditLog(
+            actor_role="android_citizen",
+            action="ANDROID_REPORT_RECEIVED",
+            entity_type="js_citizen_report",
+            entity_id=rep.id,
+            details={"complaint_code": complaint_code, "activityType": payload.activityType, "district": district},
+        )
+    )
+    db.commit()
+    return {
+        "id": rep.id,
+        "report_id": clean_id,
+        "complaint_code": rep.complaint_code,
+        "status": rep.status,
+        "district_name": rep.district_name,
+        "created": True,
+    }
+
+
+@router.get("/android-reports")
+def list_android_reports(limit: int = Query(default=50, le=200), db: Session = Depends(get_db)):
+    """Return mobile citizen reports synced from Android / Firebase."""
+    from app.models.jalsankat import CitizenReport
+
+    rows = (
+        db.execute(
+            select(CitizenReport)
+            .where(CitizenReport.data_provenance == "ANDROID_APP")
+            .order_by(CitizenReport.created_at.desc())
+            .limit(limit)
+        )
+        .scalars()
+        .all()
+    )
+    return [
+        {
+            "id": r.id,
+            "report_id": r.complaint_code.replace("APP-", "", 1),
+            "complaint_code": r.complaint_code,
+            "activityType": r.category,
+            "description": r.description,
+            "district_name": r.district_name,
+            "village_name": r.village_name,
+            "latitude": r.latitude,
+            "longitude": r.longitude,
+            "imageUrl": r.photo_url,
+            "reporter": r.reporter_name_masked,
+            "status": r.status,
+            "created_at": r.created_at.isoformat(),
+        }
+        for r in rows
+    ]
+
+
+@router.patch("/android-reports/{report_id}/status")
+def update_android_report_status_endpoint(
+    report_id: str,
+    payload: AndroidReportStatusPatchRequest,
+    current_user: User = Depends(require_roles(RoleName.POLICYMAKER, RoleName.WATER_MANAGER, RoleName.FIELD_OFFICER)),
+    db: Session = Depends(get_db),
+):
+    from app.models.domain import AuditLog
+    from app.models.jalsankat import CitizenReport
+
+    clean_id = report_id.strip()
+    rep = db.execute(
+        select(CitizenReport).where(
+            (CitizenReport.complaint_code == f"APP-{clean_id[:40]}") | (CitizenReport.id == clean_id)
+        )
+    ).scalar_one_or_none()
+    if rep is None:
+        return {"report_id": clean_id, "status": payload.status.upper(), "persisted_in_db": False}
+
+    rep.status = payload.status.upper()
+    if payload.notes and rep.status == "REJECTED":
+        rep.rejection_reason = payload.notes
+    rep.updated_at = datetime.now(timezone.utc)
+    db.add(
+        AuditLog(
+            actor_user_id=current_user.id,
+            actor_role=current_user.role.name if current_user.role else "policymaker",
+            action="ANDROID_REPORT_STATUS_UPDATED",
+            entity_type="js_citizen_report",
+            entity_id=rep.id,
+            details={"complaint_code": rep.complaint_code, "status": rep.status, "notes": payload.notes},
+        )
+    )
+    db.commit()
+    return {"report_id": clean_id, "complaint_code": rep.complaint_code, "status": rep.status, "persisted_in_db": True}

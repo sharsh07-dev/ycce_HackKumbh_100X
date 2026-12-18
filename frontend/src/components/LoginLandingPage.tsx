@@ -1,6 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, Droplets, Lock, ShieldCheck, Sparkles, UserPlus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { prefersReducedMotion } from '../hooks/useGsapAnimations';
@@ -20,15 +19,6 @@ export const LoginLandingPage: React.FC = () => {
   const [quickErr, setQuickErr] = useState<string | null>(null);
 
   const rootRef = useRef<HTMLDivElement>(null);
-
-  const { data: health } = useQuery({
-    queryKey: ['landing-health'],
-    queryFn: async () => {
-      const r = await fetch('/health');
-      return r.json();
-    },
-    retry: false,
-  });
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -89,29 +79,7 @@ export const LoginLandingPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="hidden md:flex items-center gap-7 text-xs font-medium text-[#524E57]">
-            <span>DWLR Quality Control</span>
-            <span>ML Forecasts</span>
-            <span>Drought Detection</span>
-            <span>GIS Maps</span>
-            <span>Policy RAG</span>
-          </div>
-
-          <div className="flex items-center gap-2.5">
-            <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold border bg-white/90 shadow-2xs ${
-                health?.status === 'ok'
-                  ? 'border-[#A7F3D0] text-[#047857]'
-                  : 'border-[#ECE2E7] text-[#6B6670]'
-              }`}
-            >
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  health?.status === 'ok' ? 'bg-[#10B981] animate-pulse' : 'bg-[#8C858E]'
-                }`}
-              />
-              {health?.status === 'ok' ? '5.0 · Models Ready' : 'Connecting...'}
-            </span>
+          <div className="flex items-center">
             <LanguageTranslatorMenu />
           </div>
         </header>

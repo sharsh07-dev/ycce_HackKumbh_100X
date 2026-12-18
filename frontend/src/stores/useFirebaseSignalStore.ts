@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type {
+  AndroidCitizenReport,
   FirebaseLiveSignal,
   StreamConnectionStatus,
 } from '../services/firebaseRealtime';
@@ -11,9 +12,17 @@ interface FirebaseSignalState {
   alarmActive: boolean;
   alarmMuted: boolean;
   audioArmed: boolean;
+  latestReport: AndroidCitizenReport | null;
+  androidReports: AndroidCitizenReport[];
+  activeReportPopup: AndroidCitizenReport | null;
+  highlightedReportId: string | null;
   setSignal: (signal: FirebaseLiveSignal | null) => void;
   setStatus: (status: StreamConnectionStatus, message?: string) => void;
   setAudioState: (state: { active: boolean; muted: boolean; armed: boolean }) => void;
+  setLatestReport: (report: AndroidCitizenReport | null) => void;
+  mergeAndroidReports: (reports: AndroidCitizenReport[]) => void;
+  setActiveReportPopup: (report: AndroidCitizenReport | null) => void;
+  setHighlightedReportId: (id: string | null) => void;
 }
 
 export const useFirebaseSignalStore = create<FirebaseSignalState>((set) => ({
@@ -23,8 +32,29 @@ export const useFirebaseSignalStore = create<FirebaseSignalState>((set) => ({
   alarmActive: false,
   alarmMuted: false,
   audioArmed: false,
+  latestReport: null,
+  androidReports: [],
+  activeReportPopup: null,
+  highlightedReportId: null,
   setSignal: (signal) => set({ signal }),
   setStatus: (status, message) => set({ status, statusMessage: message ?? null }),
   setAudioState: ({ active, muted, armed }) =>
     set({ alarmActive: active, alarmMuted: muted, audioArmed: armed }),
+  setLatestReport: (latestReport) => set({ latestReport }),
+  mergeAndroidReports: (incoming) =>
+    set((state) => {
+      const byId = new Map<string, AndroidCitizenReport>();
+      for (const existing of state.androidReports) {
+        byId.set(existing.report_id, existing);
+      }
+      for (const item of incoming) {
+        byId.set(item.report_id, item);
+      }
+      const merged = Array.from(byId.values()).sort(
+        (a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime()
+      );
+      return { androidReports: merged };
+    }),
+  setActiveReportPopup: (activeReportPopup) => set({ activeReportPopup }),
+  setHighlightedReportId: (highlightedReportId) => set({ highlightedReportId }),
 }));

@@ -21,11 +21,17 @@ whatsapp-bot/auth_info/
 whatsapp-bot/data/
 whatsapp-bot/whatsapp-qr.png
 
-# Android Gradle & local build caches (keep dist/AquaSentinel-Controller.apk)
+# Android Gradle & local build caches (keep dist APKs)
 android-controller/.gradle/
 android-controller/build/
 android-controller/app/build/
 android-controller/local.properties
+app/.gradle/
+app/build/
+app/app/build/
+app/local.properties
+app/.idea/workspace.xml
+app/.idea/caches/
 
 # Mutable runtime databases & uploaded photos (regenerated via scripts/import_data.py)
 data/*.db
