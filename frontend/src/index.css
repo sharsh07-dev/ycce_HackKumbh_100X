@@ -1,57 +1,61 @@
 @import 'leaflet/dist/leaflet.css';
 
 :root {
-  /* JalNetra 2.0 — Lime & Ink Intelligence Theme */
-  --color-bg: #f6f7f5;
+  /* JalNetra 2.0 — Aquabrim Hydro Cobalt & Midnight Navy Theme */
+  --color-bg: #f1f6fc;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f9fafb;
+  --color-surface-subtle: #f7faff;
   --color-surface-elevated: #ffffff;
 
-  --color-hero: #b8e92b;
-  --color-hero-soft: #cef25e;
-  --color-ink: #14181f;
+  --color-navy: #070d2d;
+  --color-navy-soft: #0e1947;
+  --color-cobalt: #0066ff;
+  --color-cobalt-hover: #0052cc;
+  --color-cobalt-soft: #eff6ff;
+  --color-cobalt-border: #bfdbfe;
 
-  --color-text-primary: #111827;
-  --color-text-secondary: #4b5563;
-  --color-text-muted: #6b7280;
+  --color-hero: #f1f6fc;
+  --color-hero-soft: #e6effc;
+  --color-ink: #0b1636;
+
+  --color-text-primary: #0b1636;
+  --color-text-secondary: #4e5d78;
+  --color-text-muted: #64748b;
 
   /* Brand & Semantic Colors */
-  --color-primary: #14181f;
-  --color-primary-dark: #0b0f17;
-  --color-primary-light: #84cc16;
-  --color-primary-subtle: #ecfccb;
+  --color-primary: #0066ff;
+  --color-primary-dark: #0052cc;
+  --color-primary-light: #3b82f6;
+  --color-primary-subtle: #eff6ff;
 
-  --color-lime: #b8e92b;
-  --color-lime-border: #9ac41d;
-  --color-lime-text: #4d7c0f;
+  --color-ocean: #0066ff;
+  --color-ocean-subtle: #eff6ff;
 
-  --color-ocean: #0284c7;
-  --color-ocean-subtle: #f0f9ff;
+  --color-accent: #0066ff;
+  --color-accent-light: #3b82f6;
+  --color-accent-subtle: #eff6ff;
 
-  --color-accent: #14181f;
-  --color-accent-light: #374151;
-  --color-accent-subtle: #f3f4f6;
-
-  /* Status Colors */
-  --color-status-success: #4d7c0f;
-  --color-status-warning: #b45309;
-  --color-status-danger: #b91c1c;
+  /* Status Colors (Semantic clarity for Hydro Telemetry) */
+  --color-status-success: #059669;
+  --color-status-warning: #d97706;
+  --color-status-danger: #dc2626;
   --color-status-offline: #dc2626;
 
   /* Hairline Borders & Modern Radii */
-  --border-color: #e5e7eb;
-  --border-color-strong: #d1d5db;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
+  --border-color: #e2ebf8;
+  --border-color-strong: #c7d9f3;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
   --radius-pill: 9999px;
 
   /* Shadows */
-  --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
-  --shadow-sm: 0 2px 6px rgba(17, 24, 39, 0.05);
-  --shadow-md: 0 8px 24px -4px rgba(17, 24, 39, 0.08);
+  --shadow-xs: 0 2px 8px rgba(7, 13, 45, 0.04);
+  --shadow-sm: 0 4px 16px rgba(7, 13, 45, 0.06);
+  --shadow-md: 0 12px 32px -6px rgba(7, 13, 45, 0.1);
+  --shadow-blue: 0 8px 20px -4px rgba(0, 102, 255, 0.28);
 
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
@@ -86,7 +90,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 2px solid var(--color-cobalt);
   outline-offset: 2px;
 }
 
@@ -96,13 +100,13 @@ a:focus-visible {
     transform: scale(1);
   }
   50% {
-    opacity: 0.5;
+    opacity: 0.45;
     transform: scale(0.9);
   }
 }
 
 .jn-btn {
-  transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.14s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .jn-btn:hover:not(:disabled) {
@@ -125,7 +129,7 @@ a:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle custom scrollbars */
+/* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -134,9 +138,9 @@ a:focus-visible {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d1d5db;
+  background: #cbd8ec;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
+  background: #94a9c9;
 }

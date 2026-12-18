@@ -7,7 +7,7 @@ interface NavigationProps {
 }
 
 const NavIcon: React.FC<{ id: string; active: boolean }> = ({ id, active }) => {
-  const stroke = active ? '#ffffff' : '#14181f';
+  const stroke = active ? '#0066ff' : '#4e5d78';
   const common = {
     width: 14,
     height: 14,
@@ -93,7 +93,7 @@ export const Navigation: React.FC<NavigationProps> = ({
     { id: 'depletion', label: 'Depletion' },
     { id: 'forecast', label: 'Forecasting' },
     { id: 'alerts', label: 'Alerts & Decisions' },
-    { id: 'data', label: 'Data & Sim Lab' },
+    { id: 'data', label: 'Live Sim Lab' },
     {
       id: 'settings',
       label: 'Settings',
@@ -113,10 +113,10 @@ export const Navigation: React.FC<NavigationProps> = ({
               onClick={() => onTabChange(tab.id)}
               style={{
                 ...styles.tabButton,
-                backgroundColor: isActive ? '#14181f' : 'rgba(255, 255, 255, 0.44)',
-                color: isActive ? '#ffffff' : '#14181f',
+                backgroundColor: isActive ? '#eff6ff' : 'transparent',
+                color: isActive ? '#0066ff' : '#334155',
                 fontWeight: isActive ? 700 : 600,
-                boxShadow: isActive ? '0 2px 6px rgba(20, 24, 31, 0.18)' : 'none',
+                borderBottom: isActive ? '2px solid #0066ff' : '2px solid transparent',
               }}
             >
               <NavIcon id={tab.id} active={isActive} />
@@ -125,8 +125,8 @@ export const Navigation: React.FC<NavigationProps> = ({
                 <span
                   style={{
                     ...styles.badge,
-                    backgroundColor: isActive ? '#b8e92b' : '#14181f',
-                    color: isActive ? '#14181f' : '#ffffff',
+                    backgroundColor: isActive ? '#0066ff' : '#070d2d',
+                    color: '#ffffff',
                   }}
                 >
                   {tab.badge}
@@ -142,7 +142,30 @@ export const Navigation: React.FC<NavigationProps> = ({
 
 const styles: Record<string, React.CSSProperties> = {
   nav: { display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: 0 },
-  tabsList: { display: 'flex', gap: '0.35rem', overflowX: 'auto', alignItems: 'center', padding: '2px' },
-  tabButton: { display: 'inline-flex', alignItems: 'center', gap: '0.38rem', border: 'none', borderRadius: '9999px', padding: '0.4rem 0.82rem', cursor: 'pointer', fontSize: '0.76rem', outline: 'none', whiteSpace: 'nowrap', transition: 'all 0.15s ease' },
-  badge: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: '17px', height: '17px', padding: '0 5px', borderRadius: '9999px', fontSize: '0.66rem', fontWeight: 800, lineHeight: 1 },
+  tabsList: { display: 'flex', gap: '0.25rem', overflowX: 'auto', alignItems: 'center' },
+  tabButton: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '0.38rem',
+    border: 'none',
+    borderRadius: '8px 8px 0 0',
+    padding: '0.52rem 0.78rem',
+    cursor: 'pointer',
+    fontSize: '0.8rem',
+    outline: 'none',
+    whiteSpace: 'nowrap',
+    transition: 'all 0.15s ease',
+  },
+  badge: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minWidth: '17px',
+    height: '17px',
+    padding: '0 5px',
+    borderRadius: '9999px',
+    fontSize: '0.66rem',
+    fontWeight: 800,
+    lineHeight: 1,
+  },
 };

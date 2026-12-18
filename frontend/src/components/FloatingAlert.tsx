@@ -64,7 +64,7 @@ export const FloatingAlert: React.FC<FloatingAlertProps> = ({
     <div className={`floating-alert-container ${getSeverityClass(alert.severity)}`} role="alert">
       <div className="floating-alert-header">
         <div className="floating-alert-title">
-          <span className="floating-alert-icon">🚨</span>
+          <span className="floating-alert-icon">!</span>
           <span className="floating-alert-heading">NEW WATER MONITORING ALERT</span>
         </div>
         <button
@@ -79,7 +79,7 @@ export const FloatingAlert: React.FC<FloatingAlertProps> = ({
 
       <div className="floating-alert-body">
         <div className="floating-alert-waterbody">
-          💧 {alert.water_body_name}
+          {alert.water_body_name}
         </div>
 
         <div className="floating-alert-type">
@@ -100,7 +100,7 @@ export const FloatingAlert: React.FC<FloatingAlertProps> = ({
         </div>
 
         <div className="floating-alert-location">
-          📍 {alert.latitude.toFixed(3)}°N, {alert.longitude.toFixed(3)}°E
+          Coords: {alert.latitude.toFixed(3)}°N, {alert.longitude.toFixed(3)}°E
         </div>
       </div>
 
