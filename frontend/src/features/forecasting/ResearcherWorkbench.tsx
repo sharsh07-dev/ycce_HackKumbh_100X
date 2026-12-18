@@ -69,7 +69,7 @@ export const ResearcherWorkbench: React.FC = () => {
       <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold text-[#0F2942]">
+            <h2 className="text-base font-semibold text-[#F8FAFC]">
               Researcher Data &amp; Model Lab
             </h2>
             <p className="text-xs text-slate-600">
@@ -85,7 +85,7 @@ export const ResearcherWorkbench: React.FC = () => {
                   key={h}
                   onClick={() => setHorizon(h)}
                   className={`px-2.5 py-1 rounded font-semibold ${
-                    horizon === h ? 'bg-[#0F2942] text-white' : 'text-slate-600 hover:text-slate-900'
+                    horizon === h ? 'bg-[#0284C7] text-white' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   {h}
@@ -98,7 +98,7 @@ export const ResearcherWorkbench: React.FC = () => {
         {/* Scientific CSV Export Ribbon (Requirement #9) */}
         <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-semibold text-slate-500 mr-1 flex items-center gap-1">
-            <Download className="h-3.5 w-3.5 text-[#0F2942]" /> Scientific Exports:
+            <Download className="h-3.5 w-3.5 text-[#F8FAFC]" /> Scientific Exports:
           </span>
           {[
             {
@@ -138,7 +138,7 @@ export const ResearcherWorkbench: React.FC = () => {
                   btn.file
                 )
               }
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-slate-300 bg-white text-[11px] font-medium text-[#0F2942] hover:bg-slate-50 disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-slate-300 bg-white text-[11px] font-medium text-[#F8FAFC] hover:bg-slate-50 disabled:opacity-40"
             >
               <FileSpreadsheet className="h-3 w-3 text-teal-700" />
               {btn.label}
@@ -163,7 +163,7 @@ export const ResearcherWorkbench: React.FC = () => {
               onClick={() => setSubTab(t.id as ResearcherTab)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors ${
                 active
-                  ? 'bg-[#0F2942] text-white border-[#0F2942]'
+                  ? 'bg-[#0284C7] text-white border-[#38BDF8]'
                   : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
               }`}
             >
@@ -186,7 +186,7 @@ export const ResearcherWorkbench: React.FC = () => {
               <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-sm font-semibold text-[#0F2942]">
+                    <h3 className="text-sm font-semibold text-[#F8FAFC]">
                       Actual vs Predicted Groundwater Depth ({selectedStationCode} · {horizon} Chronological Holdout)
                     </h3>
                     <p className="text-xs text-slate-500">
@@ -205,15 +205,15 @@ export const ResearcherWorkbench: React.FC = () => {
                 <div className="h-80">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={backtest.points}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                       <XAxis dataKey="target_date" tick={{ fontSize: 10 }} minTickGap={18} />
                       <YAxis reversed domain={['auto', 'auto']} tick={{ fontSize: 11 }} />
                       <Tooltip />
                       <Legend wrapperStyle={{ fontSize: 12 }} />
-                      <Line type="monotone" dataKey="actual_depth_m" name="Actual Observed (m_bgl)" stroke="#0F2942" strokeWidth={2.5} dot={false} />
-                      <Line type="monotone" dataKey="xgboost_m" name="XGBoost" stroke="#0D9488" strokeWidth={1.8} dot={false} />
-                      <Line type="monotone" dataKey="random_forest_m" name="Random Forest" stroke="#2563EB" strokeWidth={1.6} strokeDasharray="4 2" dot={false} />
-                      <Line type="monotone" dataKey="lstm_m" name="PyTorch LSTM" stroke="#D97706" strokeWidth={1.6} strokeDasharray="2 2" dot={false} />
+                      <Line type="monotone" dataKey="actual_depth_m" name="Actual Observed (m_bgl)" stroke="#38BDF8" strokeWidth={2.5} dot={false} />
+                      <Line type="monotone" dataKey="xgboost_m" name="XGBoost" stroke="#34D399" strokeWidth={1.8} dot={false} />
+                      <Line type="monotone" dataKey="random_forest_m" name="Random Forest" stroke="#A78BFA" strokeWidth={1.6} strokeDasharray="4 2" dot={false} />
+                      <Line type="monotone" dataKey="lstm_m" name="PyTorch LSTM" stroke="#FBBF24" strokeWidth={1.6} strokeDasharray="2 2" dot={false} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
@@ -222,7 +222,7 @@ export const ResearcherWorkbench: React.FC = () => {
               {/* Per-Station Holdout Metrics Table */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-                  <div className="px-4 py-3 border-b border-slate-200 text-xs font-semibold text-[#0F2942]">
+                  <div className="px-4 py-3 border-b border-slate-200 text-xs font-semibold text-[#F8FAFC]">
                     Station-Level Holdout Error Comparison ({selectedStationCode} · {horizon})
                   </div>
                   <table className="w-full text-xs text-left">
@@ -241,7 +241,7 @@ export const ResearcherWorkbench: React.FC = () => {
                           key={modelName}
                           className={['xgboost', 'random_forest', 'lstm'].includes(modelName) ? 'bg-slate-50/60 font-medium' : ''}
                         >
-                          <td className="px-4 py-2 font-semibold text-[#0F2942]">{modelName}</td>
+                          <td className="px-4 py-2 font-semibold text-[#F8FAFC]">{modelName}</td>
                           <td className="px-4 py-2 tabular-nums">{m.mae_m ?? '—'}</td>
                           <td className="px-4 py-2 tabular-nums">{m.rmse_m ?? '—'}</td>
                           <td className="px-4 py-2 tabular-nums">{m.r2 ?? '—'}</td>
@@ -254,7 +254,7 @@ export const ResearcherWorkbench: React.FC = () => {
 
                 {/* Actual vs Predicted Residual Inspection Sample */}
                 <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-                  <div className="px-4 py-3 border-b border-slate-200 text-xs font-semibold text-[#0F2942]">
+                  <div className="px-4 py-3 border-b border-slate-200 text-xs font-semibold text-[#F8FAFC]">
                     Holdout Residual Table (Recent 25 Targets · m_bgl)
                   </div>
                   <div className="overflow-y-auto max-h-72">
@@ -272,7 +272,7 @@ export const ResearcherWorkbench: React.FC = () => {
                         {backtest.points.slice(-25).reverse().map((p: any) => (
                           <tr key={p.target_date}>
                             <td className="px-3 py-1.5 text-slate-600">{p.target_date}</td>
-                            <td className="px-3 py-1.5 font-semibold text-[#0F2942]">{p.actual_depth_m}</td>
+                            <td className="px-3 py-1.5 font-semibold text-[#F8FAFC]">{p.actual_depth_m}</td>
                             <td className="px-3 py-1.5">
                               {p.random_forest_m} <span className="text-slate-500">({p.residual_rf_m >= 0 ? `+${p.residual_rf_m}` : p.residual_rf_m})</span>
                             </td>
@@ -298,7 +298,7 @@ export const ResearcherWorkbench: React.FC = () => {
 
           {/* Global Network Benchmark Reference */}
           <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-            <div className="px-4 py-3 border-b border-slate-200 text-xs font-semibold text-[#0F2942]">
+            <div className="px-4 py-3 border-b border-slate-200 text-xs font-semibold text-[#F8FAFC]">
               Network-Wide Chronological Holdout Comparison ({horizon} · 12 Nagpur/Vidarbha Stations)
             </div>
             <div className="overflow-x-auto">
@@ -317,7 +317,7 @@ export const ResearcherWorkbench: React.FC = () => {
                 <tbody className="divide-y divide-slate-100">
                   {globalBenchmarks.map((r: any) => (
                     <tr key={r.model_family} className={r.is_champion ? 'bg-teal-50/50 font-medium' : ''}>
-                      <td className="px-4 py-2 font-semibold text-[#0F2942]">{r.model_family}</td>
+                      <td className="px-4 py-2 font-semibold text-[#F8FAFC]">{r.model_family}</td>
                       <td className="px-4 py-2">{r.is_champion ? 'CHAMPION' : '—'}</td>
                       <td className="px-4 py-2 tabular-nums">{r.mae_m}</td>
                       <td className="px-4 py-2 tabular-nums">{r.rmse_m}</td>
@@ -339,7 +339,7 @@ export const ResearcherWorkbench: React.FC = () => {
           {dsData?.ten_year_archive_available ? (
             <>
               <div className="bg-white border border-slate-200 rounded-lg p-5">
-                <h3 className="text-sm font-semibold text-[#0F2942] mb-1">
+                <h3 className="text-sm font-semibold text-[#F8FAFC] mb-1">
                   10-Year Monthly Groundwater Depth & Rainfall Series ({selectedStationCode} · 2016–2026)
                 </h3>
                 <p className="text-xs text-slate-500 mb-4">
@@ -348,21 +348,21 @@ export const ResearcherWorkbench: React.FC = () => {
                 <div className="h-72">
                   <ResponsiveContainer width="100%" height="100%">
                     <ComposedChart data={dsData.ten_year_monthly}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                       <XAxis dataKey="month" tick={{ fontSize: 10 }} minTickGap={20} />
                       <YAxis yAxisId="depth" reversed domain={['auto', 'auto']} tick={{ fontSize: 11 }} />
                       <YAxis yAxisId="rain" orientation="right" tick={{ fontSize: 11 }} />
                       <Tooltip />
                       <Legend wrapperStyle={{ fontSize: 12 }} />
-                      <Bar yAxisId="rain" dataKey="rainfall_mm" name="Monthly Rainfall (mm)" fill="#93C5FD" />
-                      <Line yAxisId="depth" type="monotone" dataKey="mean_depth_m" name="Mean Depth (m_bgl)" stroke="#0F2942" strokeWidth={2} dot={false} />
+                      <Bar yAxisId="rain" dataKey="rainfall_mm" name="Monthly Rainfall (mm)" fill="#38BDF8" />
+                      <Line yAxisId="depth" type="monotone" dataKey="mean_depth_m" name="Mean Depth (m_bgl)" stroke="#A78BFA" strokeWidth={2} dot={false} />
                     </ComposedChart>
                   </ResponsiveContainer>
                 </div>
               </div>
 
               <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-                <div className="px-4 py-3 border-b border-slate-200 text-xs font-semibold text-[#0F2942]">
+                <div className="px-4 py-3 border-b border-slate-200 text-xs font-semibold text-[#F8FAFC]">
                   Annual Seasonal Groundwater Decomposition (Pre-Monsoon vs Monsoon vs Post-Monsoon Fluctuation)
                 </div>
                 <div className="overflow-x-auto">
@@ -382,7 +382,7 @@ export const ResearcherWorkbench: React.FC = () => {
                     <tbody className="divide-y divide-slate-100 tabular-nums">
                       {(dsData.seasonal_yearly || []).map((s: any) => (
                         <tr key={s.year}>
-                          <td className="px-4 py-2 font-semibold text-[#0F2942]">{s.year}</td>
+                          <td className="px-4 py-2 font-semibold text-[#F8FAFC]">{s.year}</td>
                           <td className="px-4 py-2">{s.winter_m ?? '—'} m</td>
                           <td className="px-4 py-2">{s.pre_monsoon_m ?? '—'} m</td>
                           <td className="px-4 py-2">{s.monsoon_m ?? '—'} m</td>
@@ -411,14 +411,14 @@ export const ResearcherWorkbench: React.FC = () => {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-white border border-slate-200 rounded-lg p-4">
               <div className="text-xs text-slate-500">Soil & Lithology (NBSS / CGWB)</div>
-              <div className="text-sm font-semibold text-[#0F2942] mt-1">{stMeta.soil_type || '—'}</div>
+              <div className="text-sm font-semibold text-[#F8FAFC] mt-1">{stMeta.soil_type || '—'}</div>
               <div className="text-[11px] text-slate-500 mt-0.5">
                 {stMeta.aquifer_type} (Sy={stMeta.specific_yield}) · {stMeta.land_use}
               </div>
             </div>
             <div className="bg-white border border-slate-200 rounded-lg p-4">
               <div className="text-xs text-slate-500">Precipitation & Evapotranspiration</div>
-              <div className="text-sm font-semibold text-[#0F2942] mt-1 tabular-nums">
+              <div className="text-sm font-semibold text-[#F8FAFC] mt-1 tabular-nums">
                 {hmStats.rainfall_total_mm ?? 0} mm / {hmStats.et_total_mm ?? '—'} mm ET
               </div>
               <div className="text-[11px] text-slate-500 mt-0.5">
@@ -436,7 +436,7 @@ export const ResearcherWorkbench: React.FC = () => {
             </div>
             <div className="bg-white border border-slate-200 rounded-lg p-4">
               <div className="text-xs text-slate-500">CGWB Stage of Extraction</div>
-              <div className="text-lg font-semibold text-[#0F2942] mt-1 tabular-nums">
+              <div className="text-lg font-semibold text-[#F8FAFC] mt-1 tabular-nums">
                 {hydroSummary.stage_of_extraction_pct !== null && hydroSummary.stage_of_extraction_pct !== undefined
                   ? `${hydroSummary.stage_of_extraction_pct}%`
                   : 'UNKNOWN'}{' '}
@@ -449,7 +449,7 @@ export const ResearcherWorkbench: React.FC = () => {
           </div>
 
           <div className="bg-white border border-slate-200 rounded-lg p-5">
-            <h3 className="text-sm font-semibold text-[#0F2942] mb-1">
+            <h3 className="text-sm font-semibold text-[#F8FAFC] mb-1">
               High-Frequency Hydrometeorological Covariates vs. Validated GWL ({selectedStationCode})
             </h3>
             <p className="text-xs text-slate-500 mb-4">
@@ -458,16 +458,16 @@ export const ResearcherWorkbench: React.FC = () => {
             <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={dsData?.hydromet_series || []}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis dataKey="date" tick={{ fontSize: 10 }} minTickGap={22} />
                   <YAxis yAxisId="left" tick={{ fontSize: 11 }} />
                   <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 11 }} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar yAxisId="right" dataKey="rainfall_mm" name="Rainfall (mm)" fill="#60A5FA" />
-                  <Line yAxisId="left" type="monotone" dataKey="temperature_c" name="Temperature (°C)" stroke="#DC2626" dot={false} />
-                  <Line yAxisId="left" type="monotone" dataKey="evapotranspiration_mm" name="ET (mm)" stroke="#D97706" dot={false} />
-                  <Line yAxisId="left" type="monotone" dataKey="validated_depth_m" name="Valid Depth (m_bgl)" stroke="#0F2942" strokeWidth={2} dot={false} />
+                  <Bar yAxisId="right" dataKey="rainfall_mm" name="Rainfall (mm)" fill="#38BDF8" />
+                  <Line yAxisId="left" type="monotone" dataKey="temperature_c" name="Temperature (°C)" stroke="#F472B6" dot={false} />
+                  <Line yAxisId="left" type="monotone" dataKey="evapotranspiration_mm" name="ET (mm)" stroke="#FBBF24" dot={false} />
+                  <Line yAxisId="left" type="monotone" dataKey="validated_depth_m" name="Valid Depth (m_bgl)" stroke="#34D399" strokeWidth={2} dot={false} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
@@ -480,7 +480,7 @@ export const ResearcherWorkbench: React.FC = () => {
         <div className="space-y-4">
           <div className="bg-white border border-slate-200 rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-semibold text-[#0F2942] flex items-center gap-1">
+              <span className="font-semibold text-[#F8FAFC] flex items-center gap-1">
                 <Database className="h-3.5 w-3.5 text-teal-700" /> Persisted Archive ({qcSummary.total_persisted_readings ?? 0} rows):
               </span>
               {Object.entries(qcSummary.status_counts || {}).map(([st, cnt]) => (
@@ -508,7 +508,7 @@ export const ResearcherWorkbench: React.FC = () => {
           </div>
 
           <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-            <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between text-xs font-semibold text-[#0F2942]">
+            <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between text-xs font-semibold text-[#F8FAFC]">
               <span className="flex items-center gap-1.5">
                 <FlaskConical className="h-3.5 w-3.5 text-teal-700" /> Raw Sensor Telemetry vs. Causal QC Flags ({selectedStationCode})
               </span>
@@ -539,7 +539,7 @@ export const ResearcherWorkbench: React.FC = () => {
                         {r.original_value ?? 'NULL'} <span className="text-slate-500">({r.original_unit})</span>
                       </td>
                       <td className="px-3 py-1.5 tabular-nums">{r.raw_value_m_bgl ?? 'NULL'}</td>
-                      <td className="px-3 py-1.5 tabular-nums font-semibold text-[#0F2942]">{r.validated_value_m_bgl ?? 'EXCLUDED'}</td>
+                      <td className="px-3 py-1.5 tabular-nums font-semibold text-[#F8FAFC]">{r.validated_value_m_bgl ?? 'EXCLUDED'}</td>
                       <td className="px-3 py-1.5">
                         <span
                           className={`px-1.5 py-0.5 rounded font-semibold ${

@@ -42,7 +42,7 @@ export const SensorQcCentrePage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold text-[#0F2942]">{tr('qcTitle', uiLang)}</h1>
+          <h1 className="text-lg font-semibold text-[#F8FAFC]">{tr('qcTitle', uiLang)}</h1>
           <p className="text-xs text-slate-600">
             {tr('qcSub', uiLang)}
           </p>
@@ -51,9 +51,9 @@ export const SensorQcCentrePage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="aqua-pop-card gsap-pop gsap-hover-pop p-4 border-t-2 border-t-[#0F2942]">
+        <div className="aqua-pop-card gsap-pop gsap-hover-pop p-4 border-t-2 border-t-[#38BDF8]">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Sensor Score</div>
-          <div className="text-2xl font-bold text-[#0F2942] mt-1.5 tabular-nums">
+          <div className="text-2xl font-bold text-[#F8FAFC] mt-1.5 tabular-nums">
             <AnimatedNumber value={health.overall_score} suffix="/100" />
           </div>
           <div className="text-[11px] text-teal-700 font-semibold mt-1">{formatSensorHealth(health.status)}</div>
@@ -72,9 +72,9 @@ export const SensorQcCentrePage: React.FC = () => {
           </div>
           <div className="text-[11px] text-slate-500 mt-1">Quarantined prior to ML</div>
         </div>
-        <div className="aqua-pop-card gsap-pop gsap-hover-pop p-4 border-t-2 border-t-[#0F2942]">
+        <div className="aqua-pop-card gsap-pop gsap-hover-pop p-4 border-t-2 border-t-[#38BDF8]">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">RTU Battery / Signal</div>
-          <div className="text-xl font-bold text-[#0F2942] mt-1.5 tabular-nums font-mono">
+          <div className="text-xl font-bold text-[#F8FAFC] mt-1.5 tabular-nums font-mono">
             {health.battery_voltage ?? '—'}V / {health.signal_csq ?? '—'} CSQ
           </div>
           <div className="text-[11px] text-slate-500 mt-1">Hardware telemetry health</div>
@@ -82,25 +82,25 @@ export const SensorQcCentrePage: React.FC = () => {
       </div>
 
       <div className="bg-white border border-slate-200 rounded-lg p-5">
-        <h2 className="text-sm font-semibold text-[#0F2942] mb-1">Raw vs. Cleaned Water Level</h2>
+        <h2 className="text-sm font-semibold text-[#F8FAFC] mb-1">Raw vs. Cleaned Water Level</h2>
         <p className="text-xs text-slate-500 mb-4">Red dashed spikes are removed; only the clean teal line is used for alerts and forecasts.</p>
         <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={series}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
               <XAxis dataKey="time" tick={{ fontSize: 10 }} minTickGap={24} />
               <YAxis reversed domain={['auto', 'auto']} tick={{ fontSize: 11 }} />
               <Tooltip />
               <Legend wrapperStyle={{ fontSize: 12 }} />
-              <Line type="monotone" dataKey="raw" name="Raw Input (m_bgl)" stroke="#DC2626" strokeDasharray="3 3" dot={false} />
-              <Line type="monotone" dataKey="validated" name="Validated Clean Series (m_bgl)" stroke="#0D9488" strokeWidth={2} dot={false} connectNulls={false} />
+              <Line type="monotone" dataKey="raw" name="Raw Input (m_bgl)" stroke="#F472B6" strokeDasharray="3 3" dot={false} />
+              <Line type="monotone" dataKey="validated" name="Validated Clean Series (m_bgl)" stroke="#34D399" strokeWidth={2} dot={false} connectNulls={false} />
             </LineChart>
           </ResponsiveContainer>
         </div>
       </div>
 
       <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 font-semibold text-sm text-[#0F2942]">Detected Faults &amp; Gaps Log</div>
+        <div className="px-4 py-3 border-b border-slate-200 font-semibold text-sm text-[#F8FAFC]">Detected Faults &amp; Gaps Log</div>
         <div className="overflow-x-auto max-h-72">
           <table className="w-full text-xs text-left">
             <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
@@ -158,7 +158,7 @@ export const FaultVsDepletionPage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold text-[#0F2942]">{tr('faultDropTitle', uiLang)}</h1>
+          <h1 className="text-lg font-semibold text-[#F8FAFC]">{tr('faultDropTitle', uiLang)}</h1>
           <p className="text-xs text-slate-600">
             {tr('faultDropSub', uiLang)}
           </p>
@@ -177,7 +177,7 @@ export const FaultVsDepletionPage: React.FC = () => {
         ].map((item) => (
           <div key={item.k} className="bg-white border border-slate-200 rounded-lg p-3.5">
             <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-wide">{item.k}</div>
-            <div className="text-sm font-semibold text-[#0F2942] mt-1">{item.v}</div>
+            <div className="text-sm font-semibold text-[#F8FAFC] mt-1">{item.v}</div>
           </div>
         ))}
       </div>
@@ -204,7 +204,7 @@ export const FaultVsDepletionPage: React.FC = () => {
       </div>
 
       <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-[#0F2942]">
+        <div className="px-4 py-3 border-b border-slate-200 text-sm font-semibold text-[#F8FAFC]">
           Reading-Level Scores ({selectedStationCode})
         </div>
         <div className="overflow-x-auto max-h-80">

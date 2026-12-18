@@ -29,7 +29,7 @@ export const StationSelectorBar: React.FC = () => {
       <select
         value={selectedStationCode}
         onChange={(e) => setSelectedStationCode(e.target.value)}
-        className="px-3 py-1.5 border border-slate-300 rounded bg-white font-medium text-[#0F2942]"
+        className="px-3 py-1.5 border border-slate-300 rounded bg-white font-medium text-[#F8FAFC]"
       >
         {stations.map((s) => (
           <option key={s.station_code} value={s.station_code}>
@@ -83,7 +83,7 @@ export const DwlrMonitoringPage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold text-[#0F2942]">{tr('monitoringTitle', uiLang)}</h1>
+          <h1 className="text-lg font-semibold text-[#F8FAFC]">{tr('monitoringTitle', uiLang)}</h1>
           <p className="text-xs text-slate-600">{tr('monitoringSub', uiLang)}</p>
         </div>
         <StationSelectorBar />
@@ -93,7 +93,7 @@ export const DwlrMonitoringPage: React.FC = () => {
       <div className="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold text-[#0F2942]">Upload Station CSV</h2>
+            <h2 className="text-sm font-semibold text-[#F8FAFC]">Upload Station CSV</h2>
             <p className="text-xs text-slate-500">
               Upload a 6-hourly sensor CSV to filter faults, update forecasts, and check risk.
             </p>
@@ -108,7 +108,7 @@ export const DwlrMonitoringPage: React.FC = () => {
             <button
               disabled={!csvFile || csvMutation.isPending || !user}
               onClick={() => csvFile && csvMutation.mutate(csvFile)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0F2942] text-white text-xs font-medium disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0284C7] text-white text-xs font-medium disabled:opacity-50"
             >
               <UploadCloud className="h-3.5 w-3.5" />
               {csvMutation.isPending ? 'Processing...' : 'Ingest & Evaluate'}
@@ -146,7 +146,7 @@ export const DwlrMonitoringPage: React.FC = () => {
       {/* Readings Table */}
       <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
         <div className="px-4 py-2.5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="font-semibold text-[#0F2942]">
+          <div className="font-semibold text-[#F8FAFC]">
             {selectedStationCode} Telemetry ({allReadings.length} shown ·{' '}
             <span className={faultReadings.length > 0 ? 'text-red-700' : 'text-teal-700'}>
               {faultReadings.length} Quarantined Faults
@@ -156,7 +156,7 @@ export const DwlrMonitoringPage: React.FC = () => {
           <div className="inline-flex rounded border border-slate-300 bg-white p-0.5 text-[11px]">
             <button
               onClick={() => setTableFilter('all')}
-              className={`px-2.5 py-0.5 rounded font-medium ${tableFilter === 'all' ? 'bg-[#0F2942] text-white' : 'text-slate-600'}`}
+              className={`px-2.5 py-0.5 rounded font-medium ${tableFilter === 'all' ? 'bg-[#0284C7] text-white' : 'text-slate-600'}`}
             >
               All Readings ({allReadings.length})
             </button>
@@ -240,7 +240,7 @@ export const AquiferDigitalTwinPage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold text-[#0F2942]">{tr('twinTitle', uiLang)}</h1>
+          <h1 className="text-lg font-semibold text-[#F8FAFC]">{tr('twinTitle', uiLang)}</h1>
           <p className="text-xs text-slate-600">
             {tr('twinSub', uiLang)}
           </p>
@@ -256,12 +256,12 @@ export const AquiferDigitalTwinPage: React.FC = () => {
           <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
             <div className="bg-white border border-slate-200 rounded-lg p-3.5">
               <div className="text-[11px] text-slate-500">Aquifer Lithology</div>
-              <div className="text-sm font-semibold text-[#0F2942] mt-0.5">{st.aquifer_type}</div>
+              <div className="text-sm font-semibold text-[#F8FAFC] mt-0.5">{st.aquifer_type}</div>
               <div className="text-[11px] text-slate-500">Sy = {st.specific_yield} · Well {st.well_depth_m}m</div>
             </div>
             <div className="bg-white border border-slate-200 rounded-lg p-3.5">
               <div className="text-[11px] text-slate-500">Replay Snapshot Depth</div>
-              <div className="text-sm font-semibold text-[#0F2942] mt-0.5 tabular-nums">
+              <div className="text-sm font-semibold text-[#F8FAFC] mt-0.5 tabular-nums">
                 {currentPoint?.validated_value_m_bgl ?? currentPoint?.raw_value_m_bgl ?? '—'} m_bgl
               </div>
               <div className="text-[11px] text-slate-500">{currentPoint?.timestamp?.slice(0, 16).replace('T', ' ')}</div>
@@ -273,12 +273,12 @@ export const AquiferDigitalTwinPage: React.FC = () => {
             </div>
             <div className="bg-white border border-slate-200 rounded-lg p-3.5">
               <div className="text-[11px] text-slate-500">Trend &amp; Risk</div>
-              <div className="text-sm font-semibold text-[#0F2942] mt-0.5">{risk.depletion_risk_level}</div>
+              <div className="text-sm font-semibold text-[#F8FAFC] mt-0.5">{risk.depletion_risk_level}</div>
               <div className="text-[11px] text-slate-500">{formatTrend(risk.groundwater_trend)}</div>
             </div>
             <div className="bg-white border border-slate-200 rounded-lg p-3.5">
               <div className="text-[11px] text-slate-500">7d / 1m / 6m Forecast</div>
-              <div className="text-xs font-semibold text-[#0F2942] mt-1 tabular-nums">
+              <div className="text-xs font-semibold text-[#F8FAFC] mt-1 tabular-nums">
                 {twin.forecasts?.['7d']?.predicted_end_depth_m ?? '—'}m / {twin.forecasts?.['1m']?.predicted_end_depth_m ?? '—'}m /{' '}
                 {twin.forecasts?.['6m']?.predicted_end_depth_m ?? '—'}m
               </div>
@@ -289,7 +289,7 @@ export const AquiferDigitalTwinPage: React.FC = () => {
           {series.length > 0 && (
             <div className="bg-white border border-slate-200 rounded-lg p-4 space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-[#0F2942]">Historical Time Slider</span>
+                <span className="font-semibold text-[#F8FAFC]">Historical Time Slider</span>
                 <span className="text-slate-600 tabular-nums">
                   Step {effectiveIdx + 1} / {series.length} · {currentPoint?.timestamp?.slice(0, 19).replace('T', ' ')} · Status:{' '}
                   <strong>{currentPoint?.qc_status}</strong>
@@ -301,14 +301,14 @@ export const AquiferDigitalTwinPage: React.FC = () => {
                 max={Math.max(0, series.length - 1)}
                 value={effectiveIdx}
                 onChange={(e) => setSliderIdx(Number(e.target.value))}
-                className="w-full accent-[#0F2942]"
+                className="w-full accent-[#38BDF8]"
               />
             </div>
           )}
 
           {/* Hydrograph (Inverted Depth Axis: shallower at top, deeper crisis at bottom!) */}
           <div className="bg-white border border-slate-200 rounded-lg p-5">
-            <h2 className="text-sm font-semibold text-[#0F2942] mb-1">
+            <h2 className="text-sm font-semibold text-[#F8FAFC] mb-1">
               Raw vs. Clean Water Table Depth
             </h2>
             <p className="text-xs text-slate-500 mb-4">
@@ -317,15 +317,15 @@ export const AquiferDigitalTwinPage: React.FC = () => {
             <div className="h-80">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={slicedSeries}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis dataKey="time" tick={{ fontSize: 10 }} minTickGap={25} />
                   <YAxis reversed domain={['auto', 'auto']} tick={{ fontSize: 11 }} label={{ value: 'Depth (m bgl)', angle: -90, position: 'insideLeft', fontSize: 11 }} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <ReferenceLine y={st.thresholds.warning} stroke="#D97706" strokeDasharray="4 4" label={{ value: `Warning ${st.thresholds.warning}m`, fontSize: 10, fill: '#D97706' }} />
-                  <ReferenceLine y={st.thresholds.critical} stroke="#DC2626" strokeDasharray="4 4" label={{ value: `Critical ${st.thresholds.critical}m`, fontSize: 10, fill: '#DC2626' }} />
+                  <ReferenceLine y={st.thresholds.warning} stroke="#FBBF24" strokeDasharray="4 4" label={{ value: `Warning ${st.thresholds.warning}m`, fontSize: 10, fill: '#FBBF24' }} />
+                  <ReferenceLine y={st.thresholds.critical} stroke="#EF4444" strokeDasharray="4 4" label={{ value: `Critical ${st.thresholds.critical}m`, fontSize: 10, fill: '#EF4444' }} />
                   <Line type="monotone" dataKey="raw" name="Raw Telemetry" stroke="#94A3B8" strokeDasharray="2 2" dot={false} />
-                  <Line type="monotone" dataKey="validated" name="QC-Validated Aquifer Level" stroke="#0F2942" strokeWidth={2} dot={false} connectNulls={false} />
+                  <Line type="monotone" dataKey="validated" name="QC-Validated Aquifer Level" stroke="#38BDF8" strokeWidth={2} dot={false} connectNulls={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>

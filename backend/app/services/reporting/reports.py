@@ -33,10 +33,10 @@ from app.models.domain import (
 
 def _header_styles():
     styles = getSampleStyleSheet()
-    title_st = ParagraphStyle("AquaTitle", parent=styles["Heading1"], fontSize=15, textColor=colors.HexColor("#0F2942"), spaceAfter=4)
+    title_st = ParagraphStyle("AquaTitle", parent=styles["Heading1"], fontSize=15, textColor=colors.HexColor("#0F172A"), spaceAfter=4)
     sub_st = ParagraphStyle("AquaSub", parent=styles["Normal"], fontSize=8.5, textColor=colors.HexColor("#475569"), spaceAfter=10)
-    h2_st = ParagraphStyle("AquaH2", parent=styles["Heading2"], fontSize=11, textColor=colors.HexColor("#0F2942"), spaceBefore=8, spaceAfter=4)
-    body_st = ParagraphStyle("AquaBody", parent=styles["Normal"], fontSize=9, leading=13, textColor=colors.HexColor("#1E293B"))
+    h2_st = ParagraphStyle("AquaH2", parent=styles["Heading2"], fontSize=11, textColor=colors.HexColor("#1E293B"), spaceBefore=8, spaceAfter=4)
+    body_st = ParagraphStyle("AquaBody", parent=styles["Normal"], fontSize=9, leading=13, textColor=colors.HexColor("#0F172A"))
     return title_st, sub_st, h2_st, body_st
 
 
@@ -44,12 +44,12 @@ def _styled_table(rows: List[List[str]], col_widths=None) -> Table:
     tbl = Table(rows, colWidths=col_widths, repeatRows=1)
     tbl.setStyle(
         TableStyle([
-            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0F2942")),
-            ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0F172A")),
+            ("TEXTCOLOR", (0, 0), (-1, 0), colors.HexColor("#38BDF8")),
             ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
             ("FONTSIZE", (0, 0), (-1, -1), 8),
             ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#CBD5E1")),
-            ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#F8FAFC")]),
+            ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#F1F5F9")]),
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("LEFTPADDING", (0, 0), (-1, -1), 5),
             ("RIGHTPADDING", (0, 0), (-1, -1), 5),

@@ -1,7 +1,8 @@
-export type RoleName = 'policymaker' | 'researcher' | 'water_manager' | 'field_officer';
+export type RoleName = 'policymaker' | 'researcher' | 'water_manager' | 'field_officer' | 'drought_detection';
 
 export type NavPageId =
   | 'overview'
+  | 'drought-detection'
   | 'gis'
   | 'monitoring'
   | 'sensor-qc'

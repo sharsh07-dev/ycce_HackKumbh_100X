@@ -275,7 +275,12 @@ def register_account(payload: RegisterRequest, request: Request, db: Session = D
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Policymaker accounts require administrator provisioning under System Administration.",
         )
-    if req_role not in {RoleName.RESEARCHER.value, RoleName.WATER_MANAGER.value, RoleName.FIELD_OFFICER.value}:
+    if req_role not in {
+        RoleName.RESEARCHER.value,
+        RoleName.WATER_MANAGER.value,
+        RoleName.FIELD_OFFICER.value,
+        RoleName.DROUGHT_DETECTION.value,
+    }:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=f"Unsupported role '{payload.role}'")
 
     try:

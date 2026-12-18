@@ -1,0 +1,38 @@
+# Virtual environments
+menv/
+venv/
+.env
+
+# Python cache & compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Raw and processed data
+data/raw/*
+data/processed/*
+
+# Model files (excluded intentionally)
+models/*
+
+# Logs and temp files
+*.log
+*.tmp
+
+# Streamlit cache
+.streamlit/
+*.pickle
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.shp
+*.dbf
+*.html
+*.pdf

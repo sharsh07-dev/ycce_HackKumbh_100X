@@ -20,7 +20,8 @@ import {
   MultilingualAlertsPage,
   ReportsPage,
 } from './features/field-operations/FieldMultilingualReportsPages';
-import { AdministrationPage, EvaluationLabPage } from './features/evaluation/EvaluationAndAdminPages';
+import { EvaluationLabPage, AdministrationPage } from './features/evaluation/EvaluationAndAdminPages';
+import { DroughtDetectionPage } from './features/drought/DroughtDetectionPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -98,6 +99,8 @@ const ActiveView: React.FC = () => {
   switch (activePage) {
     case 'overview':
       return <OverviewPage />;
+    case 'drought-detection':
+      return <DroughtDetectionPage />;
     case 'gis':
       return <NagpurGisMap />;
     case 'monitoring':

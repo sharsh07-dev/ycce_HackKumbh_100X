@@ -32,6 +32,11 @@ ROLES_SEED = [
         "description": "Ground-level officer executing assigned crisis tickets, submitting GPS-tagged field inspections and photo evidence.",
         "permissions": ["tickets:read_assigned", "field_report:submit", "notifications:acknowledge", "gis:read"],
     },
+    {
+        "name": RoleName.DROUGHT_DETECTION.value,
+        "description": "Multi-source meteorological & satellite drought detection analyst (CHIRPS, MODIS NDVI, GLDAS Soil Moisture, XGBoost/RF/LSTM).",
+        "permissions": ["overview:read", "gis:read", "drought:analyze", "drought:predict", "forecast:compare", "reports:export"],
+    },
 ]
 
 USERS_SEED = [
@@ -40,6 +45,7 @@ USERS_SEED = [
     ("manager", "manager@aquasentinel.gov.in", "Rajesh Patwardhan (Water Resources Manager)", RoleName.WATER_MANAGER.value, "Nagpur", "mr", "AquaSentinel@2026"),
     ("officer", "officer@aquasentinel.gov.in", "Suresh Wankhede (Field Inspection Officer - Hingna)", RoleName.FIELD_OFFICER.value, "Nagpur", "mr", "AquaSentinel@2026"),
     ("officer_katol", "katol.officer@aquasentinel.gov.in", "Meera Meshram (Field Officer - Katol/Saoner)", RoleName.FIELD_OFFICER.value, "Nagpur", "hi", "AquaSentinel@2026"),
+    ("drought", "drought@aquasentinel.gov.in", "Dr. Rohan Deshpande (Drought & Climate Analyst)", RoleName.DROUGHT_DETECTION.value, "Nagpur", "en", "AquaSentinel@2026"),
 ]
 
 AQUIFERS_SEED = [

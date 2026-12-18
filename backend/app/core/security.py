@@ -29,6 +29,7 @@ class RoleName(str, Enum):
     RESEARCHER = "researcher"
     WATER_MANAGER = "water_manager"
     FIELD_OFFICER = "field_officer"
+    DROUGHT_DETECTION = "drought_detection"
 
 
 def hash_password(password: str) -> str:

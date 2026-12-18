@@ -272,26 +272,26 @@ export const FirebaseLiveMonitor: React.FC = () => {
           ref={fakeToastRef}
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 max-w-md w-full bg-white border border-amber-300 border-l-4 border-l-amber-500 rounded-xl shadow-[0_18px_40px_-12px_rgba(217,119,6,0.28)] p-4 text-slate-900"
+          className="fixed bottom-5 right-5 z-50 max-w-md w-full bg-[#0F172A]/95 backdrop-blur-xl border border-[#FBBF24]/40 border-l-4 border-l-[#FBBF24] rounded-xl shadow-[0_18px_40px_-12px_rgba(0,0,0,0.6)] p-4 text-[#E2E8F0]"
         >
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 shrink-0">
+            <div className="p-2 rounded-lg bg-[#FBBF24]/15 border border-[#FBBF24]/30 text-[#FBBF24] shrink-0">
               <ShieldAlert className="h-5 w-5" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#FBBF24]">
                   Fake Spike Detected · Sensor Fault Filtered
                 </span>
                 <button
                   onClick={() => setFakeSpikeBannerOpen(false)}
-                  className="text-slate-400 hover:text-slate-700 p-0.5 rounded"
+                  className="text-[#94A3B8] hover:text-[#F8FAFC] p-0.5 rounded"
                   aria-label="Dismiss fake spike alert"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <p className="text-sm font-semibold mt-1 text-[#0F2942]">
+              <p className="text-sm font-semibold mt-1 text-[#F8FAFC]">
                 Station {signal.station_code}: Isolated spike ({signal.water_level_depth_m} m_bgl) quarantined
               </p>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
@@ -319,27 +319,27 @@ export const FirebaseLiveMonitor: React.FC = () => {
           ref={normalToastRef}
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 max-w-md w-full bg-white border border-emerald-200 border-l-4 border-l-teal-600 rounded-xl shadow-[0_16px_36px_-12px_rgba(13,148,136,0.24)] p-4 text-slate-900"
+          className="fixed bottom-5 right-5 z-50 max-w-md w-full bg-[#0F172A]/95 backdrop-blur-xl border border-[#34D399]/35 border-l-4 border-l-[#34D399] rounded-xl shadow-[0_16px_36px_-12px_rgba(0,0,0,0.6)] p-4 text-[#E2E8F0]"
         >
           <div className="flex items-start gap-3">
-            <div className="p-1.5 rounded-lg bg-teal-50 border border-teal-200 text-teal-700 shrink-0">
+            <div className="p-1.5 rounded-lg bg-[#34D399]/15 border border-[#34D399]/35 text-[#34D399] shrink-0">
               <CheckCircle2 className="h-4 w-4" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#34D399]">
                   Normal Mode Active
                 </span>
                 <button
                   onClick={() => setNormalToastOpen(false)}
-                  className="text-slate-400 hover:text-slate-700 rounded p-0.5"
+                  className="text-[#94A3B8] hover:text-[#F8FAFC] rounded p-0.5"
                   aria-label="Close normal notice"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                Station <strong className="text-[#0F2942]">{signal.station_code}</strong> telemetry normalized (
+              <p className="text-xs text-[#CBD5E1] mt-1 leading-relaxed">
+                Station <strong className="text-[#38BDF8]">{signal.station_code}</strong> telemetry normalized (
                 <span className="font-mono tabular-nums">{signal.water_level_depth_m} m_bgl</span> ·{' '}
                 <span className="font-mono tabular-nums">{signal.discharge_lps} L/s</span>). Alarms cleared.
               </p>
@@ -359,9 +359,9 @@ export const FirebaseLiveMonitor: React.FC = () => {
         >
           <div
             ref={modalCardRef}
-            className="max-w-lg w-full bg-white rounded-2xl border border-red-200 shadow-[0_28px_70px_-14px_rgba(220,38,38,0.38)] overflow-hidden"
+            className="max-w-lg w-full bg-[#0F172A]/95 backdrop-blur-xl rounded-2xl border border-[#EF4444]/40 shadow-[0_28px_70px_-14px_rgba(239,68,68,0.35)] overflow-hidden text-[#E2E8F0]"
           >
-            <div className="bg-red-600 px-5 py-4 text-white flex items-center justify-between">
+            <div className="bg-[#DC2626] px-5 py-4 text-[#F8FAFC] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-xl bg-white/15">
                   <AlertOctagon className="h-6 w-6 text-white" />
@@ -406,32 +406,32 @@ export const FirebaseLiveMonitor: React.FC = () => {
                 </div>
               )}
 
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm text-[#CBD5E1] leading-relaxed">
                 Confirmed genuine rapid groundwater depletion reported on{' '}
-                <strong className="text-[#0F2942]">{signal.station_code}</strong>. Immediate operational triage and
+                <strong className="text-[#38BDF8]">{signal.station_code}</strong>. Immediate operational triage and
                 field verification required.
               </p>
 
               <div
                 ref={modalMetricRef}
-                className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-slate-50/90 border border-slate-200/80 rounded-xl p-3"
+                className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-[#1E293B]/65 border border-white/10 rounded-xl p-3"
               >
-                <div className="bg-white rounded-lg p-2.5 border border-slate-200/60">
-                  <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Station</div>
-                  <div className="text-sm font-bold text-[#0F2942] mt-0.5 font-mono">{signal.station_code}</div>
+                <div className="bg-[#0F172A]/75 rounded-lg p-2.5 border border-white/10">
+                  <div className="text-[10px] font-semibold uppercase tracking-wide text-[#94A3B8]">Station</div>
+                  <div className="text-sm font-bold text-[#38BDF8] mt-0.5 font-mono">{signal.station_code}</div>
                 </div>
-                <div className="bg-white rounded-lg p-2.5 border border-red-100">
-                  <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Water Depth</div>
-                  <div className="text-sm font-bold text-red-700 mt-0.5 tabular-nums">
+                <div className="bg-[#0F172A]/75 rounded-lg p-2.5 border border-[#EF4444]/35">
+                  <div className="text-[10px] font-semibold uppercase tracking-wide text-[#94A3B8]">Water Depth</div>
+                  <div className="text-sm font-bold text-[#FCA5A5] mt-0.5 tabular-nums">
                     {signal.water_level_depth_m} m_bgl
                   </div>
                 </div>
-                <div className="bg-white rounded-lg p-2.5 border border-slate-200/60">
-                  <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Discharge</div>
-                  <div className="text-sm font-bold text-slate-900 mt-0.5 tabular-nums">{signal.discharge_lps} L/s</div>
+                <div className="bg-[#0F172A]/75 rounded-lg p-2.5 border border-white/10">
+                  <div className="text-[10px] font-semibold uppercase tracking-wide text-[#94A3B8]">Discharge</div>
+                  <div className="text-sm font-bold text-[#F8FAFC] mt-0.5 tabular-nums">{signal.discharge_lps} L/s</div>
                 </div>
-                <div className="bg-white rounded-lg p-2.5 border border-red-100">
-                  <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Alarm</div>
+                <div className="bg-[#0F172A]/75 rounded-lg p-2.5 border border-[#EF4444]/35">
+                  <div className="text-[10px] font-semibold uppercase tracking-wide text-[#94A3B8]">Alarm</div>
                   <div className="text-sm font-bold text-red-600 mt-0.5 flex items-center gap-1.5">
                     {alarmActive && !alarmMuted ? (
                       <>
@@ -466,7 +466,7 @@ export const FirebaseLiveMonitor: React.FC = () => {
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <button
                   onClick={handleAcknowledgeSilence}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0F2942] text-white text-xs font-semibold hover:bg-[#163A5F] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#38BDF8] text-[#0F172A] text-xs font-bold hover:opacity-90 transition-opacity"
                 >
                   <BellOff className="h-3.5 w-3.5" />
                   Acknowledge &amp; Silence Alarm
@@ -474,7 +474,7 @@ export const FirebaseLiveMonitor: React.FC = () => {
                 <button
                   onClick={handleRunBackendPipeline}
                   disabled={ingestPending}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-700 disabled:opacity-60 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#DC2626] text-[#F8FAFC] text-xs font-semibold hover:bg-[#B91C1C] disabled:opacity-60 transition-colors"
                 >
                   <Zap className="h-3.5 w-3.5" />
                   {ingestPending ? 'Running 60s QC + Dispatch...' : 'Run 60s QC & Dispatch Ticket'}

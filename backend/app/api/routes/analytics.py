@@ -22,6 +22,7 @@ from app.models.domain import (
 )
 from app.services.decision_support.policymaker_brief import build_policymaker_decision_brief
 from app.services.decision_support.water_manager_ops import build_water_manager_workspace
+from app.services.drought.drought_engine import get_drought_overview, predict_drought_scenario
 from app.services.evaluation.replay_engine import SCENARIO_DEFINITIONS, run_replay_evaluation
 from app.services.forecasting.forecaster import load_model_bundle, refresh_station_forecasts
 from app.services.hydrology.analytics import compute_station_hydrology
@@ -363,3 +364,41 @@ def download_station_pdf(station_code: str, db: Session = Depends(get_db)):
         media_type="application/pdf",
         headers={"Content-Disposition": f"attachment; filename={station_code}_dossier.pdf"},
     )
+
+
+class DroughtPredictRequest(BaseModel):
+    district: str = "Nagpur"
+    rainfall_mm: float = Field(default=65.0, ge=0.0, le=1500.0)
+    soil_moisture_0_10: float = Field(default=0.22, ge=0.02, le=0.6)
+    ndvi: float = Field(default=0.31, ge=-0.2, le=1.0)
+    mean_temp_c: float = Field(default=34.0, ge=10.0, le=52.0)
+    et_mean_mm: float = Field(default=9.5, ge=0.0, le=40.0)
+    month: int = Field(default=6, ge=1, le=12)
+
+
+@router.get("/drought/overview")
+def drought_detection_overview(
+    district: str = Query(default="All Districts"),
+    start_year: Optional[int] = Query(default=None),
+    end_year: Optional[int] = Query(default=None),
+):
+    try:
+        return get_drought_overview(district=district, start_year=start_year, end_year=end_year)
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+
+@router.post("/drought/predict")
+def drought_detection_predict(payload: DroughtPredictRequest):
+    try:
+        return predict_drought_scenario(
+            district=payload.district,
+            rainfall_mm=payload.rainfall_mm,
+            soil_moisture_0_10=payload.soil_moisture_0_10,
+            ndvi=payload.ndvi,
+            mean_temp_c=payload.mean_temp_c,
+            et_mean_mm=payload.et_mean_mm,
+            month=payload.month,
+        )
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e))

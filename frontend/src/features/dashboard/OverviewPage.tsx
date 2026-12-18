@@ -38,7 +38,7 @@ export const OverviewPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-lg font-semibold text-[#0F2942]">
+          <h1 className="text-lg font-semibold text-[#F8FAFC]">
             {tr('overviewTitle', uiLang)}
           </h1>
           <p className="text-xs text-slate-600">
@@ -51,7 +51,7 @@ export const OverviewPage: React.FC = () => {
             <button
               onClick={() => setViewMode('policymaker')}
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded font-medium transition-colors ${
-                viewMode === 'policymaker' ? 'bg-[#0F2942] text-white' : 'text-slate-600 hover:text-slate-900'
+                viewMode === 'policymaker' ? 'bg-[#0284C7] text-white' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <Landmark className="h-3.5 w-3.5" />
@@ -60,7 +60,7 @@ export const OverviewPage: React.FC = () => {
             <button
               onClick={() => setViewMode('operational')}
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded font-medium transition-colors ${
-                viewMode === 'operational' ? 'bg-[#0F2942] text-white' : 'text-slate-600 hover:text-slate-900'
+                viewMode === 'operational' ? 'bg-[#0284C7] text-white' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
@@ -87,9 +87,9 @@ export const OverviewPage: React.FC = () => {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-        <div className="aqua-pop-card gsap-pop gsap-hover-pop p-4 border-t-2 border-t-[#0F2942]">
+        <div className="aqua-pop-card gsap-pop gsap-hover-pop p-4 border-t-2 border-t-[#38BDF8]">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Stations</div>
-          <div className="text-2xl font-bold text-[#0F2942] mt-1.5 tabular-nums">
+          <div className="text-2xl font-bold text-[#F8FAFC] mt-1.5 tabular-nums">
             <AnimatedNumber value={overview?.total_stations} />
           </div>
           <div className="text-[11px] text-slate-500 mt-1">6-hour monitoring</div>
@@ -117,9 +117,9 @@ export const OverviewPage: React.FC = () => {
             {overview?.critical_emergency_stations ?? 0} high-risk stations
           </div>
         </div>
-        <div className="aqua-pop-card gsap-pop gsap-hover-pop p-4 border-t-2 border-t-[#0F2942]">
+        <div className="aqua-pop-card gsap-pop gsap-hover-pop p-4 border-t-2 border-t-[#38BDF8]">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Field Tickets</div>
-          <div className="text-2xl font-bold text-[#0F2942] mt-1.5 tabular-nums">
+          <div className="text-2xl font-bold text-[#F8FAFC] mt-1.5 tabular-nums">
             <AnimatedNumber value={overview?.open_tickets ?? 0} /> Open /{' '}
             <AnimatedNumber value={overview?.closed_tickets ?? 0} /> Closed
           </div>
@@ -130,16 +130,16 @@ export const OverviewPage: React.FC = () => {
       {/* Charts + Active Crisis Feed */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white border border-slate-200 rounded-lg p-5">
-          <h2 className="text-sm font-semibold text-[#0F2942] mb-1">Station Risk Summary</h2>
+          <h2 className="text-sm font-semibold text-[#F8FAFC] mb-1">Station Risk Summary</h2>
           <p className="text-xs text-slate-500 mb-4">Risk levels from verified clean sensor data.</p>
           <div className="h-56">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                 <XAxis dataKey="level" tick={{ fontSize: 11 }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Bar dataKey="count" fill="#0F2942" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="count" fill="#38BDF8" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -147,7 +147,7 @@ export const OverviewPage: React.FC = () => {
 
         <div className="bg-white border border-slate-200 rounded-lg p-5 flex flex-col">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-semibold text-[#0F2942]">Priority Crisis & Sensor QC Queue</h2>
+            <h2 className="text-sm font-semibold text-[#F8FAFC]">Priority Crisis & Sensor QC Queue</h2>
             <button onClick={() => setActivePage('crisis-command')} className="text-xs text-teal-700 font-medium hover:underline">
               Open Command Centre
             </button>
@@ -156,7 +156,7 @@ export const OverviewPage: React.FC = () => {
             {(alerts || []).slice(0, 5).map((al) => (
               <div key={al.id} className="p-3 border border-slate-200 rounded bg-slate-50/70 space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#0F2942] flex items-center gap-1.5">
+                  <span className="text-xs font-semibold text-[#F8FAFC] flex items-center gap-1.5">
                     {al.alert_category === 'SENSOR_FAULT' ? (
                       <ShieldAlert className="h-3.5 w-3.5 text-amber-600" />
                     ) : (
@@ -181,7 +181,7 @@ export const OverviewPage: React.FC = () => {
       {/* Station Registry Table */}
       <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
         <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-[#0F2942]">Nagpur & Vidarbha DWLR Station Status</h2>
+          <h2 className="text-sm font-semibold text-[#F8FAFC]">Nagpur & Vidarbha DWLR Station Status</h2>
           <span className="text-xs text-slate-500">{stations.length} stations loaded</span>
         </div>
         <div className="overflow-x-auto">
@@ -207,7 +207,7 @@ export const OverviewPage: React.FC = () => {
                   }}
                   className="hover:bg-slate-50 cursor-pointer"
                 >
-                  <td className="px-4 py-2.5 font-semibold text-[#0F2942]">
+                  <td className="px-4 py-2.5 font-semibold text-[#F8FAFC]">
                     {s.station_code}
                     <div className="font-normal text-[11px] text-slate-500">{s.name}</div>
                   </td>

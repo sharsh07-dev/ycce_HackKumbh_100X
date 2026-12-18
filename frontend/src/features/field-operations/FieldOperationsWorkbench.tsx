@@ -381,7 +381,7 @@ export const FieldOperationsWorkbench: React.FC = () => {
       {/* Header + Offline Sync Status Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold text-[#0F2942]">{tr('fieldTitle', uiLang)}</h1>
+          <h1 className="text-lg font-semibold text-[#F8FAFC]">{tr('fieldTitle', uiLang)}</h1>
           <p className="text-xs text-slate-600">
             {tr('fieldSub', uiLang)}
           </p>
@@ -399,7 +399,7 @@ export const FieldOperationsWorkbench: React.FC = () => {
 
           <button
             onClick={() => setSimulateOffline((v) => !v)}
-            className="px-2.5 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-50 font-medium text-[#0F2942]"
+            className="px-2.5 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-50 font-medium text-[#F8FAFC]"
           >
             {simulateOffline ? 'Go Back Online' : 'Simulate Offline Mode'}
           </button>
@@ -437,7 +437,7 @@ export const FieldOperationsWorkbench: React.FC = () => {
             key={f.id}
             onClick={() => setTaskFilter(f.id as any)}
             className={`px-3 py-1 rounded text-xs font-medium border ${
-              taskFilter === f.id ? 'bg-[#0F2942] text-white border-[#0F2942]' : 'bg-white text-slate-600 border-slate-300'
+              taskFilter === f.id ? 'bg-[#0284C7] text-white border-[#38BDF8]' : 'bg-white text-slate-600 border-slate-300'
             }`}
           >
             {f.label}
@@ -455,13 +455,13 @@ export const FieldOperationsWorkbench: React.FC = () => {
               <div
                 key={t.id}
                 className={`bg-white rounded-lg p-4 space-y-2.5 border ${
-                  isSel ? 'border-[#0F2942] ring-1 ring-[#0F2942]' : 'border-slate-200'
+                  isSel ? 'border-[#38BDF8] ring-1 ring-[#38BDF8]' : 'border-slate-200'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-[#0F2942]">{t.ticket_code}</span>
+                      <span className="text-xs font-bold text-[#F8FAFC]">{t.ticket_code}</span>
                       {t.station_code && <span className="text-[11px] font-medium text-teal-800">{t.station_code}</span>}
                     </div>
                     <div className="text-xs text-slate-700 flex items-center gap-1 mt-0.5 font-medium">
@@ -479,7 +479,7 @@ export const FieldOperationsWorkbench: React.FC = () => {
 
                 {/* Why Inspection Was Assigned */}
                 <div className="p-2.5 bg-slate-50 border border-slate-200 rounded text-xs space-y-1">
-                  <div className="font-semibold text-[#0F2942]">
+                  <div className="font-semibold text-[#F8FAFC]">
                     Why Inspection Assigned {t.alert_category ? `(${t.alert_category})` : ''}:
                   </div>
                   {t.alert_title && <div className="text-slate-800 font-medium">{t.alert_title}</div>}
@@ -507,7 +507,7 @@ export const FieldOperationsWorkbench: React.FC = () => {
                       setLat(t.latitude.toFixed(5));
                       setLon(t.longitude.toFixed(5));
                     }}
-                    className="px-2.5 py-1 rounded bg-[#0F2942] text-white text-[11px] font-medium"
+                    className="px-2.5 py-1 rounded bg-[#0284C7] text-white text-[11px] font-medium"
                   >
                     {isSel ? 'Selected for Report' : 'Inspect & Report'}
                   </button>
@@ -647,7 +647,7 @@ export const FieldOperationsWorkbench: React.FC = () => {
         <div className="space-y-4 h-fit">
           <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-[#0F2942]">Submit Physical Field Inspection Report</h2>
+              <h2 className="text-sm font-semibold text-[#F8FAFC]">Submit Physical Field Inspection Report</h2>
               <button
                 onClick={captureBrowserGps}
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-slate-300 text-xs text-slate-700 hover:bg-slate-50"
@@ -657,7 +657,7 @@ export const FieldOperationsWorkbench: React.FC = () => {
             </div>
             <div className="text-xs text-slate-600">
               Active Task:{' '}
-              <strong className="text-[#0F2942]">
+              <strong className="text-[#F8FAFC]">
                 {selectedTicket ? `${selectedTicket.ticket_code} (${selectedTicket.station_code || selectedTicket.location_label})` : 'Select a task on the left'}
               </strong>
             </div>
@@ -712,7 +712,7 @@ export const FieldOperationsWorkbench: React.FC = () => {
 
             {/* Geo-Tagged Photo Upload / Camera */}
             <div className="p-3 border border-dashed border-slate-300 rounded bg-slate-50/70 space-y-2 text-xs">
-              <label className="flex items-center gap-2 font-medium text-[#0F2942] cursor-pointer">
+              <label className="flex items-center gap-2 font-medium text-[#F8FAFC] cursor-pointer">
                 <Camera className="h-4 w-4 text-teal-700" />
                 Capture / Attach Geo-Tagged Field Photographs
                 <input type="file" accept="image/*" capture="environment" multiple onChange={handlePhotoUpload} className="hidden" />
@@ -730,7 +730,7 @@ export const FieldOperationsWorkbench: React.FC = () => {
             <button
               disabled={!selectedTicketId || !user}
               onClick={handleSubmitReport}
-              className="w-full py-2 rounded bg-[#0F2942] text-white text-xs font-medium disabled:opacity-40"
+              className="w-full py-2 rounded bg-[#0284C7] text-white text-xs font-medium disabled:opacity-40"
             >
               {isOffline ? 'Save Report to Offline Queue' : 'Submit Geo-Tagged Inspection Report'}
             </button>
@@ -746,7 +746,7 @@ export const FieldOperationsWorkbench: React.FC = () => {
                 <button
                   disabled={isOffline || syncing}
                   onClick={syncOfflineQueue}
-                  className="px-2.5 py-1 rounded bg-[#0F2942] text-white text-[11px] disabled:opacity-40"
+                  className="px-2.5 py-1 rounded bg-[#0284C7] text-white text-[11px] disabled:opacity-40"
                 >
                   Sync Now
                 </button>

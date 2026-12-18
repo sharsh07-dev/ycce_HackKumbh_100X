@@ -11,6 +11,7 @@ export const UI_LANGUAGES: Array<{ code: UiLang; badge: string; native: string; 
 const NAV_TAB_TRANSLATIONS: Record<UiLang, Record<NavPageId, string>> = {
   en: {
     overview: 'Overview',
+    'drought-detection': 'Drought Detection',
     'crisis-command': 'Crisis Alerts',
     'forecast-studio': 'Forecasts',
     'field-operations': 'Field Ops',
@@ -29,6 +30,7 @@ const NAV_TAB_TRANSLATIONS: Record<UiLang, Record<NavPageId, string>> = {
   },
   mr: {
     overview: 'सारांश',
+    'drought-detection': 'दुष्काळ ओळख',
     'crisis-command': 'संकट सूचना',
     'forecast-studio': 'अंदाज',
     'field-operations': 'क्षेत्रीय कार्य',
@@ -47,6 +49,7 @@ const NAV_TAB_TRANSLATIONS: Record<UiLang, Record<NavPageId, string>> = {
   },
   hi: {
     overview: 'सारांश',
+    'drought-detection': 'सूखा पहचान',
     'crisis-command': 'संकट अलर्ट',
     'forecast-studio': 'पूर्वानुमान',
     'field-operations': 'फ़ील्ड कार्य',

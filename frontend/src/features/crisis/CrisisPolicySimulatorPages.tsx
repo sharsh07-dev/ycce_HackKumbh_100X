@@ -46,7 +46,7 @@ export const CrisisCommandCentrePage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold text-[#0F2942]">{tr('crisisTitle', uiLang)}</h1>
+          <h1 className="text-lg font-semibold text-[#F8FAFC]">{tr('crisisTitle', uiLang)}</h1>
           <p className="text-xs text-slate-600">
             {tr('crisisSub', uiLang)}
           </p>
@@ -56,7 +56,7 @@ export const CrisisCommandCentrePage: React.FC = () => {
           <button
             onClick={() => setMode('manager')}
             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded font-medium ${
-              mode === 'manager' ? 'bg-[#0F2942] text-white' : 'text-slate-600 hover:text-slate-900'
+              mode === 'manager' ? 'bg-[#0284C7] text-white' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <ShieldAlert className="h-3.5 w-3.5" />
@@ -65,7 +65,7 @@ export const CrisisCommandCentrePage: React.FC = () => {
           <button
             onClick={() => setMode('feed')}
             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded font-medium ${
-              mode === 'feed' ? 'bg-[#0F2942] text-white' : 'text-slate-600 hover:text-slate-900'
+              mode === 'feed' ? 'bg-[#0284C7] text-white' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <AlertTriangle className="h-3.5 w-3.5" />
@@ -101,7 +101,7 @@ export const CrisisCommandCentrePage: React.FC = () => {
                   <span className="text-[11px] font-semibold text-slate-500">{al.alert_category}</span>
                   <span className="text-[11px] px-2 py-0.5 rounded bg-slate-100 border border-slate-200">{al.status}</span>
                 </div>
-                <h2 className="text-base font-semibold text-[#0F2942] mt-1">{al.title}</h2>
+                <h2 className="text-base font-semibold text-[#F8FAFC] mt-1">{al.title}</h2>
                 <div className="text-xs text-slate-500">
                   Role: {al.responsible_role} · Timeline: {al.expected_timeline} · Triggered: {al.triggered_at.slice(0, 19).replace('T', ' ')}
                 </div>
@@ -111,7 +111,7 @@ export const CrisisCommandCentrePage: React.FC = () => {
                 <button
                   disabled={!user || approveMut.isPending}
                   onClick={() => approveMut.mutate(al.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0F2942] text-white text-xs font-medium disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0284C7] text-white text-xs font-medium disabled:opacity-40"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   Approve Intervention & Dispatch
@@ -127,11 +127,11 @@ export const CrisisCommandCentrePage: React.FC = () => {
 
             {al.evidence?.length > 0 && (
               <div className="pt-2 border-t border-slate-100 space-y-2">
-                <div className="text-xs font-semibold text-[#0F2942]">Grounded Policy Citations ({al.evidence.length})</div>
+                <div className="text-xs font-semibold text-[#F8FAFC]">Grounded Policy Citations ({al.evidence.length})</div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   {al.evidence.map((ev, idx) => (
                     <div key={idx} className="p-3 rounded border border-slate-200 bg-slate-50/50 text-xs space-y-1">
-                      <div className="font-semibold text-[#0F2942]">{ev.document_title}</div>
+                      <div className="font-semibold text-[#F8FAFC]">{ev.document_title}</div>
                       <div className="text-[11px] text-teal-800">
                         {ev.section} · p.{ev.page_number} ({ev.document_date})
                       </div>
@@ -168,7 +168,7 @@ export const PolicyIntelligencePage: React.FC = () => {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-lg font-semibold text-[#0F2942]">{tr('policyTitle', uiLang)}</h1>
+        <h1 className="text-lg font-semibold text-[#F8FAFC]">{tr('policyTitle', uiLang)}</h1>
         <p className="text-xs text-slate-600">
           {tr('policySub', uiLang)}
         </p>
@@ -195,7 +195,7 @@ export const PolicyIntelligencePage: React.FC = () => {
           </select>
           <button
             onClick={() => ragMut.mutate()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#0F2942] text-white text-xs font-medium"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#0284C7] text-white text-xs font-medium"
           >
             <Search className="h-3.5 w-3.5" />
             Retrieve Grounded Evidence
@@ -207,7 +207,7 @@ export const PolicyIntelligencePage: React.FC = () => {
             {ragMut.data.citations.map((c, idx) => (
               <div key={idx} className="p-4 border border-teal-200 bg-teal-50/30 rounded-lg space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#0F2942]">{c.document_title}</span>
+                  <span className="text-xs font-semibold text-[#F8FAFC]">{c.document_title}</span>
                   <span className="text-[10px] px-2 py-0.5 rounded bg-white border border-teal-200 font-semibold text-teal-800">
                     Score {c.relevance_score}
                   </span>
@@ -224,7 +224,7 @@ export const PolicyIntelligencePage: React.FC = () => {
       </div>
 
       <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 flex items-center gap-2 text-sm font-semibold text-[#0F2942]">
+        <div className="px-4 py-3 border-b border-slate-200 flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
           <BookOpen className="h-4 w-4" /> Verified Indexed Policy Corpus
         </div>
         <table className="w-full text-xs text-left">
@@ -240,7 +240,7 @@ export const PolicyIntelligencePage: React.FC = () => {
           <tbody className="divide-y divide-slate-100">
             {(docs || []).map((d: any) => (
               <tr key={d.id}>
-                <td className="px-4 py-2 font-medium text-[#0F2942]">{d.title}</td>
+                <td className="px-4 py-2 font-medium text-[#F8FAFC]">{d.title}</td>
                 <td className="px-4 py-2 text-slate-600">{d.issuing_authority}</td>
                 <td className="px-4 py-2">
                   {d.document_date} ({d.version})
@@ -293,7 +293,7 @@ export const InterventionSimulatorPage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-semibold text-[#0F2942]">{tr('simTitle', uiLang)}</h1>
+          <h1 className="text-lg font-semibold text-[#F8FAFC]">{tr('simTitle', uiLang)}</h1>
           <p className="text-xs text-slate-600">
             {tr('simSub', uiLang)}
           </p>
@@ -303,7 +303,7 @@ export const InterventionSimulatorPage: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
-          <h2 className="text-sm font-semibold text-[#0F2942] flex items-center gap-2">
+          <h2 className="text-sm font-semibold text-[#F8FAFC] flex items-center gap-2">
             <Sliders className="h-4 w-4" /> Intervention Parameters
           </h2>
           {[
@@ -322,14 +322,14 @@ export const InterventionSimulatorPage: React.FC = () => {
                 max={ctrl.max}
                 value={ctrl.val}
                 onChange={(e) => ctrl.set(Number(e.target.value))}
-                className="w-full accent-[#0F2942]"
+                className="w-full accent-[#38BDF8]"
               />
             </div>
           ))}
           <button
             onClick={() => simMut.mutate()}
             disabled={simMut.isPending}
-            className="w-full py-2 rounded bg-[#0F2942] text-white text-xs font-medium"
+            className="w-full py-2 rounded bg-[#0284C7] text-white text-xs font-medium"
           >
             {simMut.isPending ? 'Simulating...' : 'Run Modelled Scenario'}
           </button>
@@ -337,7 +337,7 @@ export const InterventionSimulatorPage: React.FC = () => {
 
         <div className="lg:col-span-2 bg-white border border-slate-200 rounded-lg p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#0F2942]">Baseline vs Modelled Intervention Trajectory</h2>
+            <h2 className="text-sm font-semibold text-[#F8FAFC]">Baseline vs Modelled Intervention Trajectory</h2>
             <span className="px-2 py-0.5 rounded bg-amber-50 border border-amber-200 text-[10px] font-semibold text-amber-800">
               MODELLED SCREENING SCENARIO
             </span>
@@ -356,7 +356,7 @@ export const InterventionSimulatorPage: React.FC = () => {
                 </div>
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded">
                   <div className="text-slate-500">Net Recovery Benefit</div>
-                  <div className="text-lg font-semibold text-[#0F2942] tabular-nums">
+                  <div className="text-lg font-semibold text-[#F8FAFC] tabular-nums">
                     {simMut.data.summary_metrics.water_table_recovery_benefit_m} m
                   </div>
                 </div>
@@ -364,13 +364,13 @@ export const InterventionSimulatorPage: React.FC = () => {
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={merged}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                     <XAxis dataKey="date" tick={{ fontSize: 10 }} />
                     <YAxis reversed domain={['auto', 'auto']} tick={{ fontSize: 11 }} />
                     <Tooltip />
                     <Legend wrapperStyle={{ fontSize: 12 }} />
-                    <Line type="monotone" dataKey="baseline" name="Baseline Forecast (m_bgl)" stroke="#DC2626" strokeWidth={2} />
-                    <Line type="monotone" dataKey="simulated" name="Modelled Intervention (m_bgl)" stroke="#0D9488" strokeWidth={2.5} />
+                    <Line type="monotone" dataKey="baseline" name="Baseline Forecast (m_bgl)" stroke="#EF4444" strokeWidth={2} />
+                    <Line type="monotone" dataKey="simulated" name="Modelled Intervention (m_bgl)" stroke="#34D399" strokeWidth={2.5} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>

@@ -62,19 +62,19 @@ export const AuthModal: React.FC = () => {
     >
       <div
         ref={modalCardRef}
-        className="bg-white border border-slate-200/80 rounded-2xl w-full max-w-md shadow-[0_24px_60px_-15px_rgba(15,41,66,0.35)] overflow-hidden"
+        className="bg-[#0F172A]/95 backdrop-blur-xl border border-white/15 rounded-2xl w-full max-w-md shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] overflow-hidden text-[#E2E8F0]"
       >
-        <div className="px-6 py-4 bg-[#0F2942] text-white flex items-center justify-between">
+        <div className="px-6 py-4 bg-[#1E293B]/80 border-b border-white/10 text-[#F8FAFC] flex items-center justify-between">
           <div className="flex items-center gap-2 font-semibold text-sm">
-            <ShieldCheck className="h-4 w-4 text-teal-300" />
+            <ShieldCheck className="h-4 w-4 text-[#38BDF8]" />
             Account &amp; Security
           </div>
-          <button onClick={() => setAuthModalOpen(false)} className="text-slate-300 hover:text-white">
+          <button onClick={() => setAuthModalOpen(false)} className="text-[#94A3B8] hover:text-[#F8FAFC]">
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="flex border-b border-slate-200 bg-slate-50 text-xs font-medium">
+        <div className="flex border-b border-white/10 bg-[#0F172A]/60 text-xs font-medium">
           {!user && (
             <>
               <button
@@ -83,7 +83,7 @@ export const AuthModal: React.FC = () => {
                   setErr(null);
                 }}
                 className={`flex-1 py-2.5 flex items-center justify-center gap-1.5 ${
-                  tab === 'login' ? 'bg-white text-[#0F2942] border-b-2 border-[#0F2942] font-semibold' : 'text-slate-600'
+                  tab === 'login' ? 'bg-[#1E293B]/70 text-[#38BDF8] border-b-2 border-[#38BDF8] font-semibold' : 'text-[#94A3B8]'
                 }`}
               >
                 <Lock className="h-3.5 w-3.5" /> Sign In
@@ -95,7 +95,7 @@ export const AuthModal: React.FC = () => {
                     setErr(null);
                   }}
                   className={`flex-1 py-2.5 flex items-center justify-center gap-1.5 ${
-                    tab === 'register' ? 'bg-white text-[#0F2942] border-b-2 border-[#0F2942] font-semibold' : 'text-slate-600'
+                    tab === 'register' ? 'bg-[#1E293B]/70 text-[#38BDF8] border-b-2 border-[#38BDF8] font-semibold' : 'text-[#94A3B8]'
                   }`}
                 >
                   <UserPlus className="h-3.5 w-3.5" /> Register
@@ -106,7 +106,7 @@ export const AuthModal: React.FC = () => {
           {user && (
             <button
               onClick={() => setTab('security')}
-              className="flex-1 py-2.5 flex items-center justify-center gap-1.5 bg-white text-[#0F2942] border-b-2 border-[#0F2942] font-semibold"
+              className="flex-1 py-2.5 flex items-center justify-center gap-1.5 bg-[#1E293B]/70 text-[#38BDF8] border-b-2 border-[#38BDF8] font-semibold"
             >
               <KeyRound className="h-3.5 w-3.5" /> Active Session
             </button>
@@ -122,24 +122,24 @@ export const AuthModal: React.FC = () => {
 
           {user && tab === 'security' && (
             <div className="space-y-4 text-xs">
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-1">
-                <div className="font-semibold text-[#0F2942]">{user.full_name}</div>
-                <div className="text-slate-600">
-                  @{user.username} · {user.email} · <strong className="uppercase text-teal-800">{user.role.replace('_', ' ')}</strong>
+              <div className="p-3 bg-[#1E293B]/70 border border-white/10 rounded-lg space-y-1">
+                <div className="font-semibold text-[#F8FAFC]">{user.full_name}</div>
+                <div className="text-[#94A3B8]">
+                  @{user.username} · {user.email} · <strong className="uppercase text-[#34D399]">{user.role.replace('_', ' ')}</strong>
                 </div>
                 {minsLeft !== null && (
-                  <div className="text-[11px] text-slate-500">Session valid (~{minsLeft}m remaining)</div>
+                  <div className="text-[11px] text-[#94A3B8]">Session valid (~{minsLeft}m remaining)</div>
                 )}
               </div>
 
-              <form onSubmit={handleChangePassword} className="space-y-2.5 pt-2 border-t border-slate-100">
-                <div className="font-semibold text-[#0F2942]">Change Password</div>
+              <form onSubmit={handleChangePassword} className="space-y-2.5 pt-2 border-t border-white/10">
+                <div className="font-semibold text-[#F8FAFC]">Change Password</div>
                 <input
                   required
                   type="password"
                   value={curPw}
                   onChange={(e) => setCurPw(e.target.value)}
-                  className="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg"
+                  className="w-full px-2.5 py-1.5 border border-white/15 rounded-lg"
                   placeholder="Current password"
                 />
                 <input
@@ -147,13 +147,13 @@ export const AuthModal: React.FC = () => {
                   type="password"
                   value={newPw}
                   onChange={(e) => setNewPw(e.target.value)}
-                  className="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg"
+                  className="w-full px-2.5 py-1.5 border border-white/15 rounded-lg"
                   placeholder="New password (8+ chars, Aa-Zz, 0-9)"
                 />
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2 rounded-lg bg-[#0F2942] text-white font-medium hover:bg-[#163A5F]"
+                  className="w-full py-2 rounded-lg bg-gradient-to-r from-[#38BDF8] to-[#818CF8] text-[#0F172A] font-bold hover:opacity-95 transition-opacity"
                 >
                   Update Password
                 </button>

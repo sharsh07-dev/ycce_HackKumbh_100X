@@ -1,30 +1,165 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
+@theme {
+  /* Dark Midnight Slate Glassmorphism Palette (matched to maharashtra-drought-prediction) */
+  --color-white: #F8FAFC;
+
+  --color-slate-50: #162235;
+  --color-slate-100: #1E293B;
+  --color-slate-200: #2E3B50;
+  --color-slate-300: #3E4D66;
+  --color-slate-400: #94A3B8;
+  --color-slate-500: #A8B7C9;
+  --color-slate-600: #CBD5E1;
+  --color-slate-700: #E2E8F0;
+  --color-slate-800: #F1F5F9;
+  --color-slate-900: #F8FAFC;
+  --color-slate-950: #020617;
+
+  /* Teal / Emerald -> Vibrant #34D399 / #2DD4BF accents on dark glass */
+  --color-teal-50: #0D2D2A;
+  --color-teal-100: #13413C;
+  --color-teal-200: #1E5F57;
+  --color-teal-300: #5EEAD4;
+  --color-teal-400: #34D399;
+  --color-teal-500: #10B981;
+  --color-teal-600: #059669;
+  --color-teal-700: #34D399;
+  --color-teal-800: #6EE7B7;
+  --color-teal-900: #A7F3D0;
+
+  --color-emerald-50: #0D2D2A;
+  --color-emerald-100: #13413C;
+  --color-emerald-200: #1E5F57;
+  --color-emerald-500: #34D399;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #34D399;
+  --color-emerald-800: #6EE7B7;
+
+  /* Amber / Orange -> #FBBF24 / #FB923C accents */
+  --color-amber-50: #2D2212;
+  --color-amber-100: #3F2F17;
+  --color-amber-200: #6B4D1D;
+  --color-amber-300: #FCD34D;
+  --color-amber-400: #FBBF24;
+  --color-amber-500: #F59E0B;
+  --color-amber-600: #D97706;
+  --color-amber-700: #FBBF24;
+  --color-amber-800: #FDE68A;
+  --color-amber-900: #FEF3C7;
+
+  /* Red / Coral -> #EF4444 / #F472B6 accents */
+  --color-red-50: #32151C;
+  --color-red-100: #4A1C24;
+  --color-red-200: #7A2934;
+  --color-red-300: #FCA5A5;
+  --color-red-400: #F87171;
+  --color-red-500: #EF4444;
+  --color-red-600: #DC2626;
+  --color-red-700: #FCA5A5;
+  --color-red-800: #FECACA;
+  --color-red-900: #FEE2E2;
+
+  /* Sky / Blue / Indigo -> #38BDF8 & #818CF8 gradient highlights */
+  --color-blue-50: #11263E;
+  --color-blue-100: #173657;
+  --color-blue-200: #23507D;
+  --color-blue-500: #38BDF8;
+  --color-blue-600: #0284C7;
+  --color-blue-700: #38BDF8;
+  --color-blue-800: #7DD3FC;
+
+  --color-sky-50: #11263E;
+  --color-sky-100: #173657;
+  --color-sky-200: #23507D;
+  --color-sky-400: #38BDF8;
+  --color-sky-500: #0EA5E9;
+  --color-sky-600: #0284C7;
+  --color-sky-700: #38BDF8;
+
+  --color-indigo-50: #1C2042;
+  --color-indigo-100: #282D5C;
+  --color-indigo-400: #A78BFA;
+  --color-indigo-500: #818CF8;
+  --color-indigo-600: #6366F1;
+  --color-indigo-700: #A78BFA;
+}
+
 @layer base {
   :root {
-    --aqua-navy: #0f2942;
-    --aqua-navy-deep: #0b1f33;
-    --aqua-teal: #0d9488;
-    --aqua-surface: #ffffff;
-    --aqua-canvas: #f8fafc;
-    --aqua-border: rgba(15, 41, 66, 0.09);
+    --glass-bg: rgba(30, 41, 59, 0.42);
+    --glass-bg-strong: rgba(15, 23, 42, 0.86);
+    --glass-sidebar: rgba(15, 23, 42, 0.62);
+    --glass-border: rgba(255, 255, 255, 0.10);
+    --accent-sky: #38bdf8;
+    --accent-indigo: #818cf8;
+    --accent-violet: #a78bfa;
+    --accent-mint: #34d399;
+    --accent-amber: #fbbf24;
+    --accent-orange: #fb923c;
+    --accent-pink: #f472b6;
+    --accent-red: #ef4444;
   }
 
+  html,
   body {
-    font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-    background-color: var(--aqua-canvas);
-    color: #0f172a;
+    min-height: 100%;
+    font-family: "Inter", "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    background-attachment: fixed;
+    color: #e2e8f0;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3, h4 {
-    letter-spacing: -0.015em;
+  main h1 {
+    font-weight: 700;
+    background: linear-gradient(45deg, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
-  code, pre, .font-mono {
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  main h2,
+  main h3 {
+    color: #f8fafc;
+    font-weight: 600;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    background-color: rgba(15, 23, 42, 0.72) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #f8fafc !important;
+  }
+
+  select option {
+    background-color: #0f172a;
+    color: #f8fafc;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"])::placeholder,
+  textarea::placeholder {
+    color: #64748b;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+  }
+
+  input[type="range"] {
+    accent-color: #38bdf8;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 }
 
@@ -32,53 +167,70 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Minimalist analytical card polish across all pages */
+/* Dark Glassmorphism Card System (exact match to maharashtra-drought-prediction glass-container) */
+.glass-container,
 .aqua-card,
+main .bg-white,
 main .bg-white.border.rounded-lg,
 main .bg-white.border.rounded-xl {
-  border-color: var(--aqua-border);
-  box-shadow:
-    0 1px 2px rgba(15, 41, 66, 0.03),
-    0 4px 12px -4px rgba(15, 41, 66, 0.04);
-  transition:
-    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.24s ease,
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  background: rgba(30, 41, 59, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 12px;
+  border-color: rgba(255, 255, 255, 0.10);
+  color: #e2e8f0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 main .bg-white.border.rounded-lg:hover,
-main .bg-white.border.rounded-xl:hover {
-  border-color: rgba(15, 41, 66, 0.16);
-  box-shadow:
-    0 2px 4px rgba(15, 41, 66, 0.04),
-    0 12px 28px -10px rgba(15, 41, 66, 0.1);
+main .bg-white.border.rounded-xl:hover,
+.glass-container:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.28);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
 }
 
-/* Interactive KPI pop cards */
+/* Frosted Glass KPI Metric Cards (matches stMetricValue #38BDF8 + stMetricLabel #94A3B8) */
 .aqua-pop-card {
   position: relative;
   overflow: hidden;
-  border-radius: 0.75rem;
-  background-color: #ffffff;
-  border: 1px solid rgba(15, 41, 66, 0.09);
-  box-shadow:
-    0 1px 2px rgba(15, 41, 66, 0.04),
-    0 6px 16px -6px rgba(15, 41, 66, 0.06);
-  transition:
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.2s ease;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
 }
 
 .aqua-pop-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(13, 148, 136, 0.32);
-  box-shadow:
-    0 4px 10px rgba(15, 41, 66, 0.05),
-    0 16px 32px -12px rgba(15, 41, 66, 0.12);
+  border-color: rgba(56, 189, 248, 0.42);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
 }
 
-/* Crisp tactile button feedback */
+/* Recharts Dark Glass Theme */
+.recharts-default-tooltip {
+  background: rgba(15, 23, 42, 0.94) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+  color: #f8fafc !important;
+}
+
+.recharts-tooltip-item,
+.recharts-tooltip-label {
+  color: #e2e8f0 !important;
+}
+
+.recharts-cartesian-axis-tick-value,
+.recharts-legend-item-text {
+  fill: #94a3b8 !important;
+  color: #94a3b8 !important;
+}
+
+/* Tactile button feedback */
 button:not(:disabled):active {
   transform: scale(0.985);
 }
@@ -92,28 +244,52 @@ button:not(:disabled):active {
   scrollbar-width: none;
 }
 
-/* Clean restrained scrollbars */
+/* Dark Slate Scrollbars */
 *::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 *::-webkit-scrollbar-track {
-  background: transparent;
+  background: rgba(15, 23, 42, 0.45);
 }
 
 *::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.28);
+  background: rgba(148, 163, 184, 0.28);
   border-radius: 9999px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.48);
+  background: rgba(56, 189, 248, 0.52);
 }
 
+/* Leaflet GIS Dark Glass Map Container */
 .leaflet-container {
   font-family: inherit;
+  background-color: #0f172a !important;
   z-index: 1;
+}
+
+.leaflet-tile-pane {
+  filter: invert(92%) hue-rotate(180deg) brightness(95%) contrast(92%);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-tooltip {
+  background: rgba(15, 23, 42, 0.94) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+.leaflet-bar a {
+  background-color: rgba(15, 23, 42, 0.9) !important;
+  color: #38bdf8 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.leaflet-bar a:hover {
+  background-color: rgba(30, 41, 59, 0.98) !important;
 }
 
 /* Audio equalizer bars for live siren state */
@@ -134,6 +310,7 @@ button:not(:disabled):active {
 @media (prefers-reduced-motion: reduce) {
   .aqua-card,
   .aqua-pop-card,
+  .glass-container,
   main .bg-white.border.rounded-lg,
   main .bg-white.border.rounded-xl {
     transition: none;
