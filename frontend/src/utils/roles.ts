@@ -32,6 +32,7 @@ export const ROLE_ALLOWED_PAGES: Record<RoleName, NavPageId[]> = {
     'policy-rag',
     'intervention-simulator',
     'reports',
+    'administration',
     ...JALSANKAT_ADMIN_PAGES,
   ],
   researcher: [
@@ -43,6 +44,7 @@ export const ROLE_ALLOWED_PAGES: Record<RoleName, NavPageId[]> = {
     'drought-detection',
     'reports',
     'evaluation-lab',
+    'administration',
     'jalrakshak-overview',
     'jalrakshak-forecast',
     'jalrakshak-groundwater',
@@ -60,6 +62,7 @@ export const ROLE_ALLOWED_PAGES: Record<RoleName, NavPageId[]> = {
     'drought-detection',
     'reports',
     'evaluation-lab',
+    'administration',
     'jalrakshak-overview',
     'jalrakshak-forecast',
     'jalrakshak-groundwater',
@@ -82,6 +85,7 @@ export const ROLE_ALLOWED_PAGES: Record<RoleName, NavPageId[]> = {
     'jalsankat-alerts',
     'gis',
     'multilingual-alerts',
+    'administration',
   ],
   drought_detection: [
     'jalrakshak-overview',
@@ -97,6 +101,7 @@ export const ROLE_ALLOWED_PAGES: Record<RoleName, NavPageId[]> = {
     'forecast-studio',
     'recharge-extraction',
     'reports',
+    'administration',
   ],
 };
 
@@ -120,6 +125,7 @@ export const GUEST_ALLOWED_PAGES: NavPageId[] = [
   'multilingual-alerts',
   'reports',
   'evaluation-lab',
+  'administration',
 ];
 
 export const QUICK_USERS: Array<{

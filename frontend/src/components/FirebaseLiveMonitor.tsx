@@ -56,6 +56,8 @@ export const FirebaseLiveMonitor: React.FC = () => {
   const mergeAndroidReports = useFirebaseSignalStore((s) => s.mergeAndroidReports);
   const setActiveReportPopup = useFirebaseSignalStore((s) => s.setActiveReportPopup);
   const setHighlightedReportId = useFirebaseSignalStore((s) => s.setHighlightedReportId);
+  const setSseConnected = useFirebaseSignalStore((s) => s.setSseConnected);
+  const pushTransmission = useFirebaseSignalStore((s) => s.pushTransmission);
 
   const [realSpikeModalOpen, setRealSpikeModalOpen] = useState(false);
   const [fakeSpikeBannerOpen, setFakeSpikeBannerOpen] = useState(false);
@@ -271,6 +273,33 @@ export const FirebaseLiveMonitor: React.FC = () => {
       window.clearInterval(fsTimer);
     };
   }, [mergeAndroidReports, queryClient, setActiveReportPopup, setLatestReport]);
+
+  // Global Backend SSE Stream (/api/v1/events/stream) for real-time cross-dashboard CRUD transmission
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof EventSource === 'undefined') return;
+    let es: EventSource | null = null;
+    try {
+      es = new EventSource('/api/v1/events/stream');
+      es.addEventListener('connected', () => setSseConnected(true));
+      es.addEventListener('transmission', ((ev: MessageEvent) => {
+        setSseConnected(true);
+        try {
+          const parsed = JSON.parse(ev.data);
+          pushTransmission(parsed);
+          void queryClient.invalidateQueries();
+        } catch {
+          // ignore malformed SSE frame
+        }
+      }) as EventListener);
+      es.onerror = () => setSseConnected(false);
+    } catch {
+      setSseConnected(false);
+    }
+    return () => {
+      setSseConnected(false);
+      es?.close();
+    };
+  }, [pushTransmission, queryClient, setSseConnected]);
 
   const dismissReportPopup = () => {
     if (activeReportPopup && typeof window !== 'undefined') {
@@ -749,23 +778,39 @@ export const FirebaseLiveMonitor: React.FC = () => {
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl livo-gradient-btn text-xs font-semibold"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
-                  View in Policy Checker Desk
+                  Open Citizen Reports
                 </button>
-                <button
-                  disabled={reportActionPending}
-                  onClick={() => handleReportStatusFromPopup('INVESTIGATING')}
-                  className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 text-xs font-semibold hover:bg-sky-100 disabled:opacity-50"
-                >
-                  Investigate
-                </button>
-                <button
-                  disabled={reportActionPending}
-                  onClick={() => handleReportStatusFromPopup('VERIFIED')}
-                  className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-teal-700 text-white text-xs font-semibold hover:bg-teal-800 disabled:opacity-50"
-                >
-                  <ClipboardCheck className="h-3.5 w-3.5" />
-                  Verify Report
-                </button>
+                {activeReportPopup.status !== 'RESOLVED' ? (
+                  <>
+                    <button
+                      disabled={reportActionPending}
+                      onClick={() => handleReportStatusFromPopup('INVESTIGATING')}
+                      className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 text-xs font-semibold hover:bg-sky-100 disabled:opacity-50"
+                    >
+                      Investigate
+                    </button>
+                    <button
+                      disabled={reportActionPending}
+                      onClick={() => handleReportStatusFromPopup('VERIFIED')}
+                      className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-teal-700 text-white text-xs font-semibold hover:bg-teal-800 disabled:opacity-50"
+                    >
+                      <ClipboardCheck className="h-3.5 w-3.5" />
+                      Verify
+                    </button>
+                    <button
+                      disabled={reportActionPending}
+                      onClick={() => handleReportStatusFromPopup('RESOLVED')}
+                      className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#0E0E12] text-white text-xs font-semibold hover:bg-[#27272F] disabled:opacity-50"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      Resolve
+                    </button>
+                  </>
+                ) : (
+                  <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                    <CheckCircle2 className="h-3.5 w-3.5" /> Resolved
+                  </span>
+                )}
                 <button
                   disabled={reportActionPending}
                   onClick={dismissReportPopup}

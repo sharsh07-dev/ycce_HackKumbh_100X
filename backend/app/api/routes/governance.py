@@ -7,7 +7,7 @@ import uuid
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
@@ -16,7 +16,9 @@ from app.db.session import get_db
 from app.models.domain import (
     Alert,
     AlertEvidence,
+    AuditLog,
     FieldReport,
+    Intervention,
     Notification,
     OfficerTicket,
     Outcome,
@@ -24,6 +26,7 @@ from app.models.domain import (
     User,
     ValidatedReading,
 )
+from app.services.realtime.event_bus import event_bus
 from app.services.alerts.multilingual import SUPPORTED_LANGUAGES, dispatch_multilingual_alerts
 from app.services.decision_support.policymaker_brief import list_interventions_with_monitoring
 from app.services.governance.workflow import (
@@ -174,6 +177,7 @@ def approve_alert(
     try:
         res = approve_alert_and_intervention(db, alert_id=alert_id, user=current_user, intervention_notes=payload.intervention_notes)
         db.commit()
+        event_bus.publish("alert", "approved", {"alert_id": alert_id}, actor_role=current_user.role.name if current_user.role else "policymaker")
         return res
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
@@ -189,6 +193,7 @@ def acknowledge_alert_endpoint(
     try:
         res = acknowledge_alert(db, alert_id=alert_id, actor=current_user, notes=payload.notes)
         db.commit()
+        event_bus.publish("alert", "acknowledged", {"alert_id": alert_id}, actor_role=current_user.role.name if current_user.role else "water_manager")
         return res
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
@@ -211,6 +216,7 @@ def verify_alert_endpoint(
             dispatch_ticket=payload.dispatch_ticket,
         )
         db.commit()
+        event_bus.publish("alert", "verified", {"alert_id": alert_id, "outcome": payload.verification_outcome}, actor_role=current_user.role.name if current_user.role else "water_manager")
         return res
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
@@ -232,6 +238,7 @@ def dispatch_station_ticket_endpoint(
             risk_level=payload.risk_level,
         )
         db.commit()
+        event_bus.publish("ticket", "created", {"ticket_id": tkt.id, "station_code": payload.station_code, "risk_level": payload.risk_level}, actor_role=current_user.role.name if current_user.role else "water_manager")
         return {"ticket_id": tkt.id, "ticket_code": tkt.ticket_code, "status": tkt.status}
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
@@ -253,6 +260,7 @@ def escalate_ticket_endpoint(
             new_risk_level=payload.new_risk_level,
         )
         db.commit()
+        event_bus.publish("ticket", "escalated", {"ticket_id": ticket_id, "new_risk_level": payload.new_risk_level}, actor_role=current_user.role.name if current_user.role else "water_manager")
         return res
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
@@ -367,6 +375,7 @@ def assign_ticket_endpoint(
     try:
         tkt = assign_ticket(db, ticket_id=ticket_id, officer_id=payload.officer_id, actor=current_user)
         db.commit()
+        event_bus.publish("ticket", "assigned", {"ticket_id": tkt.id, "assigned_officer_id": tkt.assigned_officer_id}, actor_role=current_user.role.name if current_user.role else "water_manager")
         return {"ticket_id": tkt.id, "status": tkt.status, "assigned_officer_id": tkt.assigned_officer_id}
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
@@ -396,6 +405,7 @@ def submit_field_report_endpoint(
             inspection_timestamp=payload.inspection_timestamp,
         )
         db.commit()
+        event_bus.publish("field_report", "created", {"report_id": rep.id, "ticket_id": ticket_id}, actor_role=current_user.role.name if current_user.role else "field_officer")
         return {"report_id": rep.id, "ticket_id": ticket_id, "supervisor_status": rep.supervisor_status}
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
@@ -417,6 +427,7 @@ def update_ticket_status_endpoint(
             notes=payload.notes,
         )
         db.commit()
+        event_bus.publish("ticket", "status_updated", {"ticket_id": tkt.id, "status": tkt.status}, actor_role=current_user.role.name if current_user.role else "field_officer")
         return {"ticket_id": tkt.id, "ticket_code": tkt.ticket_code, "status": tkt.status}
     except PermissionError as e:
         raise HTTPException(status_code=403, detail=str(e))
@@ -482,6 +493,7 @@ def verify_report_endpoint(
             extraction_reduction_achieved_pct=payload.extraction_reduction_achieved_pct,
         )
         db.commit()
+        event_bus.publish("field_report", "verified", {"report_id": report_id, "approved": payload.approved}, actor_role=current_user.role.name if current_user.role else "water_manager")
         return res
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
@@ -594,6 +606,7 @@ def create_intervention_endpoint(
             dispatch_ticket=payload.dispatch_ticket,
         )
         db.commit()
+        event_bus.publish("intervention", "created", {"station_code": payload.station_code}, actor_role=current_user.role.name if current_user.role else "policymaker")
         return res
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
@@ -615,6 +628,7 @@ def update_intervention_status_endpoint(
             notes=payload.notes,
         )
         db.commit()
+        event_bus.publish("intervention", "status_updated", {"intervention_id": intervention_id, "status": payload.status}, actor_role=current_user.role.name if current_user.role else "policymaker")
         return res
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
@@ -831,4 +845,209 @@ def update_android_report_status_endpoint(
         )
     )
     db.commit()
+    event_bus.publish("android_report", "status_updated", {"report_id": clean_id, "status": rep.status}, actor_role=current_user.role.name if current_user.role else "policymaker")
     return {"report_id": clean_id, "complaint_code": rep.complaint_code, "status": rep.status, "persisted_in_db": True}
+
+
+# ---------------------------------------------------------------------------
+# Full Update & Delete CRUD across Alerts, Tickets, Field Reports, Interventions, Android Reports
+# ---------------------------------------------------------------------------
+
+
+class AlertPatchRequest(BaseModel):
+    risk_level: Optional[str] = None
+    status: Optional[str] = None
+    title: Optional[str] = None
+    summary_en: Optional[str] = None
+    recommended_intervention: Optional[str] = None
+
+
+class TicketPatchRequest(BaseModel):
+    risk_level: Optional[str] = None
+    status: Optional[str] = None
+    location_label: Optional[str] = None
+    recommended_intervention: Optional[str] = None
+
+
+class FieldReportPatchRequest(BaseModel):
+    observed_water_depth_m: Optional[float] = None
+    pump_status: Optional[str] = None
+    observations: Optional[str] = None
+    action_taken: Optional[str] = None
+
+
+class InterventionPatchRequest(BaseModel):
+    title: Optional[str] = None
+    description: Optional[str] = None
+    intervention_type: Optional[str] = None
+    target_extraction_cut_pct: Optional[float] = None
+    target_recharge_mm: Optional[float] = None
+    status: Optional[str] = None
+
+
+@router.patch("/alerts/{alert_id}")
+def update_alert_crud(
+    alert_id: str,
+    payload: AlertPatchRequest,
+    current_user: User = Depends(require_roles(RoleName.WATER_MANAGER, RoleName.POLICYMAKER)),
+    db: Session = Depends(get_db),
+):
+    al = db.get(Alert, alert_id)
+    if al is None:
+        raise HTTPException(status_code=404, detail="Alert not found")
+    for k, v in payload.model_dump(exclude_none=True).items():
+        setattr(al, k, v.strip() if isinstance(v, str) else v)
+    al.updated_at = datetime.now(timezone.utc)
+    db.commit()
+    event_bus.publish("alert", "updated", {"alert_id": al.id, "status": al.status, "risk_level": al.risk_level}, actor_role=current_user.role.name if current_user.role else "water_manager")
+    return {"id": al.id, "risk_level": al.risk_level, "status": al.status, "title": al.title, "summary_en": al.summary_en}
+
+
+@router.delete("/alerts/{alert_id}")
+def delete_alert_crud(
+    alert_id: str,
+    current_user: User = Depends(require_roles(RoleName.WATER_MANAGER, RoleName.POLICYMAKER)),
+    db: Session = Depends(get_db),
+):
+    al = db.get(Alert, alert_id)
+    if al is None:
+        raise HTTPException(status_code=404, detail="Alert not found")
+    db.execute(delete(Notification).where(Notification.alert_id == alert_id))
+    db.execute(delete(AlertEvidence).where(AlertEvidence.alert_id == alert_id))
+    for iv in db.execute(select(Intervention).where(Intervention.alert_id == alert_id)).scalars().all():
+        iv.alert_id = None
+    for tkt in db.execute(select(OfficerTicket).where(OfficerTicket.alert_id == alert_id)).scalars().all():
+        tkt.alert_id = None
+    for oc in db.execute(select(Outcome).where(Outcome.alert_id == alert_id)).scalars().all():
+        oc.alert_id = None
+    db.delete(al)
+    db.add(AuditLog(actor_user_id=current_user.id, actor_role=current_user.role.name if current_user.role else "water_manager", action="ALERT_DELETED", entity_type="alert", entity_id=alert_id, details={}))
+    db.commit()
+    event_bus.publish("alert", "deleted", {"alert_id": alert_id}, actor_role=current_user.role.name if current_user.role else "water_manager")
+    return {"deleted": True, "alert_id": alert_id}
+
+
+@router.patch("/tickets/{ticket_id}")
+def update_ticket_crud(
+    ticket_id: str,
+    payload: TicketPatchRequest,
+    current_user: User = Depends(require_roles(RoleName.WATER_MANAGER, RoleName.POLICYMAKER, RoleName.FIELD_OFFICER)),
+    db: Session = Depends(get_db),
+):
+    tkt = db.get(OfficerTicket, ticket_id)
+    if tkt is None:
+        raise HTTPException(status_code=404, detail="Ticket not found")
+    for k, v in payload.model_dump(exclude_none=True).items():
+        setattr(tkt, k, v.strip() if isinstance(v, str) else v)
+    tkt.updated_at = datetime.now(timezone.utc)
+    db.commit()
+    event_bus.publish("ticket", "updated", {"ticket_id": tkt.id, "ticket_code": tkt.ticket_code, "status": tkt.status}, actor_role=current_user.role.name if current_user.role else "water_manager")
+    return {"id": tkt.id, "ticket_code": tkt.ticket_code, "status": tkt.status, "risk_level": tkt.risk_level, "location_label": tkt.location_label}
+
+
+@router.delete("/tickets/{ticket_id}")
+def delete_ticket_crud(
+    ticket_id: str,
+    current_user: User = Depends(require_roles(RoleName.WATER_MANAGER, RoleName.POLICYMAKER)),
+    db: Session = Depends(get_db),
+):
+    tkt = db.get(OfficerTicket, ticket_id)
+    if tkt is None:
+        raise HTTPException(status_code=404, detail="Ticket not found")
+    db.execute(delete(Notification).where(Notification.ticket_id == ticket_id))
+    db.execute(delete(Outcome).where(Outcome.ticket_id == ticket_id))
+    db.execute(delete(FieldReport).where(FieldReport.ticket_id == ticket_id))
+    db.delete(tkt)
+    db.add(AuditLog(actor_user_id=current_user.id, actor_role=current_user.role.name if current_user.role else "water_manager", action="TICKET_DELETED", entity_type="officer_ticket", entity_id=ticket_id, details={}))
+    db.commit()
+    event_bus.publish("ticket", "deleted", {"ticket_id": ticket_id}, actor_role=current_user.role.name if current_user.role else "water_manager")
+    return {"deleted": True, "ticket_id": ticket_id}
+
+
+@router.patch("/field-reports/{report_id}")
+def update_field_report_crud(
+    report_id: str,
+    payload: FieldReportPatchRequest,
+    current_user: User = Depends(require_roles(RoleName.FIELD_OFFICER, RoleName.WATER_MANAGER, RoleName.POLICYMAKER)),
+    db: Session = Depends(get_db),
+):
+    rep = db.get(FieldReport, report_id)
+    if rep is None:
+        raise HTTPException(status_code=404, detail="Field report not found")
+    for k, v in payload.model_dump(exclude_none=True).items():
+        setattr(rep, k, v.strip() if isinstance(v, str) else v)
+    db.commit()
+    event_bus.publish("field_report", "updated", {"report_id": rep.id, "ticket_id": rep.ticket_id}, actor_role=current_user.role.name if current_user.role else "field_officer")
+    return {"id": rep.id, "observations": rep.observations, "pump_status": rep.pump_status, "observed_water_depth_m": rep.observed_water_depth_m}
+
+
+@router.delete("/field-reports/{report_id}")
+def delete_field_report_crud(
+    report_id: str,
+    current_user: User = Depends(require_roles(RoleName.FIELD_OFFICER, RoleName.WATER_MANAGER, RoleName.POLICYMAKER)),
+    db: Session = Depends(get_db),
+):
+    rep = db.get(FieldReport, report_id)
+    if rep is None:
+        raise HTTPException(status_code=404, detail="Field report not found")
+    db.delete(rep)
+    db.add(AuditLog(actor_user_id=current_user.id, actor_role=current_user.role.name if current_user.role else "field_officer", action="FIELD_REPORT_DELETED", entity_type="field_report", entity_id=report_id, details={}))
+    db.commit()
+    event_bus.publish("field_report", "deleted", {"report_id": report_id}, actor_role=current_user.role.name if current_user.role else "field_officer")
+    return {"deleted": True, "report_id": report_id}
+
+
+@router.patch("/interventions/{intervention_id}")
+def update_intervention_crud(
+    intervention_id: str,
+    payload: InterventionPatchRequest,
+    current_user: User = Depends(require_roles(RoleName.POLICYMAKER, RoleName.WATER_MANAGER)),
+    db: Session = Depends(get_db),
+):
+    iv = db.get(Intervention, intervention_id)
+    if iv is None:
+        raise HTTPException(status_code=404, detail="Intervention not found")
+    for k, v in payload.model_dump(exclude_none=True).items():
+        setattr(iv, k, v.strip() if isinstance(v, str) else v)
+    db.commit()
+    event_bus.publish("intervention", "updated", {"intervention_id": iv.id, "status": iv.status, "title": iv.title}, actor_role=current_user.role.name if current_user.role else "policymaker")
+    return {"id": iv.id, "title": iv.title, "status": iv.status, "target_extraction_cut_pct": iv.target_extraction_cut_pct, "target_recharge_mm": iv.target_recharge_mm}
+
+
+@router.delete("/interventions/{intervention_id}")
+def delete_intervention_crud(
+    intervention_id: str,
+    current_user: User = Depends(require_roles(RoleName.POLICYMAKER)),
+    db: Session = Depends(get_db),
+):
+    iv = db.get(Intervention, intervention_id)
+    if iv is None:
+        raise HTTPException(status_code=404, detail="Intervention not found")
+    db.delete(iv)
+    db.add(AuditLog(actor_user_id=current_user.id, actor_role=current_user.role.name if current_user.role else "policymaker", action="INTERVENTION_DELETED", entity_type="intervention", entity_id=intervention_id, details={}))
+    db.commit()
+    event_bus.publish("intervention", "deleted", {"intervention_id": intervention_id}, actor_role=current_user.role.name if current_user.role else "policymaker")
+    return {"deleted": True, "intervention_id": intervention_id}
+
+
+@router.delete("/android-reports/{report_id}")
+def delete_android_report_crud(
+    report_id: str,
+    current_user: User = Depends(require_roles(RoleName.POLICYMAKER, RoleName.WATER_MANAGER)),
+    db: Session = Depends(get_db),
+):
+    from app.models.jalsankat import CitizenReport
+
+    clean_id = report_id.strip()
+    rep = db.execute(
+        select(CitizenReport).where(
+            (CitizenReport.complaint_code == f"APP-{clean_id[:40]}") | (CitizenReport.id == clean_id)
+        )
+    ).scalar_one_or_none()
+    if rep is None:
+        raise HTTPException(status_code=404, detail="Citizen report not found")
+    db.delete(rep)
+    db.add(AuditLog(actor_user_id=current_user.id, actor_role=current_user.role.name if current_user.role else "policymaker", action="ANDROID_REPORT_DELETED", entity_type="js_citizen_report", entity_id=clean_id, details={}))
+    db.commit()
+    event_bus.publish("android_report", "deleted", {"report_id": clean_id}, actor_role=current_user.role.name if current_user.role else "policymaker")
+    return {"deleted": True, "report_id": clean_id}

@@ -46,7 +46,7 @@ const NAV_TAB_TRANSLATIONS: Record<UiLang, Record<NavPageId, string>> = {
     'multilingual-alerts': 'Multilingual & Bot',
     reports: 'Reports',
     'evaluation-lab': '60s Lab',
-    administration: 'Admin',
+    administration: 'Admin Dashboard',
   },
   mr: {
     'jalrakshak-overview': 'विदर्भ सारांश',

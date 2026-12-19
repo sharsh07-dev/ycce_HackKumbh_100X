@@ -18,6 +18,8 @@ from app.services.governance.workflow import create_or_update_ticket_for_alert
 from app.services.hydrology.analytics import compute_station_hydrology
 from app.services.ingestion.pipeline import ingest_and_qc_batch, parse_csv_rows
 from app.services.policy_rag.rag_engine import PolicyRAGEngine
+from app.services.realtime.event_bus import event_bus
+from pydantic import BaseModel, Field
 
 router = APIRouter(prefix="/telemetry", tags=["Telemetry & Sensor QC"])
 
@@ -111,6 +113,18 @@ def ingest_json_stream(
     else:
         db.commit()
 
+    event_bus.publish(
+        "telemetry",
+        "ingested",
+        {
+            "stations_processed": qc_out["stations_processed"],
+            "raw_inserted": qc_out["raw_inserted"],
+            "valid_readings": qc_out["valid_readings"],
+            "faults_filtered": qc_out["faults_filtered"],
+        },
+        actor_role=current_user.role.name if current_user.role else "user",
+    )
+
     return {
         "stations_processed": qc_out["stations_processed"],
         "raw_inserted": qc_out["raw_inserted"],
@@ -146,6 +160,18 @@ async def ingest_csv_file(
     extra = _run_downstream_for_stations(db, qc_out, t0, file.filename or source) if run_downstream else {}
     if not run_downstream:
         db.commit()
+
+    event_bus.publish(
+        "telemetry",
+        "ingested_csv",
+        {
+            "filename": file.filename,
+            "stations_processed": qc_out["stations_processed"],
+            "raw_inserted": qc_out["raw_inserted"],
+            "faults_filtered": qc_out["faults_filtered"],
+        },
+        actor_role=current_user.role.name if current_user.role else "user",
+    )
 
     csv_stations = qc_out.get("csv_stations", qc_out["stations_processed"])
     persisted_summary = None
@@ -241,3 +267,74 @@ def list_validated_readings(
         }
         for r in rows
     ]
+
+
+class ReadingUpdateRequest(BaseModel):
+    validated_value_m_bgl: Optional[float] = None
+    qc_status: Optional[str] = None
+    forecast_eligible: Optional[bool] = None
+    reason: Optional[str] = None
+
+
+@router.patch("/validated-readings/{reading_id}")
+def update_validated_reading(
+    reading_id: str,
+    payload: ReadingUpdateRequest,
+    current_user: User = Depends(require_roles(RoleName.RESEARCHER, RoleName.WATER_MANAGER, RoleName.POLICYMAKER)),
+    db: Session = Depends(get_db),
+):
+    row = db.execute(select(ValidatedReading).where(ValidatedReading.id == reading_id)).scalar_one_or_none()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Validated reading not found")
+    if payload.validated_value_m_bgl is not None:
+        row.validated_value_m_bgl = float(payload.validated_value_m_bgl)
+    if payload.qc_status is not None:
+        row.qc_status = payload.qc_status.strip().upper()
+    if payload.forecast_eligible is not None:
+        row.forecast_eligible = bool(payload.forecast_eligible)
+    if payload.reason is not None:
+        row.reason = payload.reason.strip()
+    st = db.execute(select(Station).where(Station.id == row.station_id)).scalar_one_or_none()
+    if st:
+        compute_station_hydrology(db, st, persist=True)
+    db.commit()
+    event_bus.publish(
+        "telemetry",
+        "updated",
+        {"reading_id": row.id, "station_code": row.station_code, "qc_status": row.qc_status},
+        actor_role=current_user.role.name if current_user.role else "researcher",
+    )
+    return {
+        "id": row.id,
+        "station_code": row.station_code,
+        "validated_value_m_bgl": row.validated_value_m_bgl,
+        "qc_status": row.qc_status,
+        "forecast_eligible": row.forecast_eligible,
+        "reason": row.reason,
+    }
+
+
+@router.delete("/validated-readings/{reading_id}")
+def delete_validated_reading(
+    reading_id: str,
+    current_user: User = Depends(require_roles(RoleName.RESEARCHER, RoleName.WATER_MANAGER, RoleName.POLICYMAKER)),
+    db: Session = Depends(get_db),
+):
+    row = db.execute(select(ValidatedReading).where(ValidatedReading.id == reading_id)).scalar_one_or_none()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Validated reading not found")
+    st_code = row.station_code
+    st_id = row.station_id
+    db.delete(row)
+    db.flush()
+    st = db.execute(select(Station).where(Station.id == st_id)).scalar_one_or_none()
+    if st:
+        compute_station_hydrology(db, st, persist=True)
+    db.commit()
+    event_bus.publish(
+        "telemetry",
+        "deleted",
+        {"reading_id": reading_id, "station_code": st_code},
+        actor_role=current_user.role.name if current_user.role else "researcher",
+    )
+    return {"deleted": True, "id": reading_id, "station_code": st_code}

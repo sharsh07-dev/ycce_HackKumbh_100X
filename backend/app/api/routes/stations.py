@@ -4,26 +4,40 @@ import json
 from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import select
+from pydantic import BaseModel, Field
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
+from app.core.security import RoleName, require_roles
 from app.db.session import get_db
 from app.models.domain import (
+    Alert,
+    AlertEvidence,
+    Aquifer,
     AssessmentUnit,
+    AuditLog,
     ExtractionAssessment,
+    FieldReport,
     ForecastPoint,
     ForecastRun,
     HydrometObservation,
+    Intervention,
+    InterventionScenario,
+    Notification,
     OfficerTicket,
+    Outcome,
     QCEvent,
+    RawReading,
     RechargeAssessment,
     RiskAssessment,
     SensorHealth,
     Station,
+    User,
     ValidatedReading,
 )
 from app.services.hydrology.analytics import compute_station_hydrology
+from app.services.realtime.event_bus import event_bus
 
 router = APIRouter(prefix="/stations", tags=["Stations & GIS"])
 
@@ -320,3 +334,257 @@ def get_station_digital_twin(
             for e in qc_events
         ],
     }
+
+
+@router.get("/{station_code}/analytics")
+def get_station_recharge_and_extraction_analytics(
+    station_code: str,
+    db: Session = Depends(get_db),
+):
+    """Live Telemetry -> QC Pipeline -> Recharge & Extraction Analytics endpoint."""
+    st = db.execute(select(Station).where(Station.station_code == station_code)).scalar_one_or_none()
+    if st is None:
+        raise HTTPException(status_code=404, detail=f"Station {station_code} not found")
+
+    qc_statuses = (
+        db.execute(
+            select(ValidatedReading.qc_status).where(ValidatedReading.station_id == st.id)
+        )
+        .scalars()
+        .all()
+    )
+    hydro = compute_station_hydrology(db, st, persist=False)
+    hydro["qc_pipeline"] = {
+        "raw_readings_count": len(qc_statuses),
+        "valid_readings_count": sum(1 for s in qc_statuses if s == "VALID"),
+        "faults_excluded_count": sum(1 for s in qc_statuses if s != "VALID"),
+    }
+    hydro["station"] = {
+        "station_code": st.station_code,
+        "name": st.name,
+        "district": st.district,
+        "taluka": st.taluka,
+        "aquifer_type": st.aquifer_type,
+        "specific_yield": st.specific_yield,
+        "warning_threshold_m": st.warning_threshold_m,
+        "critical_threshold_m": st.critical_threshold_m,
+    }
+    return hydro
+
+
+class StationCreateRequest(BaseModel):
+    station_code: str = Field(..., min_length=3, max_length=64)
+    name: str = Field(..., min_length=2, max_length=160)
+    state: str = "Maharashtra"
+    district: str = "Nagpur"
+    taluka: str = "Nagpur"
+    latitude: float = 21.1458
+    longitude: float = 79.0882
+    well_depth_m: float = 60.0
+    aquifer_type: str = "Deccan Basalt"
+    specific_yield: float = 0.02
+    watch_threshold_m: float = 12.0
+    warning_threshold_m: float = 15.0
+    critical_threshold_m: float = 18.0
+    emergency_threshold_m: float = 22.0
+
+
+class StationUpdateRequest(BaseModel):
+    name: Optional[str] = None
+    district: Optional[str] = None
+    taluka: Optional[str] = None
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
+    well_depth_m: Optional[float] = None
+    aquifer_type: Optional[str] = None
+    specific_yield: Optional[float] = None
+    watch_threshold_m: Optional[float] = None
+    warning_threshold_m: Optional[float] = None
+    critical_threshold_m: Optional[float] = None
+    emergency_threshold_m: Optional[float] = None
+
+
+@router.post("", status_code=201)
+def create_station(
+    payload: StationCreateRequest,
+    current_user: User = Depends(require_roles(RoleName.POLICYMAKER, RoleName.WATER_MANAGER, RoleName.RESEARCHER)),
+    db: Session = Depends(get_db),
+):
+    code = payload.station_code.strip().upper()
+    existing = db.execute(select(Station).where(Station.station_code == code)).scalar_one_or_none()
+    if existing is not None:
+        raise HTTPException(status_code=409, detail=f"Station {code} already exists")
+
+    aq = db.execute(
+        select(Aquifer).where(Aquifer.lithology.ilike(f"%{payload.aquifer_type.split()[0]}%"))
+    ).scalars().first()
+    au = db.execute(
+        select(AssessmentUnit).where(
+            AssessmentUnit.district.ilike(payload.district),
+            AssessmentUnit.taluka.ilike(payload.taluka),
+        )
+    ).scalars().first()
+    if au is None:
+        au = db.execute(select(AssessmentUnit).where(AssessmentUnit.district.ilike(payload.district))).scalars().first()
+
+    st = Station(
+        station_code=code,
+        name=payload.name.strip(),
+        state=payload.state.strip(),
+        district=payload.district.strip(),
+        taluka=payload.taluka.strip(),
+        latitude=payload.latitude,
+        longitude=payload.longitude,
+        well_depth_m=payload.well_depth_m,
+        aquifer_id=aq.id if aq else None,
+        assessment_unit_id=au.id if au else None,
+        aquifer_type=payload.aquifer_type.strip(),
+        specific_yield=payload.specific_yield,
+        watch_threshold_m=payload.watch_threshold_m,
+        warning_threshold_m=payload.warning_threshold_m,
+        critical_threshold_m=payload.critical_threshold_m,
+        emergency_threshold_m=payload.emergency_threshold_m,
+        threshold_source="Authority Dashboard Configured",
+        metadata_json={"created_by": current_user.username},
+    )
+    db.add(st)
+    db.flush()
+    db.add(
+        AuditLog(
+            actor_user_id=current_user.id,
+            actor_role=current_user.role.name if current_user.role else "user",
+            action="STATION_CREATED",
+            entity_type="station",
+            entity_id=st.id,
+            details={"station_code": st.station_code, "district": st.district, "taluka": st.taluka},
+        )
+    )
+    db.commit()
+    event_bus.publish(
+        "station",
+        "created",
+        {"station_code": st.station_code, "name": st.name, "district": st.district},
+        actor_role=current_user.role.name if current_user.role else "user",
+    )
+    return {
+        "id": st.id,
+        "station_code": st.station_code,
+        "name": st.name,
+        "district": st.district,
+        "taluka": st.taluka,
+        "aquifer_type": st.aquifer_type,
+        "specific_yield": st.specific_yield,
+        "thresholds": {
+            "watch": st.watch_threshold_m,
+            "warning": st.warning_threshold_m,
+            "critical": st.critical_threshold_m,
+            "emergency": st.emergency_threshold_m,
+        },
+    }
+
+
+@router.patch("/{station_code}")
+def update_station(
+    station_code: str,
+    payload: StationUpdateRequest,
+    current_user: User = Depends(require_roles(RoleName.POLICYMAKER, RoleName.WATER_MANAGER, RoleName.RESEARCHER)),
+    db: Session = Depends(get_db),
+):
+    st = db.execute(select(Station).where(Station.station_code == station_code)).scalar_one_or_none()
+    if st is None:
+        raise HTTPException(status_code=404, detail=f"Station {station_code} not found")
+
+    for field, val in payload.model_dump(exclude_none=True).items():
+        setattr(st, field, val.strip() if isinstance(val, str) else val)
+
+    db.add(
+        AuditLog(
+            actor_user_id=current_user.id,
+            actor_role=current_user.role.name if current_user.role else "user",
+            action="STATION_UPDATED",
+            entity_type="station",
+            entity_id=st.id,
+            details={"station_code": st.station_code, "fields": list(payload.model_dump(exclude_none=True).keys())},
+        )
+    )
+    db.commit()
+    event_bus.publish(
+        "station",
+        "updated",
+        {"station_code": st.station_code, "name": st.name, "critical_threshold_m": st.critical_threshold_m},
+        actor_role=current_user.role.name if current_user.role else "user",
+    )
+    return {
+        "station_code": st.station_code,
+        "name": st.name,
+        "district": st.district,
+        "taluka": st.taluka,
+        "aquifer_type": st.aquifer_type,
+        "specific_yield": st.specific_yield,
+        "well_depth_m": st.well_depth_m,
+        "thresholds": {
+            "watch": st.watch_threshold_m,
+            "warning": st.warning_threshold_m,
+            "critical": st.critical_threshold_m,
+            "emergency": st.emergency_threshold_m,
+        },
+    }
+
+
+@router.delete("/{station_code}")
+def delete_station(
+    station_code: str,
+    current_user: User = Depends(require_roles(RoleName.POLICYMAKER, RoleName.WATER_MANAGER)),
+    db: Session = Depends(get_db),
+):
+    st = db.execute(select(Station).where(Station.station_code == station_code)).scalar_one_or_none()
+    if st is None:
+        raise HTTPException(status_code=404, detail=f"Station {station_code} not found")
+
+    st_id = st.id
+    tkt_ids = db.execute(select(OfficerTicket.id).where(OfficerTicket.station_id == st_id)).scalars().all()
+    alert_ids = db.execute(select(Alert.id).where(Alert.station_id == st_id)).scalars().all()
+    fc_ids = db.execute(select(ForecastRun.id).where(ForecastRun.station_id == st_id)).scalars().all()
+
+    db.execute(delete(Notification).where(Notification.station_id == st_id))
+    db.execute(delete(Outcome).where(Outcome.station_id == st_id))
+    if tkt_ids:
+        db.execute(delete(FieldReport).where(FieldReport.ticket_id.in_(tkt_ids)))
+    db.execute(delete(OfficerTicket).where(OfficerTicket.station_id == st_id))
+    db.execute(delete(Intervention).where(Intervention.station_id == st_id))
+    db.execute(delete(InterventionScenario).where(InterventionScenario.station_id == st_id))
+    if alert_ids:
+        db.execute(delete(AlertEvidence).where(AlertEvidence.alert_id.in_(alert_ids)))
+    db.execute(delete(Alert).where(Alert.station_id == st_id))
+    db.execute(delete(RiskAssessment).where(RiskAssessment.station_id == st_id))
+    if fc_ids:
+        db.execute(delete(ForecastPoint).where(ForecastPoint.forecast_run_id.in_(fc_ids)))
+    db.execute(delete(ForecastRun).where(ForecastRun.station_id == st_id))
+    db.execute(delete(RechargeAssessment).where(RechargeAssessment.station_id == st_id))
+    db.execute(delete(ExtractionAssessment).where(ExtractionAssessment.station_id == st_id))
+    db.execute(delete(HydrometObservation).where(HydrometObservation.station_id == st_id))
+    db.execute(delete(SensorHealth).where(SensorHealth.station_id == st_id))
+    db.execute(delete(QCEvent).where(QCEvent.station_id == st_id))
+    db.execute(delete(ValidatedReading).where(ValidatedReading.station_id == st_id))
+    db.execute(delete(RawReading).where(RawReading.station_id == st_id))
+    db.delete(st)
+    db.add(
+        AuditLog(
+            actor_user_id=current_user.id,
+            actor_role=current_user.role.name if current_user.role else "user",
+            action="STATION_DELETED",
+            entity_type="station",
+            entity_id=st_id,
+            details={"station_code": station_code},
+        )
+    )
+    db.commit()
+    event_bus.publish(
+        "station",
+        "deleted",
+        {"station_code": station_code},
+        actor_role=current_user.role.name if current_user.role else "user",
+    )
+    return {"deleted": True, "station_code": station_code}
+
+

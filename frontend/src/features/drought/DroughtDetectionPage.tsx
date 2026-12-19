@@ -183,7 +183,7 @@ export const DroughtDetectionPage: React.FC = () => {
             <span className="livo-gradient-text">Maharashtra</span> Drought Prediction System
           </h1>
           <p className="text-xs text-[#6B6670] mt-0.5">
-            CHIRPS Rainfall, MODIS NDVI/ET &amp; GLDAS Soil Moisture across 35 districts (XGBoost 96% · RF 94% · LSTM 89%).
+            CHIRPS Rainfall, MODIS NDVI/ET &amp; GLDAS Soil Moisture across 35 districts (Chronological XGBoost · RF · LSTM).
           </p>
         </div>
 

@@ -61,8 +61,15 @@ def evaluate_crisis_and_generate_alert(
     # Composite risk score 0..100
     depth_ratio = min(1.0, (latest_depth or 0.0) / max(1.0, station.emergency_threshold_m))
     stage_ratio = min(1.0, (stage_pct or 60.0) / 110.0)
-    slope_val = max(0.0, hydrology.get("trends", {}).get("weekly_slope_m_per_day", 0.0))
+    slope_7d = hydrology.get("trends", {}).get("weekly_slope_m_per_day")
+    slope_val = max(0.0, slope_7d if slope_7d is not None else 0.0)
     slope_ratio = min(1.0, slope_val / 0.4)
+    cgwb_category = hydrology.get("extraction", {}).get("extraction_category", "UNKNOWN")
+    rain_corr = hydrology.get("recharge", {}).get("rainfall_correlation_r")
+    rain_lag = hydrology.get("recharge", {}).get("rainfall_lag_days")
+    daily_rech_idx = hydrology.get("recharge", {}).get("daily_recharge_index")
+    seasonal_rech_idx = hydrology.get("recharge", {}).get("seasonal_recharge_index")
+    rapid_depletion = bool(hydrology.get("aquifer_risk", {}).get("rapid_depletion_trend", False))
     risk_score = round((0.45 * depth_ratio + 0.30 * slope_ratio + 0.25 * stage_ratio) * 100.0, 1)
 
     depl_prob = round(min(0.99, max(0.05, 0.25 + (0.45 if five_pt.genuine_depletion_flagged else 0.0) + 0.30 * slope_ratio)), 3)
@@ -90,6 +97,13 @@ def evaluate_crisis_and_generate_alert(
             "forecast_1m_m": pred_1m,
             "forecast_6m_m": pred_6m,
             "stage_of_extraction_pct": stage_pct,
+            "cgwb_category": cgwb_category,
+            "water_table_slope_7d_m_per_day": slope_7d,
+            "rainfall_correlation_r": rain_corr,
+            "rainfall_lag_days": rain_lag,
+            "daily_recharge_index": daily_rech_idx,
+            "seasonal_recharge_index": seasonal_rech_idx,
+            "rapid_depletion_trend": rapid_depletion,
             "sensor_fault_count": five_pt.sensor_fault_count,
         },
         uncertainty_notes=uncertainty_notes,
@@ -117,9 +131,13 @@ def evaluate_crisis_and_generate_alert(
             top_k=3,
         )
         intervention_txt = _compose_grounded_intervention(station, risk_level, citations, hydrology)
+        slope_note = f"{slope_7d:+.4f} m/d" if slope_7d is not None else "N/A"
+        stage_label = f"{stage_pct:.1f}% ({cgwb_category})" if stage_pct is not None else f"INSUFFICIENT_DATA ({cgwb_category})"
+        rain_note = f"r={rain_corr:.3f} (lag {rain_lag}d)" if rain_corr is not None else "r=N/A"
         summary_en = (
             f"[{risk_level}] Genuine groundwater depletion verified at {station.name} ({station.station_code}, "
-            f"{station.taluka}, {station.district}, {station.aquifer_type}). Valid depth={latest_depth:.2f} m_bgl "
+            f"{station.taluka}, {station.district}, {station.aquifer_type}). Valid depth={latest_depth:.2f} m_bgl, "
+            f"7d slope={slope_note}, CGWB stage={stage_label}, rain corr={rain_note} "
             f"(7d={pred_7d}m, 1m={pred_1m}m, 6m={pred_6m}m). {five_pt.sensor_fault_count} sensor fault(s) isolated prior to modeling."
         )
         resp_role = "District Collector / Policymaker & Water Manager" if risk_level in {"CRITICAL", "EMERGENCY"} else "Water Manager & Field Officer"
@@ -212,18 +230,23 @@ def _compose_grounded_intervention(
 ) -> str:
     is_basalt = "basalt" in station.aquifer_type.lower()
     stage = hydrology.get("extraction", {}).get("stage_of_extraction_pct")
-    stage_note = f" (Stage of Extraction {stage:.1f}%)" if stage is not None else ""
+    cgwb_cat = hydrology.get("extraction", {}).get("extraction_category", "UNKNOWN")
+    slope_7d = hydrology.get("trends", {}).get("weekly_slope_m_per_day")
+    rain_corr = hydrology.get("recharge", {}).get("rainfall_correlation_r")
+    stage_note = f" (CGWB Stage of Extraction {stage:.1f}% · {cgwb_cat})" if stage is not None else f" (CGWB Category: {cgwb_cat})"
+    slope_note = f" | 7d slope {slope_7d:+.4f} m/d" if slope_7d is not None else ""
+    corr_note = f" | Rain r={rain_corr:.3f}" if rain_corr is not None else ""
     cit_refs = "; ".join(f"{c['document_title']} ({c['section']}, p.{c['page_number']})" for c in citations)
 
     if risk_level in {"CRITICAL", "EMERGENCY"}:
         core = (
-            f"1) Enforce Section 4 pumping/borewell regulation under Maharashtra Groundwater Act 2009{stage_note} and convene Watershed Water Resources Committee (Section 29). "
+            f"1) Enforce Section 4 pumping/borewell regulation under Maharashtra Groundwater Act 2009{stage_note}{slope_note}{corr_note} and convene Watershed Water Resources Committee (Section 29). "
             f"2) Mandate immediate 20-30% extraction curtailment via PMKSY micro-irrigation & Atal Jal community water budgeting. "
             f"3) Prioritize {'distributed percolation tanks, nalah bunds, and dug-well gravity recharge (CGWB Table 5.3 Group-I Basalt)' if is_basalt else 'recharge basins, connector wells, and stream modification (CGWB Table 5.3 Group-III Alluvium)'}."
         )
     else:
         core = (
-            f"1) Initiate Atal Jal Gram Panchayat Water Security Plan water budgeting and 10-20% extraction moderation{stage_note}. "
+            f"1) Initiate Atal Jal Gram Panchayat Water Security Plan water budgeting and 10-20% extraction moderation{stage_note}{slope_note}{corr_note}. "
             f"2) Inspect existing {'check dams, gully plugs, and recharge shafts along basalt lineaments' if is_basalt else 'alluvial recharge pits and irrigation schedules'} prior to next rainfall event."
         )
     return f"{core} Grounded references: {cit_refs}."

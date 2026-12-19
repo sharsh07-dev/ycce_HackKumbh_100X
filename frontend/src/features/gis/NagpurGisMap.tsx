@@ -37,7 +37,7 @@ const BASEMAPS: Record<BasemapId, { label: string; url: string; attribution: str
   offline: {
     label: 'Offline Vector Grid',
     url: '',
-    attribution: 'AquaSentinel Offline GIS Vector Layer',
+    attribution: 'AquaSafe Offline GIS Vector Layer',
   },
 };
 

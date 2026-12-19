@@ -107,6 +107,7 @@ def get_research_datasets(
         rr = raw_map.get(vr.raw_reading_id) if vr.raw_reading_id else None
         hm = hm_by_ts.get(vr.timestamp.isoformat())
         joined_readings.append({
+            "id": vr.id,
             "timestamp": vr.timestamp.isoformat(),
             "original_value": rr.raw_value if rr else vr.raw_value_m_bgl,
             "original_unit": rr.raw_unit if rr else "m_bgl",

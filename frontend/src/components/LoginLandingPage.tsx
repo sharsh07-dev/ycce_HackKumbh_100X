@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { prefersReducedMotion } from '../hooks/useGsapAnimations';
 import { devQuickLogin } from '../services/api';
 import { useAppStore } from '../stores/useAppStore';
-import type { RoleName } from '../types';
+import type { NavPageId, RoleName } from '../types';
 import { QUICK_USERS, ROLE_DEFAULT_PAGES } from '../utils/roles';
 import { tr } from '../utils/i18n';
 import { RegisterForm, SignInForm } from './AuthForms';
@@ -45,13 +45,13 @@ export const LoginLandingPage: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
-  async function handleQuickRole(username: string, role: RoleName) {
+  async function handleQuickRole(username: string, role: RoleName, targetPage?: NavPageId) {
     setQuickLoading(username);
     setQuickErr(null);
     try {
       const res = await devQuickLogin(username);
       setAuth(res.access_token, res.user, res.refresh_token, res.expires_in);
-      setActivePage(ROLE_DEFAULT_PAGES[role]);
+      setActivePage(targetPage ?? ROLE_DEFAULT_PAGES[role]);
     } catch (e: any) {
       setQuickErr(e.message || 'Quick login failed');
     } finally {
@@ -74,12 +74,21 @@ export const LoginLandingPage: React.FC = () => {
               <Droplets className="h-5 w-5 text-white" />
             </div>
             <div>
-              <div className="text-base font-bold tracking-tight text-[#111116]">AquaSentinel AI</div>
+              <div className="text-base font-bold tracking-tight text-[#111116]">AquaSafe</div>
               <div className="text-[11px] text-[#6B6670] font-medium">{tr('regionTag', uiLang)}</div>
             </div>
           </div>
 
-          <div className="flex items-center">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={quickLoading !== null}
+              onClick={() => handleQuickRole('policymaker', 'policymaker', 'administration')}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#ECE2E7] bg-white text-xs font-bold text-[#111116] hover:border-[#8B5CF6]/50 transition shadow-2xs disabled:opacity-50"
+            >
+              <Lock className="h-3.5 w-3.5 text-[#8B5CF6]" />
+              <span>Admin Dashboard</span>
+            </button>
             <LanguageTranslatorMenu />
           </div>
         </header>
@@ -127,8 +136,8 @@ export const LoginLandingPage: React.FC = () => {
 
             <div className="gsap-landing-hero flex flex-wrap items-center gap-5 text-[11px] font-medium text-[#6B6670] pt-1">
               <span>° 1-Click Free Role Access</span>
-              <span>° XGBoost 96% + RF + LSTM</span>
-              <span>° 35 Maharashtra Districts</span>
+              <span>° Live XGBoost + RF + LSTM Backtest</span>
+              <span>° Real-Time Interconnected Dashboards</span>
             </div>
           </div>
 

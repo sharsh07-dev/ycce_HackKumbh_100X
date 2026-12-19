@@ -154,6 +154,40 @@ export const WaterManagerDesk: React.FC = () => {
     onError: (e: any) => setErr(e.message),
   });
 
+  const editAlertMut = useMutation({
+    mutationFn: ({ alertId, risk_level, status }: { alertId: string; risk_level?: string; status?: string }) =>
+      apiFetch(`/governance/alerts/${alertId}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ risk_level, status }),
+      }),
+    onSuccess: () => {
+      setErr(null);
+      setMsg('Alert updated and synced across dashboards.');
+      invalidateAll();
+    },
+    onError: (e: any) => setErr(e.message),
+  });
+
+  const deleteAlertMut = useMutation({
+    mutationFn: (alertId: string) => apiFetch(`/governance/alerts/${alertId}`, { method: 'DELETE' }),
+    onSuccess: () => {
+      setErr(null);
+      setMsg('Alert deleted and removed across dashboards.');
+      invalidateAll();
+    },
+    onError: (e: any) => setErr(e.message),
+  });
+
+  const deleteTicketMut = useMutation({
+    mutationFn: (ticketId: string) => apiFetch(`/governance/tickets/${ticketId}`, { method: 'DELETE' }),
+    onSuccess: () => {
+      setErr(null);
+      setMsg('Ticket deleted and synced across dashboards.');
+      invalidateAll();
+    },
+    onError: (e: any) => setErr(e.message),
+  });
+
   const sum = ws?.summary || {};
   const stations = ws?.stations || [];
   const officerList = officers || [];
@@ -519,6 +553,31 @@ export const WaterManagerDesk: React.FC = () => {
                         <AlertTriangle className="h-3.5 w-3.5" /> Escalate Case
                       </button>
                     )}
+                    {canAct && (
+                      <>
+                        <button
+                          onClick={() => {
+                            const nextRisk = window.prompt('Update risk level (WATCH, WARNING, CRITICAL, EMERGENCY):', al.risk_level);
+                            if (nextRisk && nextRisk.trim()) {
+                              editAlertMut.mutate({ alertId: al.id, risk_level: nextRisk.trim().toUpperCase() });
+                            }
+                          }}
+                          className="px-2 py-1 rounded border border-slate-300 bg-white text-[11px] text-slate-700 hover:bg-slate-50"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          onClick={() => {
+                            if (window.confirm('Delete this alert across all dashboards?')) {
+                              deleteAlertMut.mutate(al.id);
+                            }
+                          }}
+                          className="px-2 py-1 rounded border border-red-200 bg-white text-[11px] text-red-700 hover:bg-red-50"
+                        >
+                          Delete
+                        </button>
+                      </>
+                    )}
                   </div>
                 </div>
                 <p className="text-xs text-slate-700 bg-slate-50 border border-slate-200 p-2.5 rounded">{al.summary_en}</p>
@@ -600,6 +659,18 @@ export const WaterManagerDesk: React.FC = () => {
                         >
                           Assign Officer
                         </button>
+                        {canAct && (
+                          <button
+                            onClick={() => {
+                              if (window.confirm(`Delete ticket ${t.ticket_code}?`)) {
+                                deleteTicketMut.mutate(t.id);
+                              }
+                            }}
+                            className="px-2 py-1 rounded border border-red-200 bg-white text-xs text-red-700 hover:bg-red-50"
+                          >
+                            Delete
+                          </button>
+                        )}
                       </div>
                     )}
                   </div>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   AlertOctagon,
@@ -6,12 +6,14 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  ClipboardCheck,
   Download,
   ExternalLink,
   FileSpreadsheet,
   MapPin,
   MessageSquareWarning,
   PlayCircle,
+  RotateCcw,
   ShieldCheck,
   Sliders,
   Smartphone,
@@ -58,9 +60,17 @@ export const PolicymakerDesk: React.FC = () => {
   const mergeAndroidReports = useFirebaseSignalStore((s) => s.mergeAndroidReports);
   const setActiveReportPopup = useFirebaseSignalStore((s) => s.setActiveReportPopup);
   const [district, setDistrict] = useState<string>('all');
+  const [deskSection, setDeskSection] = useState<'regional' | 'reports' | 'villages' | 'interventions'>('regional');
   const [expandedStation, setExpandedStation] = useState<string | null>(null);
+  const [updatingReportId, setUpdatingReportId] = useState<string | null>(null);
   const [actionMsg, setActionMsg] = useState<string | null>(null);
   const [actionErr, setActionErr] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (highlightedReportId) {
+      setDeskSection('reports');
+    }
+  }, [highlightedReportId]);
 
   const androidDbQuery = useQuery<any[]>({
     queryKey: ['android-reports'],
@@ -68,6 +78,7 @@ export const PolicymakerDesk: React.FC = () => {
   });
 
   const handleAndroidReportStatus = async (rep: AndroidCitizenReport, nextStatus: string) => {
+    setUpdatingReportId(rep.report_id);
     try {
       await updateAndroidReportStatus(
         rep.report_id,
@@ -82,10 +93,16 @@ export const PolicymakerDesk: React.FC = () => {
       }
       mergeAndroidReports([{ ...rep, status: nextStatus }]);
       setActionErr(null);
-      setActionMsg(`Mobile complaint ${rep.report_id.slice(0, 10)} updated to ${nextStatus} & synced back to Android.`);
+      setActionMsg(
+        nextStatus === 'RESOLVED'
+          ? `Report "${rep.activityType}" marked as Resolved.`
+          : `Report "${rep.activityType}" updated to ${nextStatus}.`
+      );
       qc.invalidateQueries({ queryKey: ['android-reports'] });
     } catch (e: any) {
-      setActionErr(e?.message || 'Failed to update mobile complaint status.');
+      setActionErr(e?.message || 'Failed to update report status.');
+    } finally {
+      setUpdatingReportId(null);
     }
   };
 
@@ -148,6 +165,41 @@ export const PolicymakerDesk: React.FC = () => {
     },
   });
 
+  const editInterventionMut = useMutation({
+    mutationFn: ({ id, title, target_extraction_cut_pct }: { id: string; title: string; target_extraction_cut_pct: number }) =>
+      apiFetch(`/governance/interventions/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ title, target_extraction_cut_pct }),
+      }),
+    onSuccess: () => {
+      setActionErr(null);
+      setActionMsg('Intervention updated and broadcast across dashboards.');
+      qc.invalidateQueries({ queryKey: ['policymaker-brief'] });
+    },
+    onError: (e: any) => setActionErr(e.message || 'Failed to edit intervention.'),
+  });
+
+  const deleteInterventionMut = useMutation({
+    mutationFn: (id: string) => apiFetch(`/governance/interventions/${id}`, { method: 'DELETE' }),
+    onSuccess: () => {
+      setActionErr(null);
+      setActionMsg('Intervention deleted and synced across dashboards.');
+      qc.invalidateQueries({ queryKey: ['policymaker-brief'] });
+    },
+    onError: (e: any) => setActionErr(e.message || 'Delete requires Policymaker role.'),
+  });
+
+  const deleteAndroidReportMut = useMutation({
+    mutationFn: (reportId: string) =>
+      apiFetch(`/governance/android-reports/${encodeURIComponent(reportId)}`, { method: 'DELETE' }),
+    onSuccess: () => {
+      setActionErr(null);
+      setActionMsg('Citizen report deleted from backend database.');
+      qc.invalidateQueries({ queryKey: ['android-reports'] });
+    },
+    onError: (e: any) => setActionErr(e.message || 'Failed to delete citizen report.'),
+  });
+
   const brief = briefQuery.data;
   const summary = brief?.summary;
   const blocks = brief?.blocks || [];
@@ -160,30 +212,26 @@ export const PolicymakerDesk: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header & Administrative Downloads */}
-      <div className="bg-white border border-slate-200 rounded-lg p-5 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-base font-semibold text-[#111116]">
-            {tr('policymakerTitle', uiLang)}
-          </h2>
-          <p className="text-xs text-slate-600 mt-0.5">
-            {tr('policymakerSub', uiLang)}
-          </p>
-        </div>
-
+      {/* Compact Filter & Administrative Export Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <select
             aria-label="Filter District"
             value={district}
             onChange={(e) => setDistrict(e.target.value)}
-            className="px-3 py-1.5 rounded border border-slate-300 bg-white text-xs font-medium text-slate-800"
+            className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-800"
           >
             <option value="all">All Districts (Nagpur & Vidarbha)</option>
             <option value="Nagpur">Nagpur District</option>
             <option value="Wardha">Wardha District</option>
             <option value="Amravati">Amravati District</option>
           </select>
+          <span className="text-xs text-slate-500">
+            {blocks.length} assessment blocks · {villages.length} monitored sites
+          </span>
+        </div>
 
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() =>
               downloadExportFile(
@@ -191,10 +239,10 @@ export const PolicymakerDesk: React.FC = () => {
                 `aquasentinel_${district}_administrative_brief.pdf`
               )
             }
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0E0E12] text-white text-xs font-medium hover:bg-[#27272F]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0E0E12] text-white text-xs font-medium hover:bg-[#27272F]"
           >
             <Download className="h-3.5 w-3.5" />
-            Download District Brief (PDF)
+            District Brief (PDF)
           </button>
 
           <button
@@ -204,7 +252,7 @@ export const PolicymakerDesk: React.FC = () => {
                 `aquasentinel_${district}_priority_villages.csv`
               )
             }
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-slate-300 bg-white text-[#111116] text-xs font-medium hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-[#111116] text-xs font-medium hover:bg-slate-50"
           >
             <FileSpreadsheet className="h-3.5 w-3.5" />
             Priority Villages (CSV)
@@ -263,7 +311,7 @@ export const PolicymakerDesk: React.FC = () => {
         </div>
       </div>
 
-      {/* Live Android Mobile Citizen Reports & Complaints (Firebase + Backend Sync) */}
+      {/* Section Switcher + Active Report Alert + Dedicated Tab Views */}
       {(() => {
         const mergedMap = new Map<string, AndroidCitizenReport>();
         for (const row of androidDbQuery.data || []) {
@@ -290,126 +338,270 @@ export const PolicymakerDesk: React.FC = () => {
         const combinedReports = Array.from(mergedMap.values()).sort(
           (a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime()
         );
-        const pendingCount = combinedReports.filter((r) => r.status === 'PENDING' || r.status === 'SUBMITTED').length;
+        const activeReports = combinedReports.filter((r) => r.status !== 'RESOLVED' && r.status !== 'REJECTED');
+        const resolvedReports = combinedReports.filter((r) => r.status === 'RESOLVED' || r.status === 'REJECTED');
+        const pendingCount = activeReports.length;
 
-        return (
-          <div className="bg-white border border-[#DDD6FE] rounded-xl overflow-hidden shadow-2xs">
-            <div className="px-5 py-3.5 border-b border-[#ECE2E7] bg-gradient-to-r from-[#F5F3FF]/70 via-[#FDF2F8]/70 to-white flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div className="p-1.5 rounded-lg bg-[#0E0E12] text-white">
-                  <Smartphone className="h-4 w-4 text-[#F472B6]" />
+        const renderReportRow = (rep: AndroidCitizenReport, isResolved: boolean) => {
+          const isHighlighted = highlightedReportId === rep.report_id;
+          const isBusy = updatingReportId === rep.report_id;
+          return (
+            <div
+              key={rep.report_id}
+              className={`p-4 flex flex-wrap items-center justify-between gap-4 transition-colors ${
+                isHighlighted
+                  ? 'bg-[#FDF2F8]/70 ring-1 ring-inset ring-[#EC4899]/40'
+                  : isResolved
+                  ? 'bg-slate-50/50'
+                  : 'bg-white hover:bg-slate-50/40'
+              }`}
+            >
+              <div className="space-y-1.5 flex-1 min-w-[260px]">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-bold text-[#111116]">{rep.activityType}</span>
+                  <span
+                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                      rep.status === 'RESOLVED'
+                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                        : rep.status === 'VERIFIED'
+                        ? 'bg-teal-100 text-teal-800 border border-teal-200'
+                        : rep.status === 'INVESTIGATING'
+                        ? 'bg-sky-100 text-sky-800 border border-sky-200'
+                        : 'bg-amber-100 text-amber-800 border border-amber-200'
+                    }`}
+                  >
+                    {rep.status === 'RESOLVED' && <CheckCircle2 className="h-3 w-3" />}
+                    {rep.status}
+                  </span>
+                  <span className="text-[11px] text-slate-500">
+                    {rep.reporter || 'Mobile Citizen'} · {new Date(rep.submittedAt).toLocaleString()}
+                  </span>
                 </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-[#111116] flex items-center gap-2">
-                    Live Android Citizen Reports &amp; Complaints
-                    {pendingCount > 0 && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EC4899] text-white">
-                        {pendingCount} Pending
-                      </span>
-                    )}
-                  </h3>
-                  <p className="text-[11px] text-slate-600">
-                    Real-time bidirectional sync with Android App (`hackkumbh` Firebase RTDB + Firestore + Backend DB)
-                  </p>
+                <p className="text-xs text-slate-700">{rep.description || 'No additional description provided.'}</p>
+                <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+                  <span className="inline-flex items-center gap-1 font-mono">
+                    <MapPin className="h-3 w-3 text-[#EC4899]" />
+                    {rep.gpsLocation}
+                  </span>
+                  {rep.imageUrl && (
+                    <a
+                      href={rep.imageUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-teal-700 font-semibold hover:underline"
+                    >
+                      <ExternalLink className="h-3 w-3" />
+                      View Photo Evidence
+                    </a>
+                  )}
                 </div>
               </div>
-              {combinedReports.length > 0 && (
+
+              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                {!isResolved ? (
+                  <>
+                    <button
+                      disabled={isBusy}
+                      onClick={() => handleAndroidReportStatus(rep, 'INVESTIGATING')}
+                      className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition ${
+                        rep.status === 'INVESTIGATING'
+                          ? 'bg-sky-600 text-white border-sky-600'
+                          : 'bg-sky-50 text-sky-800 border-sky-200 hover:bg-sky-100'
+                      } disabled:opacity-50`}
+                    >
+                      Investigating
+                    </button>
+                    <button
+                      disabled={isBusy}
+                      onClick={() => handleAndroidReportStatus(rep, 'VERIFIED')}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition ${
+                        rep.status === 'VERIFIED'
+                          ? 'bg-teal-800 text-white ring-2 ring-teal-300'
+                          : 'bg-teal-700 text-white hover:bg-teal-800'
+                      } disabled:opacity-50`}
+                    >
+                      <ClipboardCheck className="h-3 w-3" />
+                      Verify
+                    </button>
+                    <button
+                      disabled={isBusy}
+                      onClick={() => handleAndroidReportStatus(rep, 'RESOLVED')}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0E0E12] text-white text-[11px] font-semibold hover:bg-[#27272F] disabled:opacity-50"
+                    >
+                      <CheckCircle2 className="h-3 w-3" />
+                      {isBusy ? 'Saving...' : 'Mark Resolved'}
+                    </button>
+                  </>
+                ) : (
+                    <button
+                      disabled={isBusy}
+                      onClick={() => handleAndroidReportStatus(rep, 'PENDING')}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-600 text-[11px] font-semibold hover:bg-slate-50 disabled:opacity-50"
+                    >
+                      <RotateCcw className="h-3 w-3" />
+                      Reopen
+                    </button>
+                )}
+                {canApprove && (
+                  <button
+                    disabled={isBusy}
+                    onClick={() => {
+                      if (window.confirm('Delete this citizen report from database?')) {
+                        deleteAndroidReportMut.mutate(rep.report_id);
+                      }
+                    }}
+                    className="px-2 py-1.5 rounded-lg border border-red-200 bg-white text-red-700 text-[11px] font-semibold hover:bg-red-50 disabled:opacity-50"
+                  >
+                    Delete
+                  </button>
+                )}
+              </div>
+            </div>
+          );
+        };
+
+        return (
+          <div className="space-y-4">
+            {/* Clean 4-Tab Section Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl p-1.5 shadow-2xs">
+              <div className="flex flex-wrap items-center gap-1.5">
                 <button
-                  onClick={() => setActiveReportPopup(combinedReports[0])}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#DDD6FE] bg-white text-xs font-semibold text-[#111116] hover:border-[#EC4899]"
+                  onClick={() => setDeskSection('regional')}
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition ${
+                    deskSection === 'regional'
+                      ? 'bg-[#0E0E12] text-white shadow-xs'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-[#111116]'
+                  }`}
                 >
-                  <MessageSquareWarning className="h-3.5 w-3.5 text-[#EC4899]" />
-                  Inspect Latest Popup
+                  <AlertOctagon className={`h-3.5 w-3.5 ${deskSection === 'regional' ? 'text-[#F472B6]' : 'text-red-500'}`} />
+                  1. Regional Risk &amp; Blocks
+                  <span className="px-1.5 py-0.5 rounded bg-white/15 text-[10px] tabular-nums">
+                    {blocks.length}
+                  </span>
+                </button>
+
+                <button
+                  onClick={() => setDeskSection('reports')}
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition ${
+                    deskSection === 'reports'
+                      ? 'bg-[#0E0E12] text-white shadow-xs'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-[#111116]'
+                  }`}
+                >
+                  <Smartphone className={`h-3.5 w-3.5 ${deskSection === 'reports' ? 'text-[#F472B6]' : 'text-[#EC4899]'}`} />
+                  2. Citizen Reports
+                  {pendingCount > 0 ? (
+                    <span className="px-1.5 py-0.5 rounded-full bg-[#EC4899] text-white text-[10px] font-bold tabular-nums">
+                      {pendingCount} Active
+                    </span>
+                  ) : (
+                    <span className={`px-1.5 py-0.5 rounded text-[10px] tabular-nums ${deskSection === 'reports' ? 'bg-white/15' : 'bg-slate-100 text-slate-600'}`}>
+                      {combinedReports.length}
+                    </span>
+                  )}
+                </button>
+
+                <button
+                  onClick={() => setDeskSection('villages')}
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition ${
+                    deskSection === 'villages'
+                      ? 'bg-[#0E0E12] text-white shadow-xs'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-[#111116]'
+                  }`}
+                >
+                  <ShieldCheck className={`h-3.5 w-3.5 ${deskSection === 'villages' ? 'text-[#F472B6]' : 'text-teal-600'}`} />
+                  3. Village Priorities
+                  <span className={`px-1.5 py-0.5 rounded text-[10px] tabular-nums ${deskSection === 'villages' ? 'bg-white/15' : 'bg-slate-100 text-slate-600'}`}>
+                    {villages.length}
+                  </span>
+                </button>
+
+                <button
+                  onClick={() => setDeskSection('interventions')}
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition ${
+                    deskSection === 'interventions'
+                      ? 'bg-[#0E0E12] text-white shadow-xs'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-[#111116]'
+                  }`}
+                >
+                  <CheckCircle2 className={`h-3.5 w-3.5 ${deskSection === 'interventions' ? 'text-[#F472B6]' : 'text-sky-600'}`} />
+                  4. Funded Interventions
+                  <span className={`px-1.5 py-0.5 rounded text-[10px] tabular-nums ${deskSection === 'interventions' ? 'bg-white/15' : 'bg-slate-100 text-slate-600'}`}>
+                    {interventions.length}
+                  </span>
+                </button>
+              </div>
+
+              {pendingCount > 0 && deskSection !== 'reports' && (
+                <button
+                  onClick={() => setDeskSection('reports')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FDF2F8] border border-[#FBCFE8] text-[11px] font-bold text-[#9D174D] hover:bg-[#FCE7F3]"
+                >
+                  <MessageSquareWarning className="h-3.5 w-3.5" />
+                  {pendingCount} Active Mobile Report{pendingCount > 1 ? 's' : ''} → Review
                 </button>
               )}
             </div>
 
-            {combinedReports.length === 0 ? (
-              <div className="px-5 py-5 text-xs text-slate-500">
-                Listening on Firebase RTDB (`aquasentinel/android_reports`) &amp; Firestore (`reports`). Any report or complaint sent from the Android app will immediately pop up and appear here.
-              </div>
-            ) : (
-              <div className="divide-y divide-slate-100 max-h-96 overflow-y-auto">
-                {combinedReports.map((rep) => {
-                  const isHighlighted = highlightedReportId === rep.report_id;
-                  return (
-                    <div
-                      key={rep.report_id}
-                      className={`p-4 flex flex-wrap items-start justify-between gap-4 ${
-                        isHighlighted ? 'bg-[#FDF2F8]/60 ring-1 ring-inset ring-[#EC4899]/40' : ''
-                      }`}
-                    >
-                      <div className="space-y-1.5 flex-1 min-w-[260px]">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-xs font-bold text-[#111116]">{rep.activityType}</span>
-                          <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                              rep.status === 'RESOLVED'
-                                ? 'bg-slate-100 text-slate-700'
-                                : rep.status === 'VERIFIED'
-                                ? 'bg-teal-100 text-teal-800'
-                                : rep.status === 'INVESTIGATING'
-                                ? 'bg-sky-100 text-sky-800'
-                                : 'bg-amber-100 text-amber-800'
-                            }`}
-                          >
-                            {rep.status}
-                          </span>
-                          <span className="text-[11px] text-slate-500">
-                            {rep.reporter || 'Mobile Citizen'} · {new Date(rep.submittedAt).toLocaleString()}
-                          </span>
-                        </div>
-                        <p className="text-xs text-slate-700">{rep.description}</p>
-                        <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
-                          <span className="inline-flex items-center gap-1 font-mono">
-                            <MapPin className="h-3 w-3 text-[#EC4899]" />
-                            {rep.gpsLocation}
-                          </span>
-                          {rep.imageUrl && (
-                            <a
-                              href={rep.imageUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1 text-teal-700 font-semibold hover:underline"
-                            >
-                              <ExternalLink className="h-3 w-3" />
-                              View Photo Evidence
-                            </a>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                        <button
-                          onClick={() => handleAndroidReportStatus(rep, 'INVESTIGATING')}
-                          className="px-2.5 py-1 rounded-lg border border-sky-200 bg-sky-50 text-sky-800 text-[11px] font-semibold hover:bg-sky-100"
-                        >
-                          Investigating
-                        </button>
-                        <button
-                          onClick={() => handleAndroidReportStatus(rep, 'VERIFIED')}
-                          className="px-2.5 py-1 rounded-lg bg-teal-700 text-white text-[11px] font-semibold hover:bg-teal-800"
-                        >
-                          Verify
-                        </button>
-                        <button
-                          onClick={() => handleAndroidReportStatus(rep, 'RESOLVED')}
-                          className="px-2.5 py-1 rounded-lg bg-[#0E0E12] text-white text-[11px] font-semibold hover:bg-[#27272F]"
-                        >
-                          Resolve
-                        </button>
-                      </div>
+            {deskSection === 'reports' && (
+              <div className="space-y-4">
+                <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
+                  <div className="px-5 py-3.5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h3 className="text-sm font-semibold text-[#111116]">
+                        Active Citizen Reports &amp; Complaints ({activeReports.length})
+                      </h3>
+                      <p className="text-[11px] text-slate-600">
+                        Submitted from the mobile app — review evidence, verify on ground, or mark resolved.
+                      </p>
                     </div>
-                  );
-                })}
+                    {combinedReports.length > 0 && (
+                      <button
+                        onClick={() => setActiveReportPopup(combinedReports[0])}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-[#111116] hover:bg-slate-50"
+                      >
+                        <MessageSquareWarning className="h-3.5 w-3.5 text-[#EC4899]" />
+                        Inspect Latest Popup
+                      </button>
+                    )}
+                  </div>
+
+                  {activeReports.length === 0 ? (
+                    <div className="px-5 py-6 text-xs text-slate-500 flex items-center gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-teal-600" />
+                      All citizen reports are resolved. New reports from Android will pop up automatically here.
+                    </div>
+                  ) : (
+                    <div className="divide-y divide-slate-100">
+                      {activeReports.map((rep) => renderReportRow(rep, false))}
+                    </div>
+                  )}
+                </div>
+
+                {resolvedReports.length > 0 && (
+                  <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+                    <div className="px-5 py-3 border-b border-slate-200 bg-emerald-50/40 flex items-center justify-between">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-emerald-900">
+                        <CheckCircle2 className="h-4 w-4 text-emerald-700" />
+                        Resolved Citizen Reports ({resolvedReports.length})
+                      </div>
+                      <span className="text-[11px] text-slate-500">Closed cases</span>
+                    </div>
+                    <div className="divide-y divide-slate-100">
+                      {resolvedReports.map((rep) => renderReportRow(rep, true))}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </div>
         );
       })()}
 
-      {/* Requirement #2: Critical & Over-Exploited Areas Spotlight */}
-      <div className="bg-white border border-red-200 rounded-lg p-5 space-y-3">
+      {/* Section 1: Regional Risk & Blocks */}
+      {deskSection === 'regional' && (
+        <>
+          <div className="bg-white border border-red-200 rounded-xl p-5 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <AlertOctagon className="h-4 w-4 text-red-600" />
@@ -537,9 +729,12 @@ export const PolicymakerDesk: React.FC = () => {
           </table>
         </div>
       </div>
+        </>
+      )}
 
-      {/* Requirements #3, #4, #5, #6, #7: Priority-Wise List of Villages Requiring Intervention */}
-      <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+      {/* Section 3: Village Priorities */}
+      {deskSection === 'villages' && (
+      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
         <div className="px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-semibold text-[#111116]">
@@ -712,9 +907,11 @@ export const PolicymakerDesk: React.FC = () => {
           </table>
         </div>
       </div>
+      )}
 
-      {/* Requirement #7: Approve & Monitor Groundwater Conservation Interventions */}
-      <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+      {/* Section 4: Funded Interventions */}
+      {deskSection === 'interventions' && (
+      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
         <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
           <div>
             <h3 className="text-sm font-semibold text-[#111116]">
@@ -823,6 +1020,36 @@ export const PolicymakerDesk: React.FC = () => {
                           <CheckCircle2 className="h-3 w-3" /> Mark Completed
                         </button>
                       )}
+                      {canApprove && (
+                        <>
+                          <button
+                            onClick={() => {
+                              const nextTitle = window.prompt('Update intervention title:', iv.title);
+                              const nextCut = window.prompt('Target extraction cut (%):', String(iv.target_extraction_cut_pct ?? 20));
+                              if (nextTitle && nextCut) {
+                                editInterventionMut.mutate({
+                                  id: iv.id,
+                                  title: nextTitle.trim(),
+                                  target_extraction_cut_pct: Number(nextCut) || 20,
+                                });
+                              }
+                            }}
+                            className="px-2 py-1 rounded border border-slate-300 bg-white text-[11px] text-slate-700 hover:bg-slate-50"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            onClick={() => {
+                              if (window.confirm(`Delete intervention "${iv.title}"?`)) {
+                                deleteInterventionMut.mutate(iv.id);
+                              }
+                            }}
+                            className="px-2 py-1 rounded border border-red-200 bg-white text-[11px] text-red-700 hover:bg-red-50"
+                          >
+                            Delete
+                          </button>
+                        </>
+                      )}
                     </div>
                   </td>
                 </tr>
@@ -831,6 +1058,7 @@ export const PolicymakerDesk: React.FC = () => {
           </table>
         </div>
       </div>
+      )}
     </div>
   );
 };

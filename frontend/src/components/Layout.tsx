@@ -31,6 +31,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAppStore } from '../stores/useAppStore';
+import { useFirebaseSignalStore } from '../stores/useFirebaseSignalStore';
 import { prefersReducedMotion, useGsapPageChoreography } from '../hooks/useGsapAnimations';
 import { logoutSession } from '../services/api';
 import type { NavPageId } from '../types';
@@ -75,12 +76,13 @@ const NAV_TABS: Array<{ id: NavPageId; label: string; icon: React.ComponentType<
   { id: 'multilingual-alerts', label: 'Multilingual & Bot', icon: Globe2 },
   { id: 'reports', label: 'Reports', icon: FileSpreadsheet },
   { id: 'evaluation-lab', label: '60s Lab', icon: FlaskConical },
-  { id: 'administration', label: 'Admin', icon: Users },
 ];
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { t } = useTranslation();
   const { user, sessionNotice, setSessionNotice, activePage, setActivePage, setAuthModalOpen, uiLang } = useAppStore();
+  const sseConnected = useFirebaseSignalStore((s) => s.sseConnected);
+  const lastTransmission = useFirebaseSignalStore((s) => s.lastTransmission);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navBarRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLElement>(null);
@@ -139,7 +141,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               </div>
               <div className="leading-tight hidden sm:block">
                 <div className="text-sm font-bold tracking-tight text-[#111116]">
-                  {inJalSankatMode ? 'JalSankat Response OS' : 'AquaSentinel AI'}
+                  {inJalSankatMode ? 'AquaSafe · Relief OS' : 'AquaSafe'}
                 </div>
                 <div className="text-[10px] font-medium text-[#6B6670]">{tr('regionTag', uiLang)}</div>
               </div>
@@ -147,7 +149,37 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
             {/* Right Clean Utility Controls */}
             <div className="flex items-center gap-2 shrink-0">
+              <div
+                className={`hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border ${
+                  sseConnected
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                    : 'bg-slate-50 border-slate-200 text-slate-600'
+                }`}
+                title="Real-time cross-dashboard SSE transmission status"
+              >
+                <span className={`h-2 w-2 rounded-full ${sseConnected ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
+                <span>
+                  {lastTransmission
+                    ? `Synced: ${lastTransmission.entity} ${lastTransmission.action}`
+                    : sseConnected
+                    ? 'Live Bus Connected'
+                    : 'Connecting Bus...'}
+                </span>
+              </div>
               <LanguageTranslatorMenu />
+              <button
+                type="button"
+                onClick={() => setActivePage('administration')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+                  activePage === 'administration'
+                    ? 'bg-[#0E0E12] text-white border-[#0E0E12]'
+                    : 'border-[#ECE2E7] bg-white text-[#111116] hover:border-[#8B5CF6]/50'
+                }`}
+                title="Open System Admin Dashboard"
+              >
+                <Users className={`h-3.5 w-3.5 ${activePage === 'administration' ? 'text-[#F472B6]' : 'text-[#8B5CF6]'}`} />
+                <span className="hidden sm:inline">{getNavLabel('administration', uiLang)}</span>
+              </button>
               {hasJalSankatAccess && hasCoreAccess && (
                 <button
                   onClick={() =>
@@ -282,7 +314,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <div className="flex flex-wrap items-center gap-4 text-[11px] font-semibold text-[#111116]/75 tracking-tight">
               <span>CGWB DWLR</span>
               <span>CHIRPS + MODIS</span>
-              <span>XGBoost 96%</span>
+              <span>Live XGBoost · RF · LSTM</span>
               <span>Atal Bhujal</span>
               <span>Maharashtra Act</span>
             </div>

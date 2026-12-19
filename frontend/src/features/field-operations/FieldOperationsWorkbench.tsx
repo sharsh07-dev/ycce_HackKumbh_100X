@@ -193,6 +193,34 @@ export const FieldOperationsWorkbench: React.FC = () => {
     onError: (e: any) => setErrMsg(e.message),
   });
 
+  const editFieldReportMut = useMutation({
+    mutationFn: ({ reportId, depth, observations: obsText }: { reportId: string; depth?: number; observations?: string }) =>
+      apiFetch(`/governance/field-reports/${reportId}`, {
+        method: 'PATCH',
+        body: JSON.stringify({
+          observed_water_depth_m: depth,
+          observations: obsText,
+        }),
+      }),
+    onSuccess: () => {
+      setErrMsg(null);
+      setStatusMsg('Field inspection report updated and broadcast to all dashboards.');
+      qc.invalidateQueries({ queryKey: ['tickets'] });
+    },
+    onError: (e: any) => setErrMsg(e.message),
+  });
+
+  const deleteFieldReportMut = useMutation({
+    mutationFn: (reportId: string) =>
+      apiFetch(`/governance/field-reports/${reportId}`, { method: 'DELETE' }),
+    onSuccess: () => {
+      setErrMsg(null);
+      setStatusMsg('Field report deleted and synchronized across dashboards.');
+      qc.invalidateQueries({ queryKey: ['tickets'] });
+    },
+    onError: (e: any) => setErrMsg(e.message),
+  });
+
   function captureBrowserGps() {
     if (!navigator.geolocation) {
       setStatusMsg('Browser geolocation unavailable; retain/edit coordinates manually.');
@@ -596,6 +624,33 @@ export const FieldOperationsWorkbench: React.FC = () => {
                     <div className="text-slate-700">
                       Tape Depth: <strong>{fr.observed_water_depth_m ?? '—'} m</strong> · Pump: {fr.pump_status} · {fr.observations}
                     </div>
+                    {user && (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const nextObs = window.prompt('Update field observations:', fr.observations);
+                            if (nextObs !== null && nextObs.trim()) {
+                              editFieldReportMut.mutate({ reportId: fr.id, observations: nextObs.trim() });
+                            }
+                          }}
+                          className="px-2 py-0.5 rounded border border-slate-300 bg-white text-[10px] font-medium text-slate-700 hover:bg-slate-100"
+                        >
+                          Edit Report
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (window.confirm('Delete this field inspection report?')) {
+                              deleteFieldReportMut.mutate(fr.id);
+                            }
+                          }}
+                          className="px-2 py-0.5 rounded border border-red-200 bg-white text-[10px] font-medium text-red-700 hover:bg-red-50"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    )}
                     {fr.photo_paths?.length > 0 && (
                       <div className="text-[11px] text-slate-500">
                         Geo-tagged Photos ({fr.photo_paths.length}): {fr.photo_paths.join(', ')}

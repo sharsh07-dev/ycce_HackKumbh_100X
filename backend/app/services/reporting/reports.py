@@ -65,8 +65,10 @@ def export_stations_csv(db: Session) -> str:
     w = csv.writer(buf)
     w.writerow([
         "station_code", "name", "district", "taluka", "aquifer_type", "specific_yield",
-        "latest_valid_depth_m", "risk_level", "stage_of_extraction_pct", "extraction_status",
-        "latest_qc_faults", "warning_threshold_m", "critical_threshold_m",
+        "latest_valid_depth_m", "risk_level", "stage_of_extraction_pct", "cgwb_category",
+        "extraction_status", "water_table_slope_m_per_day", "daily_recharge_index",
+        "rainfall_correlation_r", "rainfall_lag_days", "latest_qc_faults",
+        "warning_threshold_m", "critical_threshold_m",
     ])
     stations = db.execute(select(Station).order_by(Station.station_code.asc())).scalars().all()
     for st in stations:
@@ -82,6 +84,9 @@ def export_stations_csv(db: Session) -> str:
         latest_ext = db.execute(
             select(ExtractionAssessment).where(ExtractionAssessment.station_id == st.id).order_by(ExtractionAssessment.created_at.desc()).limit(1)
         ).scalar_one_or_none()
+        latest_rech = db.execute(
+            select(RechargeAssessment).where(RechargeAssessment.station_id == st.id).order_by(RechargeAssessment.created_at.desc()).limit(1)
+        ).scalar_one_or_none()
         fault_cnt = len(
             db.execute(select(QCEvent.id).where(QCEvent.station_id == st.id, QCEvent.event_category.in_(["SENSOR_FAULT", "COMBINED"]))).scalars().all()
         )
@@ -95,7 +100,12 @@ def export_stations_csv(db: Session) -> str:
             round(latest_val.validated_value_m_bgl, 3) if (latest_val and latest_val.validated_value_m_bgl is not None) else "",
             latest_risk.depletion_risk_level if latest_risk else "UNASSESSED",
             latest_ext.stage_of_extraction_pct if (latest_ext and latest_ext.stage_of_extraction_pct is not None) else (st.assessment_unit.stage_of_extraction_pct if st.assessment_unit else ""),
+            latest_ext.extraction_category if latest_ext else (st.assessment_unit.official_category if st.assessment_unit else "UNKNOWN"),
             latest_ext.data_status if latest_ext else ("OFFICIAL" if (st.assessment_unit and st.assessment_unit.stage_of_extraction_pct) else "UNKNOWN"),
+            round(latest_rech.water_table_slope_m_per_day, 4) if latest_rech else "",
+            round(latest_rech.daily_recharge_index, 1) if latest_rech else "",
+            round(latest_rech.rainfall_correlation_r, 3) if (latest_rech and latest_rech.rainfall_correlation_r is not None) else "",
+            latest_rech.rainfall_lag_days if (latest_rech and latest_rech.rainfall_lag_days is not None) else "",
             fault_cnt,
             st.warning_threshold_m,
             st.critical_threshold_m,
@@ -360,19 +370,29 @@ def generate_station_pdf_report(db: Session, station_code: str) -> bytes:
 
     # Recharge & QC
     rech = db.execute(select(RechargeAssessment).where(RechargeAssessment.station_id == st.id).order_by(RechargeAssessment.created_at.desc()).limit(1)).scalar_one_or_none()
+    ext = db.execute(select(ExtractionAssessment).where(ExtractionAssessment.station_id == st.id).order_by(ExtractionAssessment.created_at.desc()).limit(1)).scalar_one_or_none()
     qc_events = db.execute(select(QCEvent).where(QCEvent.station_id == st.id).order_by(QCEvent.created_at.desc()).limit(6)).scalars().all()
     story.append(Paragraph("2. Recharge & Extraction Summary", h2_st))
+    stage_str = (
+        f"{ext.stage_of_extraction_pct:.1f}% ({ext.extraction_category}, {ext.data_status})"
+        if (ext and ext.stage_of_extraction_pct is not None)
+        else f"INSUFFICIENT_DATA ({ext.extraction_category if ext else 'UNKNOWN'})"
+    )
     if rech:
+        corr_str = f"r={rech.rainfall_correlation_r:.3f}" if rech.rainfall_correlation_r is not None else "r=N/A"
+        lag_str = f"{rech.rainfall_lag_days}d" if rech.rainfall_lag_days is not None else "N/A"
+        wtf_str = f"{rech.estimated_wtf_recharge_mm:.1f} mm" if rech.estimated_wtf_recharge_mm is not None else "N/A"
         story.append(
             Paragraph(
+                f"Water-Table Slope: {rech.water_table_slope_m_per_day:+.4f} m/day | Daily Recharge Index: {rech.daily_recharge_index:.1f}/100 | "
                 f"Measured 90d Rise: {rech.measured_water_table_rise_m:.3f} m | Specific Yield: {rech.specific_yield_used} | "
-                f"Estimated WTF Recharge: {rech.estimated_wtf_recharge_mm:.1f} mm | Rainfall (90d): {rech.rainfall_total_mm:.1f} mm "
-                f"(r={rech.rainfall_correlation_r}, lag={rech.rainfall_lag_days}d).",
+                f"Estimated WTF Recharge: {wtf_str} | Rainfall (90d): {rech.rainfall_total_mm:.1f} mm ({corr_str}, lag={lag_str}) | "
+                f"CGWB Extraction Stage: {stage_str}.",
                 body_st,
             )
         )
     else:
-        story.append(Paragraph("Insufficient seasonal history for 90-day WTF recharge calculation.", body_st))
+        story.append(Paragraph(f"Insufficient seasonal history for 90-day WTF recharge calculation | CGWB Extraction Stage: {stage_str}.", body_st))
 
     story.append(Paragraph("3. Recent Sensor QC & Depletion Events", h2_st))
     if qc_events:

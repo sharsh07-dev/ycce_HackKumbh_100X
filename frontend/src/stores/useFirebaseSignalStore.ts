@@ -5,6 +5,15 @@ import type {
   StreamConnectionStatus,
 } from '../services/firebaseRealtime';
 
+export interface BackendTransmissionEvent {
+  id: string;
+  entity: string;
+  action: string;
+  actor_role: string;
+  data: Record<string, any>;
+  timestamp: string;
+}
+
 interface FirebaseSignalState {
   signal: FirebaseLiveSignal | null;
   status: StreamConnectionStatus;
@@ -16,6 +25,9 @@ interface FirebaseSignalState {
   androidReports: AndroidCitizenReport[];
   activeReportPopup: AndroidCitizenReport | null;
   highlightedReportId: string | null;
+  sseConnected: boolean;
+  lastTransmission: BackendTransmissionEvent | null;
+  recentTransmissions: BackendTransmissionEvent[];
   setSignal: (signal: FirebaseLiveSignal | null) => void;
   setStatus: (status: StreamConnectionStatus, message?: string) => void;
   setAudioState: (state: { active: boolean; muted: boolean; armed: boolean }) => void;
@@ -23,6 +35,8 @@ interface FirebaseSignalState {
   mergeAndroidReports: (reports: AndroidCitizenReport[]) => void;
   setActiveReportPopup: (report: AndroidCitizenReport | null) => void;
   setHighlightedReportId: (id: string | null) => void;
+  setSseConnected: (connected: boolean) => void;
+  pushTransmission: (evt: BackendTransmissionEvent) => void;
 }
 
 export const useFirebaseSignalStore = create<FirebaseSignalState>((set) => ({
@@ -36,6 +50,9 @@ export const useFirebaseSignalStore = create<FirebaseSignalState>((set) => ({
   androidReports: [],
   activeReportPopup: null,
   highlightedReportId: null,
+  sseConnected: false,
+  lastTransmission: null,
+  recentTransmissions: [],
   setSignal: (signal) => set({ signal }),
   setStatus: (status, message) => set({ status, statusMessage: message ?? null }),
   setAudioState: ({ active, muted, armed }) =>
@@ -57,4 +74,10 @@ export const useFirebaseSignalStore = create<FirebaseSignalState>((set) => ({
     }),
   setActiveReportPopup: (activeReportPopup) => set({ activeReportPopup }),
   setHighlightedReportId: (highlightedReportId) => set({ highlightedReportId }),
+  setSseConnected: (sseConnected) => set({ sseConnected }),
+  pushTransmission: (evt) =>
+    set((state) => ({
+      lastTransmission: evt,
+      recentTransmissions: [evt, ...state.recentTransmissions].slice(0, 15),
+    })),
 }));

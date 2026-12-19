@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Bar,
   CartesianGrid,
@@ -26,13 +26,128 @@ import { apiFetch, downloadExportFile } from '../../services/api';
 import { useAppStore } from '../../stores/useAppStore';
 import { StationSelectorBar } from '../stations/MonitoringAndTwinPages';
 
-type ResearcherTab = 'backtest' | 'historical' | 'hydromet' | 'raw_qc';
+type ResearcherTab = 'backtest' | 'historical' | 'hydromet' | 'raw_qc' | 'crud';
 
 export const ResearcherWorkbench: React.FC = () => {
-  const { selectedStationCode } = useAppStore();
+  const qc = useQueryClient();
+  const { selectedStationCode, setSelectedStationCode, user } = useAppStore();
   const [horizon, setHorizon] = useState<'7d' | '1m' | '6m'>('7d');
   const [qcFilter, setQcFilter] = useState<string>('ALL');
   const [subTab, setSubTab] = useState<ResearcherTab>('backtest');
+  const [crudMsg, setCrudMsg] = useState<string | null>(null);
+  const [crudErr, setCrudErr] = useState<string | null>(null);
+
+  const [newCode, setNewCode] = useState('');
+  const [newName, setNewName] = useState('');
+  const [newDistrict, setNewDistrict] = useState('Nagpur');
+  const [newTaluka, setNewTaluka] = useState('Nagpur');
+  const [newCriticalM, setNewCriticalM] = useState('18.0');
+  const [editCriticalM, setEditCriticalM] = useState('');
+  const [inputDepthM, setInputDepthM] = useState('15.5');
+  const [inputDischarge, setInputDischarge] = useState('3.2');
+  const [inputRainfall, setInputRainfall] = useState('0.0');
+
+  const canWrite = Boolean(user && ['researcher', 'water_manager', 'policymaker'].includes(user.role));
+
+  const createStationMut = useMutation({
+    mutationFn: () =>
+      apiFetch('/stations', {
+        method: 'POST',
+        body: JSON.stringify({
+          station_code: newCode.trim().toUpperCase(),
+          name: newName.trim(),
+          district: newDistrict.trim(),
+          taluka: newTaluka.trim(),
+          critical_threshold_m: Number(newCriticalM) || 18.0,
+        }),
+      }),
+    onSuccess: (st: any) => {
+      setCrudErr(null);
+      setCrudMsg(`Created station ${st.station_code} and broadcast to all 4 dashboards.`);
+      setNewCode('');
+      setNewName('');
+      setSelectedStationCode(st.station_code);
+      qc.invalidateQueries();
+    },
+    onError: (e: any) => setCrudErr(e.message || 'Station create failed'),
+  });
+
+  const updateStationMut = useMutation({
+    mutationFn: () =>
+      apiFetch(`/stations/${encodeURIComponent(selectedStationCode)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ critical_threshold_m: Number(editCriticalM) || 18.0 }),
+      }),
+    onSuccess: (st: any) => {
+      setCrudErr(null);
+      setCrudMsg(`Updated ${st.station_code} critical threshold to ${st.thresholds?.critical}m across all dashboards.`);
+      qc.invalidateQueries();
+    },
+    onError: (e: any) => setCrudErr(e.message || 'Station update failed'),
+  });
+
+  const deleteStationMut = useMutation({
+    mutationFn: (code: string) => apiFetch(`/stations/${encodeURIComponent(code)}`, { method: 'DELETE' }),
+    onSuccess: () => {
+      setCrudErr(null);
+      setCrudMsg(`Deleted station ${selectedStationCode} across all dashboards.`);
+      setSelectedStationCode('NGP-NAG-01');
+      qc.invalidateQueries();
+    },
+    onError: (e: any) => setCrudErr(e.message || 'Delete requires Policymaker or Water Manager role'),
+  });
+
+  const ingestLiveReadingMut = useMutation({
+    mutationFn: () =>
+      apiFetch('/telemetry/ingest', {
+        method: 'POST',
+        body: JSON.stringify({
+          source: 'researcher_live_input',
+          run_downstream_pipeline: true,
+          readings: [
+            {
+              station_id: selectedStationCode,
+              timestamp: new Date().toISOString(),
+              water_level_depth_m: Number(inputDepthM),
+              discharge_lps: Number(inputDischarge) || 0,
+              rainfall_mm: Number(inputRainfall) || 0,
+            },
+          ],
+        }),
+      }),
+    onSuccess: (res: any) => {
+      setCrudErr(null);
+      setCrudMsg(
+        `Ingested reading for ${selectedStationCode} (Valid: ${res.valid_readings}, Faults Filtered: ${res.faults_filtered}) — propagated to Hydrology, Forecasts, Alerts & all 4 dashboards.`
+      );
+      qc.invalidateQueries();
+    },
+    onError: (e: any) => setCrudErr(e.message || 'Reading ingest failed'),
+  });
+
+  const updateReadingMut = useMutation({
+    mutationFn: ({ id, val, status }: { id: string; val: number; status: string }) =>
+      apiFetch(`/telemetry/validated-readings/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ validated_value_m_bgl: val, qc_status: status }),
+      }),
+    onSuccess: () => {
+      setCrudErr(null);
+      setCrudMsg('Reading updated and hydrology recalculated across dashboards.');
+      qc.invalidateQueries();
+    },
+    onError: (e: any) => setCrudErr(e.message || 'Reading update failed'),
+  });
+
+  const deleteReadingMut = useMutation({
+    mutationFn: (id: string) => apiFetch(`/telemetry/validated-readings/${id}`, { method: 'DELETE' }),
+    onSuccess: () => {
+      setCrudErr(null);
+      setCrudMsg('Reading deleted and hydrology recalculated across dashboards.');
+      qc.invalidateQueries();
+    },
+    onError: (e: any) => setCrudErr(e.message || 'Reading delete failed'),
+  });
 
   const { data: dsData, isLoading: dsLoading } = useQuery({
     queryKey: ['researcher-datasets', selectedStationCode, qcFilter],
@@ -154,6 +269,7 @@ export const ResearcherWorkbench: React.FC = () => {
           { id: 'historical', label: '2. 10-Yr Trends', icon: Activity },
           { id: 'hydromet', label: '3. Climate & Recharge', icon: CloudRain },
           { id: 'raw_qc', label: '4. Raw vs. QC Logs', icon: ShieldAlert },
+          { id: 'crud', label: '5. Station & Telemetry CRUD', icon: Database },
         ].map((t) => {
           const Icon = t.icon;
           const active = subTab === t.id;
@@ -529,6 +645,7 @@ export const ResearcherWorkbench: React.FC = () => {
                     <th className="px-3 py-2">Scores (F / D)</th>
                     <th className="px-3 py-2">ML Eligible</th>
                     <th className="px-3 py-2">Detection Method & Reason</th>
+                    <th className="px-3 py-2">CRUD</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -561,10 +678,139 @@ export const ResearcherWorkbench: React.FC = () => {
                       <td className="px-3 py-1.5 text-slate-600 max-w-xs truncate" title={r.reason}>
                         <strong>[{r.detection_method}]</strong> {r.reason}
                       </td>
+                      <td className="px-3 py-1.5 whitespace-nowrap">
+                        {canWrite && r.id && (
+                          <div className="inline-flex gap-1">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const nextVal = window.prompt('Edit validated depth (m_bgl):', String(r.validated_value_m_bgl ?? r.raw_value_m_bgl ?? 10));
+                                const nextSt = window.prompt('QC status (VALID / SUSPECT / INVALID):', r.qc_status);
+                                if (nextVal !== null && nextSt) {
+                                  updateReadingMut.mutate({ id: r.id, val: Number(nextVal), status: nextSt.trim().toUpperCase() });
+                                }
+                              }}
+                              className="px-1.5 py-0.5 rounded border border-slate-300 bg-white text-[10px] hover:bg-slate-50"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (window.confirm('Delete this reading?')) {
+                                  deleteReadingMut.mutate(r.id);
+                                }
+                              }}
+                              className="px-1.5 py-0.5 rounded border border-red-200 bg-white text-[10px] text-red-700 hover:bg-red-50"
+                            >
+                              Del
+                            </button>
+                          </div>
+                        )}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 5: Live Station & Telemetry CRUD Input Console */}
+      {subTab === 'crud' && (
+        <div className="space-y-4">
+          {crudMsg && <div className="p-3 rounded-lg bg-teal-50 border border-teal-200 text-xs text-teal-900">{crudMsg}</div>}
+          {crudErr && <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">{crudErr}</div>}
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+            <div className="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+              <div className="font-semibold text-sm text-[#111116]">1. Input Live DWLR Reading ({selectedStationCode})</div>
+              <p className="text-[11px] text-slate-500">
+                Primary entry point: runs QC → Recharge &amp; Extraction → 7d/1m/6m Forecasts → Crisis Alert → Officer Ticket across all 4 dashboards.
+              </p>
+              <div className="grid grid-cols-3 gap-2">
+                <div>
+                  <label className="block text-slate-600 mb-1">Depth (m bgl)</label>
+                  <input value={inputDepthM} onChange={(e) => setInputDepthM(e.target.value)} className="w-full px-2 py-1.5 border border-slate-300 rounded" />
+                </div>
+                <div>
+                  <label className="block text-slate-600 mb-1">Discharge (L/s)</label>
+                  <input value={inputDischarge} onChange={(e) => setInputDischarge(e.target.value)} className="w-full px-2 py-1.5 border border-slate-300 rounded" />
+                </div>
+                <div>
+                  <label className="block text-slate-600 mb-1">Rainfall (mm)</label>
+                  <input value={inputRainfall} onChange={(e) => setInputRainfall(e.target.value)} className="w-full px-2 py-1.5 border border-slate-300 rounded" />
+                </div>
+              </div>
+              <button
+                type="button"
+                disabled={!canWrite || ingestLiveReadingMut.isPending}
+                onClick={() => ingestLiveReadingMut.mutate()}
+                className="w-full py-2 rounded bg-[#0E0E12] text-white font-semibold hover:bg-[#27272F] disabled:opacity-40"
+              >
+                {ingestLiveReadingMut.isPending ? 'Transmitting...' : 'Ingest Reading & Run Pipeline'}
+              </button>
+            </div>
+
+            <div className="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+              <div className="font-semibold text-sm text-[#111116]">2. Register New DWLR Station</div>
+              <div className="grid grid-cols-2 gap-2">
+                <input value={newCode} onChange={(e) => setNewCode(e.target.value)} placeholder="Code (e.g. NGP-NEW-01)" className="px-2 py-1.5 border border-slate-300 rounded" />
+                <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Station Name" className="px-2 py-1.5 border border-slate-300 rounded" />
+                <input value={newDistrict} onChange={(e) => setNewDistrict(e.target.value)} placeholder="District" className="px-2 py-1.5 border border-slate-300 rounded" />
+                <input value={newTaluka} onChange={(e) => setNewTaluka(e.target.value)} placeholder="Taluka" className="px-2 py-1.5 border border-slate-300 rounded" />
+              </div>
+              <div>
+                <label className="block text-slate-600 mb-1">Critical Threshold (m_bgl)</label>
+                <input value={newCriticalM} onChange={(e) => setNewCriticalM(e.target.value)} className="w-full px-2 py-1.5 border border-slate-300 rounded" />
+              </div>
+              <button
+                type="button"
+                disabled={!canWrite || !newCode.trim() || !newName.trim() || createStationMut.isPending}
+                onClick={() => createStationMut.mutate()}
+                className="w-full py-2 rounded bg-teal-700 text-white font-semibold hover:bg-teal-800 disabled:opacity-40"
+              >
+                Create Station
+              </button>
+            </div>
+
+            <div className="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+              <div className="font-semibold text-sm text-[#111116]">3. Edit / Delete Station ({selectedStationCode})</div>
+              <p className="text-[11px] text-slate-500">
+                Modify threshold or remove station record cleanly across GIS Map, Policymaker Queue &amp; Water Manager Desk.
+              </p>
+              <div>
+                <label className="block text-slate-600 mb-1">New Critical Threshold (m_bgl)</label>
+                <input
+                  value={editCriticalM}
+                  onChange={(e) => setEditCriticalM(e.target.value)}
+                  placeholder={String(stMeta.thresholds?.critical ?? 18.0)}
+                  className="w-full px-2 py-1.5 border border-slate-300 rounded"
+                />
+              </div>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  disabled={!canWrite || !editCriticalM || updateStationMut.isPending}
+                  onClick={() => updateStationMut.mutate()}
+                  className="flex-1 py-2 rounded border border-slate-300 bg-white text-[#111116] font-semibold hover:bg-slate-50 disabled:opacity-40"
+                >
+                  Update Threshold
+                </button>
+                <button
+                  type="button"
+                  disabled={!user || !['policymaker', 'water_manager'].includes(user.role) || deleteStationMut.isPending}
+                  onClick={() => {
+                    if (window.confirm(`Delete station ${selectedStationCode} and its telemetry?`)) {
+                      deleteStationMut.mutate(selectedStationCode);
+                    }
+                  }}
+                  className="px-3 py-2 rounded border border-red-200 bg-red-50 text-red-700 font-semibold hover:bg-red-100 disabled:opacity-40"
+                >
+                  Delete Station
+                </button>
+              </div>
             </div>
           </div>
         </div>

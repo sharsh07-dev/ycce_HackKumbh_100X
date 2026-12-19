@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Response
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import analytics, auth, governance, jalrakshak, jalsankat, stations, telemetry
+from app.api.routes import analytics, auth, events, governance, jalrakshak, jalsankat, stations, telemetry
 from app.core.config import get_settings
 from app.db.base import Base
 from app.db.seed import seed_core_entities
@@ -83,5 +83,6 @@ app.include_router(stations.router, prefix="/api/v1")
 app.include_router(telemetry.router, prefix="/api/v1")
 app.include_router(governance.router, prefix="/api/v1")
 app.include_router(analytics.router, prefix="/api/v1")
+app.include_router(events.router, prefix="/api/v1")
 app.include_router(jalrakshak.router, prefix="/api/v1")
 app.include_router(jalsankat.router, prefix="/api/jalsankat")

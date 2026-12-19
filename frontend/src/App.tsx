@@ -21,7 +21,8 @@ import {
   MultilingualAlertsPage,
   ReportsPage,
 } from './features/field-operations/FieldMultilingualReportsPages';
-import { EvaluationLabPage, AdministrationPage } from './features/evaluation/EvaluationAndAdminPages';
+import { EvaluationLabPage } from './features/evaluation/EvaluationAndAdminPages';
+import { AdminDashboardPage } from './features/admin/AdminDashboardPage';
 import { DroughtDetectionPage } from './features/drought/DroughtDetectionPage';
 import {
   VidarbhaForecastPage,
@@ -158,8 +159,6 @@ const ActiveView: React.FC = () => {
       return <ReportsPage />;
     case 'evaluation-lab':
       return <EvaluationLabPage />;
-    case 'administration':
-      return <AdministrationPage />;
     default:
       return <OverviewPage />;
   }
@@ -167,8 +166,17 @@ const ActiveView: React.FC = () => {
 
 const AppContent: React.FC = () => {
   const user = useAppStore((s) => s.user);
+  const activePage = useAppStore((s) => s.activePage);
   if (!user) {
     return <LoginLandingPage />;
+  }
+  if (activePage === 'administration') {
+    return (
+      <>
+        <FirebaseLiveMonitor />
+        <AdminDashboardPage />
+      </>
+    );
   }
   return (
     <>

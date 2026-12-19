@@ -1,7 +1,7 @@
 {
   "common": {
-    "appName": "JalSankat Response OS",
-    "parentPlatform": "AquaSentinel AI",
+    "appName": "AquaSafe · Relief OS",
+    "parentPlatform": "AquaSafe",
     "regionTag": "Vidarbha Drought Relief Command Center",
     "demoBanner": "DEMO DATA",
     "demoDescription": "Explicitly labeled Yavatmal crisis relief scenario — every edit persists live in PostgreSQL/SQLite; Citizen, Field, & Simulated GPS data clearly separated.",
